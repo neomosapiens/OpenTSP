@@ -8,6 +8,9 @@ import { gunzipSync } from 'node:zlib';
 import { Module, root, site } from './harness.mjs';
 import { directory } from '../site/tang/inspect.js';
 import { loadFiles, matchesBoard } from '../site/tang/image.js';
+import { Sequence } from '../site/tang/sequence.js';
+import { busAt, locate, overall } from '../site/tang/cycles.js';
+import { Recording } from '../site/js/recording.js';
 
 const record = JSON.parse(readFileSync(join(root, 'docs/tang138k-run.json')));
 const { compiler, example, measurements, stage_profile: trace } = record;
@@ -27,6 +30,9 @@ test('the public suffix has no learned tensors and the initial text comes from t
   assert.equal(manifest.profile, compiler.profile_sha256);
   assert.equal(Object.keys(manifest.queues).length, 80);
   assert.equal(stages.length, compiler.generation_stages);
+  const [boot] = directory(manifest, gunzipSync(code), true);
+  assert.equal(boot.name, 'Boot');
+  assert.ok(boot.queues.size > 0);
   assert.equal(manifest.slots.length, 108);
   assert.equal(manifest.constants.length, 6);
   assert.equal(manifest.default.output_ids, undefined);
@@ -105,4 +111,72 @@ test('the reference request matches all IDs, all launch counters, LM head and fu
   await assert.rejects(load([new File([image], 'image.bin')]), /SHA-256/);
   assert.equal(m.call('tangImage', {}, [image]).summary.ok, false);
   assert.equal(m.call('tangToken', { id: 37, predict: true }).summary.ok, false);
+});
+
+// Keep hashes, never a text transcript or an expected continuation in the public site.
+// Revisit every restart after generation, when the live cache has changed many times.
+test('every TinyStories-8M cycle page has identical live and historical ISS tables', async () => {
+  const m = new Module();
+  const { machine, prime } = m.call('tangMachine', {}).summary;
+  assert.equal(machine.profile, 'tang138k');
+  assert.equal(machine.queues.length, 80);
+  assert.equal(machine.queues.filter(q => q.unit.startsWith('MEM')).length, 24);
+  assert.equal(machine.vlanes, 32);
+  assert.equal(digest(machine.config), manifest.profile);
+  const loaded = await load(files(Object.keys(manifest.files)));
+  const s = await Sequence.boot(m, manifest, stages, prime, loaded, example.prompt);
+  s.target = example.output_ids.length;
+  await assert.rejects(s.trace(1), /unknown launch/);
+  const tables = () => Array.from({ length: 6 }, (_, k) => m.result(k));
+  const fingerprint = ({ summary, output }, parts) => {
+    const r = summary.recording;
+    assert.equal(r.truncated_at, null);
+    assert.deepEqual(r.diagnostics, []);
+    assert.deepEqual(r.lints, []);
+    return [digest(JSON.stringify(r)), ...parts.map(digest), digest(output)];
+  };
+  const live = [fingerprint(await s.trace(0), tables())];
+  while (!s.done) {
+    const reply = await s.advance(true);
+    const page = s.pages.at(-1);
+    const { summary, output } = reply;
+    const parts = tables();
+    live.push(fingerprint(reply, parts));
+    assert.equal(summary.launch, page.index);
+    assert.equal(summary.last_cycle, page.prime + page.cycles);
+    assert.deepEqual(locate(s.pages, page.base), [page.index, page.prime]);
+    assert.equal(overall(page, 0), page.base);
+    assert.equal(overall(page, summary.last_cycle), s.total);
+    assert.equal(summary.recording.counts.dispatches, page.dispatches);
+    if (page.index === 1) {
+      assert.equal(m.call('tangAdvance', { id: 42, predict: true }).summary.ok, false);
+      assert.equal(m.call('tangToken', { id: 42, predict: false }).summary.ok, false);
+    }
+    if (page.k === 131 && page.step.position === 3) {
+      const rec = new Recording({ ...summary, machine }, parts);
+      const dma = new Uint32Array(output.buffer, output.byteOffset, output.length / 4);
+      assert.equal(dma.filter(v => (v & 3) === 0).length, page.read);
+      assert.ok(rec.memory.time.includes(0), 'SRAM carried over from an earlier launch');
+      assert.equal(rec.exec.count, 205969);
+      assert.equal(rec.stream.count, 138752);
+      assert.ok(rec.executing(32888).length > 1 && rec.flowing(32888).length > 1);
+      assert.deepEqual(busAt(rec, dma, 0).io, ['DDR → FIFO']);
+      assert.equal(busAt(rec, dma, 32888).stores.length, 2);
+    }
+  }
+  assert.equal(s.pages.length, 1619);
+  assert.equal(s.total, example.architectural_cycles);
+  assert.deepEqual(s.ids, example.output_ids);
+  assert.equal((await s.verify()).match, true);
+  for (let i = live.length - 1; i >= 0; i--) {
+    assert.deepEqual(fingerprint(await s.trace(i), tables()), live[i], 'launch ' + i);
+  }
+  assert.equal((await s.verify()).match, true);
+  assert.equal(m.call('tangTrace', { launch: -1 }).summary.ok, false);
+  assert.equal(m.call('tangAdvance', { id: 37, predict: true }).summary.ok, false);
+  // A batched advance may follow a seek without substituting a different input token.
+  s.target++;
+  await s.advance(false);
+  assert.equal(s.steps.at(-1).input, example.output_ids.at(-1));
+  assert.ok(s.k > 1);
 });

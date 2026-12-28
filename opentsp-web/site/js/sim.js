@@ -1,5 +1,5 @@
 // The page's side of the simulator: calls to the worker as promises, and a stop that ends whatever it does.
-const OPS = { check: 0, run: 1, open: 2, object: 3, tangImage: 4, tangToken: 5, tangCache: 6 };
+const OPS = { check: 0, run: 1, open: 2, object: 3, tangImage: 4, tangToken: 5, tangCache: 6, tangAdvance: 7, tangTrace: 8, tangMachine: 9 };
 
 /** The run was stopped by the user or replaced by a newer one. */
 export class Stopped extends Error {}
@@ -61,8 +61,8 @@ export class Simulator {
   }
 
   /** End what runs. The next call finds a fresh simulator. */
-  stop() {
-    if (!this.busy) return;
+  stop(reset = false) {
+    if (!this.busy && !reset) return;
     this.#worker.terminate();
     this.#abandon(new Stopped('stopped'));
     this.#start();

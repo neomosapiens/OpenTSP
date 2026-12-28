@@ -26,7 +26,6 @@ const DIE = { ink: '#ffffff', soft: '#a9a7ae', dark: '#0a0a0c', cell: 'rgba(255,
 const ABOUT = {
   MXM: 'Matrix unit: holds weights and multiplies them with vectors.',
   SXM: 'Switch unit: moves and rearranges lanes, and links chips.',
-  MEM: 'Memory: 44 slices of SRAM on each side of the chip.',
   VXM: 'Vector unit: 16 ALUs that work on every lane at once.',
 };
 
@@ -148,7 +147,7 @@ export class Chip {
     }
     if (best || !this.#layout) return best;
     const b = this.#layout.parts.find(p => x >= p.x0 && x < p.x1);
-    return b && y > 0 && y < box.height ? { kind: 'unit', name: b.name, about: ABOUT[b.name.slice(0, 3)] } : null;
+    return b && y > 0 && y < box.height ? { kind: 'unit', name: b.name, about: ABOUT[b.name.slice(0, 3)] ?? `Memory with ${b.queues.length} SRAM slices on this side of the chip.` } : null;
   }
 
   #place(w, h) {

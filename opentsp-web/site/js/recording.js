@@ -3,6 +3,7 @@ export const NONE = 0xffffffff;
 const EXEC = ['issue', 'cycle', 'queue', 'text', 'line'];
 const STREAM = ['cycle', 'row', 'stream', 'gap', 'value'];
 const MEMORY = ['time', 'slice', 'addr', 'value'];
+const DISPATCH = ['cycle', 'queue', 'line'];
 const WAIT = ['from', 'to', 'queue', 'reason'];
 
 /** Rows of little-endian u32 as one array per column, ordered by the column `by`. */
@@ -70,6 +71,7 @@ export class Recording {
     this.stream = columns(tables[1], STREAM, 'cycle');
     this.memory = columns(tables[2], MEMORY, 'time');
     this.values = tables[3];
+    this.dispatch = columns(tables[4], DISPATCH, 'cycle');
     this.waits = columns(tables[5], WAIT, 'from');
 
     this.queueName = new Map(this.machine.queues.map(q => [q.id, q.name]));
@@ -97,6 +99,9 @@ export class Recording {
       flow,
       end(this.memory.time, this.memory.count),
     );
+    // A linked launch ends at the ISS horizon. The restart takes effect
+    // immediately after that event, even if it was a memory or stream write.
+    if (summary.launch !== undefined) this.last = summary.last_cycle;
     // the cycle in which the room ran out is not whole, those before it are
     const cut = summary.recording.truncated_at;
     if (cut !== null) this.last = Math.max(0, Math.min(this.last, cut - 1));

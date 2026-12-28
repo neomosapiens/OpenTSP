@@ -450,3 +450,166 @@ main {
 }
 @media (max-width: 370px) { #try-tang span { display: none; } }
 @media (prefers-reduced-motion: reduce) { *, ::before { animation: none !important; transition: none !important; } }
+
+/* Linked TSPC image in the same Playground. The trace replaces the source
+   editors, while both modes share the chip, result sheets and cycle slider. */
+.tang :is(.sources, #try-tang, #save, #open) { display: none; }
+.tang #choices { margin-top: 6px; flex-wrap: nowrap; overflow: auto; justify-content: safe center; scrollbar-width: thin; }
+.tang #choices li { padding: 0; }
+.tang #choices li button { font-size: 14px; opacity: 1; min-height: 34px; background: none; padding: 4px 12px; white-space: pre; }
+.tang #choices li button[aria-current] { box-shadow: inset 0 0 0 1px #9dc5ff; background: #4066ac40; }
+.tang #choices li button:hover { background: var(--panel); }
+.tang #choices li button span { font: 12px var(--mono); color: var(--east-text); margin-left: 8px; }
+.tang .lines { height: 2.45em; mask: none; -webkit-mask: none; }
+.tang #tale { text-wrap: balance; }
+.tang #story { min-width: 0; }
+#t8 { min-height: 0; flex: 1; display: flex; flex-direction: column; overflow: auto; scrollbar-width: thin; padding: 16px 18px 12px; }
+#t8 a { color: var(--east-text); text-decoration: none; }
+#t8 a:hover { text-decoration: underline; }
+.t8-top { display: flex; align-items: center; gap: 8px; font-size: 13px; flex: none; min-height: 32px; }
+.t8-top > :first-child { margin-right: auto; }
+.t8-top h2 { font-size: 20px; letter-spacing: -.035em; }
+.t8-top > span { color: #cfbbff; font: 12px var(--mono); border-radius: 7px; background: #9f76e61e; padding: 4px 7px; }
+#t8 :is(button, select) { font-size: 13px; min-height: 30px; padding: 4px 11px; }
+#t8 :is(input:not([type=file]), select) { color: var(--ink); background: #0005; border: 1px solid #fff3; border-radius: 10px; padding: 5px 9px; min-width: 0; }
+#t8 input:not([type=file]) { display: block; width: 100%; margin-top: 4px; font-size: 15px; }
+#t8-settings { margin: 8px 0 0; border-top: 1px solid var(--line); flex: none; }
+#t8-settings summary { cursor: pointer; padding: 10px 0 6px; font-size: 14px; }
+#t8-request { display: grid; grid-template-columns: minmax(0, 1fr) 85px; gap: 10px; color: var(--soft); font-size: 13px; }
+.t8-buttons { grid-column: 1/-1; display: flex; flex-wrap: wrap; gap: 6px; color: var(--ink); }
+#t8-source { grid-column: 1/-1; overflow-wrap: anywhere; }
+#t8-progress { font-size: 13px; flex: none; margin: 6px 0; color: var(--east-text); overflow-wrap: anywhere; }
+#t8-progress.error { color: var(--signal); }
+#t8-intro { font-size: 14px; color: #c2c4ce; }
+#t8-intro h3 { color: var(--ink); margin-top: 14px; }
+#t8-intro p { margin: 9px 0; }
+#t8-inspector, #t8-trace, #t8-iq { flex: 1; min-height: 120px; display: flex; flex-direction: column; }
+#t8-inspector { min-height: 236px; }
+#t8-name { font-size: 15px; }
+#t8 #t8-more { background: var(--go); }
+#t8-layers { display: flex; gap: 4px; margin: 8px 0; }
+#t8 #t8-layers button { min-height: 26px; padding: 0 4px; flex: 1; font-variant-numeric: tabular-nums; border-radius: 7px; }
+#t8 #t8-layers button:last-child { flex: 1.7; }
+#t8 #t8-layers [aria-pressed=true] { color: #11121b; background: #9dc5ff; }
+#t8 #t8-layers button:last-child[aria-pressed=true] { background: #ffbd89; }
+#t8 #t8-code { background: none; color: var(--east-text); padding-right: 0; }
+#t8-iq { gap: 8px; }
+#t8-iq label { font-size: 13px; }
+#t8-words { margin: 0; overflow: auto; color: #e4dcfc; font: 13px/1.65 var(--mono); }
+#t8-window { flex: 1; overflow-y: auto; scrollbar-width: thin; min-height: 0; }
+#t8-list { position: relative; }
+#t8 .t8-row { display: grid; grid-template-columns: 5.4ch 5.4ch 12ch minmax(0, 1fr); gap: 1ch; width: 100%; align-items: center; text-align: left; font: 12px/24px var(--mono); min-height: 24px; padding: 0 4px; color: #c4c5ca; }
+#t8 button.t8-row { height: 24px; position: absolute; left: 0; border-radius: 4px; background: none; }
+#t8 .t8-row > * { text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
+#t8 .t8-row b { color: var(--unit); font-weight: 500; }
+#t8 .t8-row > :is(:first-child,:nth-child(2)) { text-align: right; color: var(--soft); }
+#t8 button.t8-row.on { box-shadow: inset 2px 0 0 var(--unit); background: color-mix(in srgb, var(--unit) 18%, transparent); color: #fff; }
+#t8 button.t8-row:hover { background: var(--panel); }
+#t8 .t8-heading { font-size: 12px; color: var(--soft); border-bottom: 1px solid var(--line); }
+#t8-bus { flex: none; border-top: 1px solid var(--line); padding: 6px 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #c2c7d8; font-size: 12px; font-variant-numeric: tabular-nums; }
+#t8-nav { grid-column: 1/-1; display: flex; align-items: center; gap: 8px; margin-bottom: 9px; min-width: 0; }
+#t8-nav :is(button,select,input[type=number]) { min-height: 32px; padding: 4px 10px; font-size: 14px; }
+/* Leave space for five local and nine overall digits, including long contexts. */
+.tang :is(#cycle, #t8-arch) { appearance: textfield; font-variant-numeric: tabular-nums; }
+.tang :is(#cycle, #t8-arch)::-webkit-inner-spin-button { appearance: none; margin: 0; }
+#t8-arch { width: calc(9ch + 24px); }
+#t8-step { width: 158px; }
+.t8-launches { display: flex; align-items: center; gap: 4px; }
+#t8-nav .t8-launches button { font-size: 21px; line-height: 1; width: 32px; }
+#t8-launch { width: 191px; }
+#t8-live { color: var(--east-text); min-width: 76px; }
+#t8-live.following { color: #7ee9b7; }
+#t8-live.following::before { content: ''; display: inline-block; width: 6px; height: 6px; background: currentColor; border-radius: 50%; margin: 0 7px 2px 0; }
+#t8-head { color: #ffbd89; white-space: nowrap; }
+.t8-global { display: flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; font-size: 13px; color: var(--soft); }
+#t8-arch { color: var(--ink); }
+.t8-rail { position: relative; height: 24px; min-width: 50px; flex: 1; border-radius: 8px; overflow: hidden; }
+.t8-rail > * { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; }
+#t8-all { background: transparent; appearance: none; cursor: pointer; }
+#t8-all::-webkit-slider-thumb { appearance: none; width: 4px; height: 24px; background: white; box-shadow: 0 0 3px black; }
+#t8-all::-moz-range-thumb { width: 4px; height: 24px; background: white; }
+.t8-transcript { white-space: pre-wrap; overflow-wrap: anywhere; color: #dddcff; }
+.t8-hash { font: 12px/1.6 var(--mono); overflow-wrap: anywhere; }
+.t8-report { display: grid; grid-template-columns: repeat(auto-fit,minmax(165px,1fr)); gap: 10px; }
+.t8-report dt { font-size: 13px; color: var(--soft); }
+.t8-report dd { margin: 2px 0; font: 14px var(--mono); }
+@media (max-width: 1150px) {
+  #t8-nav { gap: 5px; }
+  #t8-total { display: none; }
+}
+@media (max-width: 1000px) {
+  .tang #book { position: relative; }
+  .tang main { grid-template-rows: auto minmax(0, 1fr) auto clamp(232px, 32vh, 340px) auto; }
+  .tang #book:has(#t8-inspector:not([hidden])) #t8 { padding-top: 6px; }
+  .tang .t8-top { min-height: 26px; }
+  .tang #t8 :is(button:not(.t8-row),select) { min-height: 24px; padding: 3px 7px; font-size: 12px; white-space: nowrap; }
+  .tang #t8 :is(.t8-row.t8-heading) { height: 20px; min-height: 20px; line-height: 18px; }
+  .tang #t8-bus { padding-top: 3px; }
+  .tang #t8 #t8-progress:not(.error) { margin: 2px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tang #t8-layers { margin: 3px 0; }
+  .tang #t8 #t8-layers button { padding: 0 2px; min-height: 23px; }
+  .tang .t8-top > :first-child { text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
+  .tang :is(#t8-inspector, #t8-trace) { min-height: 0; }
+  .tang #t8-settings[open] ~ #t8-inspector { min-height: 210px; }
+  #t8 { padding: 8px 12px; }
+  #t8-nav { width: 100%; flex-wrap: wrap; margin: 0; }
+  #t8-nav .t8-launches { flex: 1; }
+  #t8-nav :is(#t8-step,#t8-launch) { min-width: 0; width: 126px; }
+  #t8-launch { flex: 1; }
+  .t8-global { gap: 4px; }
+  .tang .dock { gap: 6px; padding: 9px; border-radius: 20px; }
+  .tang .loom { height: 32px; }
+  .tang #engine { display: none; }
+  #t8-intro { font-size: 13px; }
+  #t8-inspector { min-height: 145px; }
+  #t8:has(#t8-inspector:not([hidden])) > .t8-top { display: none; }
+  #t8-settings:not([open]) { float: right; margin: 0; border: none; position: absolute; right: 12px; top: 8px; z-index: 2; }
+  #t8-settings:not([open]) summary { font-size: 12px; padding: 0; }
+  #t8-progress { font-size: 12px; margin: 0; padding-right: 126px; }
+  #t8-layers { margin: 3px 0; }
+  #t8-trace, #t8-iq { min-height: 72px; }
+  #t8-name { font-size: 13px; }
+}
+@media (max-width: 750px) {
+  #t8-nav { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.6fr); }
+  #t8-nav .t8-launches { min-width: 0; }
+  #t8-nav .t8-launches button { width: 23px; flex: none; }
+  #t8-nav .t8-global { justify-self: end; }
+  #t8-nav .t8-rail { min-width: 0; }
+  #t8-nav #t8-step { max-width: 100%; }
+  #t8-nav #t8-live { padding: 3px; }
+  #t8-nav #t8-arch { padding: 4px; width: 10ch; }
+  #t8-nav .t8-global { font-size: 12px; }
+  .tang header [data-panel] { order: -1; padding: 3px 8px; }
+  .tang header .pick { order: 0; }
+  .tang header #try-story { order: 0; }
+  .tang header .brand { margin: 0; }
+  .tang main { grid-template-rows: auto minmax(0, 1fr) auto clamp(222px, 32vh, 294px) auto; }
+  .tang #t8-bus { font-size: 11px; }
+  .tang #t8-layers { gap: 3px; }
+  #t8-nav #t8-launch { width: 90px; }
+  #t8-nav #t8-step { width: 104px; }
+  #t8-nav :is(button,select,input[type=number]) { min-height: 28px; font-size: 12px; padding: 3px 6px; }
+  #t8-live { min-width: 56px; }
+  .t8-rail { flex: 1 1 20%; }
+  #t8 .t8-row { font-size: 11px; grid-template-columns: 5.4ch 5.4ch 10ch minmax(0, 1fr); gap: .5ch; }
+  #t8 > .t8-top h2 { font-size: 17px; }
+  .tang .keys button { min-width: 34px; min-height: 34px; }
+  .tang #play { min-width: 60px; }
+  .tang .keys select, .tang .cycle input { min-height: 34px; font-size: 13px; padding: 4px 8px; }
+  .tang .cycle input { width: 72px; }
+  .tang #book { gap: 5px; margin-bottom: 6px; }
+  .tang #doing { flex-basis: 32px; padding: 4px 12px; }
+  .tang main { padding-bottom: max(9px, env(safe-area-inset-bottom)); }
+}
+
+
+@media (max-width: 750px) and (max-height: 740px) {
+  .tang header { height: 50px; min-height: 50px; }
+  .tang main { grid-template-rows: auto minmax(0, 1fr) auto 205px auto; }
+  .tang .lines { height: 1.25em; }
+  .tang #choices { margin-top: 2px; }
+  .tang #choices li button { min-height: 23px; padding: 2px 7px; }
+  .tang #book #t8-bus { display: none; }
+  .tang #t8-layers { margin: 1px 0; }
+}

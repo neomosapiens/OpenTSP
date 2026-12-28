@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 export const site = resolve(process.env.OPENTSP_WEB ?? join(root, 'target/web'));
 
-const OPS = { check: 0, run: 1, open: 2, object: 3, tangImage: 4, tangToken: 5, tangCache: 6 };
+const OPS = { check: 0, run: 1, open: 2, object: 3, tangImage: 4, tangToken: 5, tangCache: 6, tangAdvance: 7, tangTrace: 8, tangMachine: 9 };
 const module = new WebAssembly.Module(readFileSync(join(site, 'tsp_iss_web.wasm')));
 
 /** The module behind the interface of `abi.rs`, as `site/js/worker.js` drives it. */

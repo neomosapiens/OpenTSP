@@ -3,7 +3,7 @@
 'use strict';
 const TABLES = 6;
 const SUMMARY = 16, OUTPUT = 17, INPUT = 18, PANIC = 19;
-const RUN = 1, OBJECT = 3, TANG_TOKEN = 5, TANG_CACHE = 6;
+const RUN = 1, OBJECT = 3, TANG_TOKEN = 5, TANG_CACHE = 6, TANG_ADVANCE = 7, TANG_TRACE = 8;
 
 let module = null;
 let instance = null;
@@ -39,7 +39,11 @@ function call(op, args) {
   x.tsp_call(op);
   const reply = { summary: JSON.parse(new TextDecoder().decode(result(SUMMARY))) };
   if (op === RUN || op === OBJECT || op === TANG_CACHE) reply.output = result(OUTPUT);
-  if (op === TANG_TOKEN) reply.ms = clock?.ms;
+  if (op === TANG_TOKEN || op === TANG_ADVANCE) reply.ms = clock?.ms;
+  if ((op === TANG_TRACE || op === TANG_ADVANCE) && reply.summary.recording) {
+    reply.output = result(OUTPUT);
+    reply.tables = Array.from({ length: TABLES }, (_, k) => result(k));
+  }
   if (op === RUN) {
     reply.input = result(INPUT);
     reply.ms = clock?.ms;

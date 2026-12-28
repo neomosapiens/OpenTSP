@@ -55,6 +55,52 @@
         <button id="again">Start over</button>
       </div>
     </section>
+    <section id="t8" class="glass" aria-label="TinyStories-8M binary" hidden>
+      <div class="t8-top">
+        <h2>TinyStories-8M</h2><span>tang138k</span>
+        <a href="tang/" title="Open the launch summary and queue text in a new tab" target="_blank" rel="noopener">Overview ↗</a>
+      </div>
+      <details id="t8-settings" open>
+        <summary>Story &amp; model files</summary>
+        <form id="t8-request">
+          <label><span id="t8-prompt-label">Opening</span>
+            <input id="t8-prompt" required maxlength="1600" autocomplete="off" value="Once upon a time">
+          </label>
+          <label>New tokens<input id="t8-count" required type="number" min="1" max="256" value="8"></label>
+          <div class="t8-buttons">
+            <button id="t8-start" class="primary">Run 8M</button>
+            <button id="t8-walk" type="button" title="Boot the chip and start at ISS cycle zero">Step</button>
+            <button id="t8-choose" type="button">Local files</button>
+            <button id="t8-online" type="button" hidden>Online</button>
+            <button id="t8-reset" type="button">Example</button>
+            <input id="t8-files" type="file" multiple accept=".bin,.json" aria-label="Image or model files" hidden>
+          </div>
+          <small id="t8-source"></small>
+        </form>
+      </details>
+      <div id="t8-progress" role="status"></div>
+      <div id="t8-intro">
+        <h3>Run the FPGA program here</h3>
+        <p>The same TSPC binary that ran on the Tang Mega 138K Pro runs in this tab on the OpenTSP ISS.</p>
+        <p>Follow 80 queues and two superlanes. Pause on a cycle, select a stream in <b>Chip</b>, or open <b>Results</b> for the schedule and SRAM.</p>
+        <p>Have the board files? Open <code>image.bin</code> and optionally <code>tokenizer.json</code>. The image alone takes token IDs.</p>
+        <p><a href="https://huggingface.co/roneneldan/TinyStories-8M" target="_blank" rel="noopener">TinyStories-8M on Hugging Face ↗</a></p>
+      </div>
+      <div id="t8-inspector" hidden>
+        <div class="t8-top"><strong id="t8-name"></strong><button id="t8-more" hidden>Write on</button><button id="t8-new">New run</button></div>
+        <div id="t8-layers" aria-label="Layers and output head"></div>
+        <div class="t8-top"><small id="t8-caption"></small><button id="t8-code">Queue words</button></div>
+        <div id="t8-trace">
+          <div class="t8-row t8-heading"><span>Issue</span><span>Exec</span><span>Queue</span><span>Instruction</span></div>
+          <div id="t8-window" tabindex="0" role="group" aria-label="Executed instructions"><div id="t8-list"></div></div>
+        </div>
+        <div id="t8-iq" hidden>
+          <label>Initial text <select id="t8-queue"></select></label>
+          <pre id="t8-words"></pre>
+        </div>
+        <div id="t8-bus"></div>
+      </div>
+    </section>
     <div class="sources glass">
       <div class="tabs" role="tablist" aria-label="Sources">
         <button role="tab" id="tab-ots" aria-controls="pane-ots" aria-selected="true">Program</button>
@@ -97,6 +143,18 @@
     <ol id="choices" aria-label="The likeliest next tokens"></ol>
   </section>
   <div id="view" class="dock glass" hidden>
+    <div id="t8-nav" hidden>
+      <button id="t8-live" title="Follow the running sequencer">Live</button>
+      <select id="t8-step" aria-label="Token step"></select>
+      <div class="t8-launches">
+        <button id="t8-prev" aria-label="Previous launch">‹</button>
+        <select id="t8-launch" aria-label="Launch in this step"></select>
+        <button id="t8-next" aria-label="Next launch">›</button>
+      </div>
+      <button id="t8-head" title="Jump to the first vocabulary projection of a decoded token">LM head</button>
+      <div class="t8-rail"><canvas id="t8-overview" aria-hidden="true"></canvas><input id="t8-all" type="range" min="0" max="0" value="0" aria-label="Full sequence in architectural cycles"></div>
+      <label class="t8-global" title="Cumulative architectural cycles, excluding FIFO prime">Overall <input id="t8-arch" type="number" min="0" inputmode="numeric" aria-label="Overall architectural cycle"><span id="t8-total"></span></label>
+    </div>
     <div class="keys">
       <button id="tell" hidden>Write on</button>
       <button id="back" aria-label="One cycle back" title="One cycle back"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 3v10L4 8z"/></svg></button>

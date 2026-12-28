@@ -1321,7 +1321,18 @@ test('TinyStories-8M opens the linked program and rejects a short local image be
     }
   }
   await page.selectOption('#example', 'tinystories-8m');
-  await page.waitForURL(base + 'tang/');
+  await page.waitForURL(base + '#example=tinystories-8m');
+  assert.ok(await page.isVisible('#t8-request'));
+  assert.match(await page.textContent('#profile'), /tang138k.*192 KiB.*80/s);
+  assert.equal(await page.isVisible('#source'), false);
+  await page.setInputFiles('#t8-files', { name: 'image.bin', mimeType: 'application/octet-stream', buffer: Buffer.alloc(64) });
+  assert.equal(await page.inputValue('#t8-prompt'), '7454 2402 257 640');
+  await page.click('#run');
+  await says(page, '41286816-byte image.bin');
+  assert.equal(await page.isVisible('#t8-nav'), false);
+  await page.click('#t8-online');
+  assert.equal(await page.inputValue('#t8-prompt'), 'Once upon a time');
+  await page.goto(base + 'tang/');
   await page.waitForSelector('#run:enabled');
   assert.equal(await page.locator('#stage option').count(), 158);
   assert.equal(await page.inputValue('#stage'), '131');
@@ -1342,8 +1353,7 @@ test('TinyStories-8M opens the linked program and rejects a short local image be
 
 if (process.env.OPENTSP_TANG8M) test('TinyStories-8M runs a different opening, continues on chip and resets', async t => {
   const page = await open(t);
-  await page.click('#try-tang');
-  await page.waitForURL(base + 'tang/');
+  await page.goto(base + 'tang/');
   await page.waitForSelector('#run:enabled');
   await page.setInputFiles('#files', ['pytorch_model.bin', 'tokenizer.json'].map(name => join(process.env.OPENTSP_TANG8M, name)));
   const done = async () => {
@@ -1381,4 +1391,120 @@ if (process.env.OPENTSP_TANG8M) test('TinyStories-8M runs a different opening, c
   await done();
   assert.match(await page.textContent('#comparison'), /matches/);
   assert.equal(await page.textContent('#total'), '12,180,327');
+});
+
+if (process.env.OPENTSP_TANG8M) test('TinyStories-8M uses the editor chip, including boot, live execution, rewind and LM head', async t => {
+  const page = await open(t);
+  const first = await page.inputValue('#example');
+  const launch = name => page.waitForFunction(s => document.getElementById('t8-name').textContent.includes(s), name, { timeout: 60000 });
+  const at = async (id, number) => {
+    await page.fill('#' + id, String(number));
+    await page.press('#' + id, 'Tab');
+  };
+  const done = async () => page.waitForFunction(() => document.getElementById('t8-progress').textContent.includes('Board example matches'), null, { timeout: 180000 });
+  await page.click('#try-tang');
+  await page.waitForURL(base + '#example=tinystories-8m');
+  await page.setInputFiles('#t8-files', ['pytorch_model.bin', 'tokenizer.json'].map(name => join(process.env.OPENTSP_TANG8M, name)));
+  await page.click('#t8-walk');
+  await launch('Boot');
+  await says(page, 'Sequencer paused');
+  assert.equal(await page.inputValue('#cycle'), '0');
+  assert.equal(await page.inputValue('#t8-arch'), '0');
+  assert.match(await page.textContent('#t8-bus'), /Prime 1.*DDR/);
+  const bootEnd = Number(await page.getAttribute('#cycle', 'max'));
+  await at('cycle', bootEnd);
+  assert.equal(await page.inputValue('#t8-arch'), '234');
+  await page.click('#next');
+  await launch('vector0');
+  assert.equal(await page.inputValue('#cycle'), '0');
+  await page.click('#back');
+  await launch('Boot');
+  assert.equal(await page.inputValue('#cycle'), String(bootEnd));
+  await page.click('#next');
+  await launch('vector0');
+  await at('cycle', 728);
+  assert.equal(await page.inputValue('#t8-arch'), '902');
+  assert.equal(await page.locator('#t8-list button.on').count(), 4);
+  assert.match(await page.textContent('#now'), /MEM\[4\].*write/);
+  await page.click('#t8-code');
+  assert.match(await page.textContent('#t8-words'), /0000 +[0-9a-f]{8}/);
+  await page.click('#t8-code');
+  await page.click('#run');
+  await page.waitForFunction(() => document.getElementById('t8-live').textContent === 'Live' && +document.getElementById('t8-launch').value > 1);
+  await page.click('#play');
+  const held = await page.inputValue('#t8-launch');
+  await page.click('#run');
+  await says(page, 'Sequencer paused');
+  assert.equal(await page.inputValue('#t8-launch'), held);
+  await page.click('#run');
+  await page.waitForFunction(() => !document.getElementById('t8-head').disabled, null, { timeout: 120000 });
+  await page.click('#t8-head');
+  await launch('contract131');
+  assert.equal(await page.getAttribute('#cycle', 'max'), '65520');
+  await at('cycle', 32888);
+  assert.equal(await page.inputValue('#t8-arch'), '2001977');
+  assert.ok(await page.locator('#values option').count() > 1);
+  assert.match(await page.textContent('#now'), /pci_receive/);
+  await page.selectOption('#values', { index: 1 });
+  const vector = await page.textContent('#vector');
+  assert.ok(vector.length > 30);
+  await page.click('#tab-schedule');
+  assert.ok(await page.isVisible('#timeline'));
+  await page.click('#tab-memory');
+  assert.equal(await page.locator('#memory-slice option').count(), 24);
+  await page.click('#tab-usage');
+  assert.match(await page.textContent('#usage-sum'), /65,521 ISS ticks.*256.*205,969 instructions.*46 of 80 queues/);
+  await page.keyboard.press('Escape');
+  await done();
+  assert.equal(await page.textContent('#tale'), 'Once upon a time, there was a little girl named Lily');
+  assert.equal(await page.locator('#choices button').count(), 8);
+  assert.equal(await page.getAttribute('#t8-arch', 'max'), '12180327');
+  assert.equal(await page.locator('#t8-step option').count(), 12);
+  assert.equal(await page.locator('#t8-launch option').count(), 158);
+  await page.selectOption('#t8-step', '1');
+  await launch('vector0');
+  assert.equal(await page.locator('#t8-launch option').count(), 118);
+  await at('t8-arch', 2001977);
+  await launch('contract131');
+  assert.equal(await page.inputValue('#cycle'), '32888');
+  await page.selectOption('#values', { index: 1 });
+  assert.equal(await page.textContent('#vector'), vector);
+  await page.keyboard.press('Escape');
+  await page.click('#choices li:last-child button');
+  await page.waitForFunction(() => document.getElementById('t8-step').value === '11');
+  await shot(page, '8m-lm-head');
+  for (const width of [320, 390, 768, 1001, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    assert.ok(await page.evaluate(() => {
+      const ids = ['t8-nav', 'cycle', 't8-arch', 't8-launch', 't8-head', 'scrub', 'play'];
+      return ids.every(id => {
+        const b = document.getElementById(id).getBoundingClientRect();
+        return b.width > 0 && b.left >= 0 && b.right <= innerWidth + 1 && b.bottom <= innerHeight + 1;
+      });
+    }), 'cycle controls fit at ' + width);
+  }
+  await page.selectOption('#example', first);
+  await page.waitForSelector('#source:visible');
+  assert.equal(await page.isVisible('#t8-nav'), false);
+  await page.click('#run');
+  await says(page, 'Ran 17 cycles. Every result is as expected');
+});
+
+if (online) test('a scheduled 3M story word cannot assemble the new TinyStories-8M binary as editor text', async t => {
+  const page = await open(t);
+  await page.click('#try-story');
+  await page.waitForFunction(() => !document.getElementById('tell').hidden && document.getElementById('run').textContent === 'Stop');
+  // A 3M word may finish while the 8M assets are arriving. Hold the manifest
+  // until the previous run has had time to queue a follow-up word.
+  await page.route('**/tang/manifest.json', async request => {
+    await page.waitForFunction(() => document.getElementById('tale').textContent.length > 0);
+    await request.continue();
+  });
+  await page.click('#try-tang');
+  await page.waitForURL(base + '#example=tinystories-8m');
+  await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
+  assert.equal(await page.textContent('#run'), 'Run 8M');
+  assert.match(await page.textContent('#status'), /Ready to run/);
+  assert.ok(await page.isVisible('#story'));
+  assert.ok(await page.evaluate(() => document.getElementById('panel-results').hidden));
 });

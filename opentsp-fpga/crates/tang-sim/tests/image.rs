@@ -2,6 +2,21 @@
 use ots_profile::Profile;
 use std::path::Path;
 use tang_sim::Board;
+use tsp_iss::Observer;
+
+#[derive(Default)]
+struct Writes {
+    events: Vec<(u64, u8, u32, [u8; 32])>,
+    dispatches: Vec<(u64, u16)>,
+}
+impl Observer for Writes {
+    fn sram(&mut self, c: u64, s: u8, a: u32, v: &[u8]) {
+        self.events.push((c, s, a, v[..32].try_into().unwrap()));
+    }
+    fn dispatch(&mut self, c: u64, q: u16) {
+        self.dispatches.push((c, q));
+    }
+}
 
 const PROFILE: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../config/tang138k.json");
 
@@ -33,6 +48,12 @@ fn check_entry_points() {
     let load = |data| Board::from_image(&profile, data, None);
     let board = load(image()).unwrap();
     assert_eq!(board.totals.stages, 1);
+    let mut observer = Writes::default();
+    assert!(board.replay(&profile, 0, &mut observer).is_err());
+    let traced = Board::with_history(&profile, image(), None).unwrap();
+    assert!(traced.replay(&profile, 0, &mut observer).is_ok());
+    assert!(traced.replay(&profile, 1, &mut observer).is_err());
+    assert_eq!(traced.totals, board.totals);
     assert!(board.launches(false).is_empty());
     assert_eq!(board.launches(true), &[("@0".to_string(), 0)]);
     assert_eq!(board.end_token(), 65535);
@@ -96,4 +117,48 @@ fn compare_package() {
         assert_eq!(linked.cache().unwrap(), split.cache().unwrap());
     }
     assert_eq!(linked.totals.cycles, 12180327);
+}
+
+// Check history in reverse order, after later launches have overwritten SRAM and
+// updated the very same DDR vectors (including single-byte writes to transposed V).
+#[test]
+#[ignore = "set TANG_TEST_PACKAGE to the compiled TinyStories-8M directory"]
+fn rewind_keeps_the_live_sequencer_intact() {
+    on_big_stack(check_rewind);
+}
+
+fn check_rewind() {
+    let dir = std::env::var("TANG_TEST_PACKAGE").unwrap();
+    let profile = Profile::load_file("tang138k", PROFILE).unwrap();
+    let image = std::fs::read(Path::new(&dir).join("image.bin")).unwrap();
+    let mut b = Board::with_history(&profile, image, Some((1197568, 1263104))).unwrap();
+    let mut snapshots = Vec::new();
+    let mut next = None;
+    for (pos, token) in [7454, 2402, 257, 640, 11, 612, 373, 257, 1310, 2576, 3706].into_iter().enumerate() {
+        let predict = pos >= 3;
+        if let Some(id) = next {
+            assert_eq!(token, id);
+        }
+        for k in 0..b.launches(predict).len() {
+            let mut live = Writes::default();
+            next = b.launch(token, pos as u64, predict, k, Some(&mut live)).unwrap();
+            snapshots.push(live);
+        }
+        assert_eq!(next.is_some(), predict);
+    }
+    assert_eq!(next, Some(20037));
+    let kv = b.cache().unwrap().to_vec();
+    let end = b.totals;
+    assert_eq!(end.cycles, 12180327);
+    for (i, live) in snapshots.into_iter().enumerate().rev() {
+        let mut replay = Writes::default();
+        b.replay(&profile, i + 1, &mut replay).unwrap();
+        assert_eq!(live.dispatches, replay.dispatches, "dispatch launch {}", i + 1);
+        assert_eq!(live.events, replay.events, "SRAM writes launch {}", i + 1);
+    }
+    for (s, a, v) in b.initial_sram(end.stages as usize).unwrap() {
+        assert_eq!(*v, b.sram(s, a).unwrap());
+    }
+    assert_eq!(b.cache().unwrap(), kv);
+    assert_eq!(b.totals, end);
 }

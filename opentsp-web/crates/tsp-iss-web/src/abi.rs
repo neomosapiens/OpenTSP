@@ -13,6 +13,9 @@
 //! | [`TANG_IMAGE`] | KV observation interval in vectors, linked `image.bin` | boot summary and IQ directory |
 //! | [`TANG_TOKEN`] | input ID and prediction flag | next ID, counters per launch |
 //! | [`TANG_CACHE`] | {} | summary, output (raw KV bytes) |
+//! | [`TANG_ADVANCE`] | start or continue a token, optional capture | launches, optional tables and DMA |
+//! | [`TANG_TRACE`] | zero-based launch number | tables and DMA for this restart |
+//! | [`TANG_MACHINE`] | {} | chip geometry, no model required |
 //!
 //! The request is `{"source", "data", "config"?, "max_cycles"?, "trace"?}`. The module is built to abort on panic: a trap
 //! leaves the message in the [`PANIC`] result, and the page starts a new instance.
@@ -35,6 +38,12 @@ pub const TANG_IMAGE: u32 = 4;
 pub const TANG_TOKEN: u32 = 5;
 /// Export the current KV interval for comparison with the native simulator.
 pub const TANG_CACHE: u32 = 6;
+/// Run one or more launches, yielding to the viewer at restart boundaries.
+pub const TANG_ADVANCE: u32 = 7;
+/// Inspect a completed launch on an isolated ISS, including boot (zero).
+pub const TANG_TRACE: u32 = 8;
+/// Describe the prototype before loading a linked image.
+pub const TANG_MACHINE: u32 = 9;
 
 /// Results 0..5 are the tables of [`Table`]; this one is the summary JSON.
 pub const SUMMARY: u32 = 16;
@@ -140,8 +149,10 @@ fn call(op: u32, args: Vec<Vec<u8>>, s: &mut State) -> Result<Value, Problem> {
             s.output = crate::assemble(&r.source, r.config.as_deref())?.object();
             Ok(json!({"ok": true}))
         }
-        TANG_IMAGE | TANG_TOKEN | TANG_CACHE => crate::tang::call(op, &head, args.next(), &mut s.output, progress)
-            .map_err(|e| Problem::new(PROGRAM, None, e)),
+        TANG_IMAGE | TANG_TOKEN | TANG_CACHE | TANG_ADVANCE | TANG_TRACE | TANG_MACHINE => {
+            crate::tang::call(op, &head, args.next(), &mut s.output, &mut s.recording, progress)
+                .map_err(|e| Problem::new(PROGRAM, None, e))
+        }
         _ => Err(Problem::new(PROGRAM, None, format!("unknown operation {op}"))),
     }
 }

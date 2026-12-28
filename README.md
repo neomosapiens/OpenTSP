@@ -41,7 +41,7 @@ The 2020 paper introduces the functionally sliced processor. The 2022 paper desc
 
 ## Browser playground
 
-[Run TinyStories-8M on the Tang simulator](https://neomosapiens.github.io/OpenTSP/playground/tang/) · [Try the TinyStories 3M editor example](https://neomosapiens.github.io/OpenTSP/playground/#example=tinystories) · [OpenTSP website](https://neomosapiens.github.io/OpenTSP/)
+[Watch TinyStories-8M run cycle by cycle](https://neomosapiens.github.io/OpenTSP/playground/#example=tinystories-8m) · [Try the TinyStories 3M editor example](https://neomosapiens.github.io/OpenTSP/playground/#example=tinystories) · [OpenTSP website](https://neomosapiens.github.io/OpenTSP/)
 
 The [Tang playground](opentsp-web/README.md#tinystories-8m-on-tang) executes the TSPC binary from the FPGA example on the two-superlane WebAssembly simulator. Load the verified image from disk or bind the original weights on demand. Try your own prompt, inspect queue dispatches and compare the generated IDs, cycles and KV digest with the board example.
 

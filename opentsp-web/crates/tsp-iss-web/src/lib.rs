@@ -241,35 +241,44 @@ impl Assembled {
 
     /// The machine as the page draws it: sizes, and for each queue its unit and the stream registers it reads and writes.
     pub fn machine_json(&self) -> Value {
-        let g = &self.geom;
-        let gap = |v: Option<u8>| v.map_or(Value::Null, Value::from);
-        let queues: Vec<Value> = (0..tsp_iss::geom::DATA_QUEUES)
-            .filter(|&q| queue_present(g, q))
-            .map(|q| {
-                let u = issuer_of(q);
-                let inst = u.slice as usize;
-                json!({
-                    "id": q,
-                    "name": queue_name(q as u16),
-                    "unit": u.unit.name(),
-                    "read": [gap(read_gap(g, u.unit, inst, RowId::E)), gap(read_gap(g, u.unit, inst, RowId::W))],
-                    "write": [gap(write_gap(g, u.unit, inst, RowId::E)), gap(write_gap(g, u.unit, inst, RowId::W))],
-                })
-            })
-            .collect();
-        json!({
-            "profile": self.profile.name(),
-            "config": String::from_utf8_lossy(self.profile.bytes()),
-            "vlanes": g.vlanes,
-            "superlanes": g.superlanes,
-            "words_per_slice": g.words_per_slice,
-            "registers": self.profile.uint("geometry.srf_positions").unwrap_or(45),
-            "queues": queues,
-            "externs": self.program.externs.iter()
+        let mut machine = machine_json(&self.profile, &self.geom);
+        machine["externs"] = Value::Array(
+            self.program
+                .externs
+                .iter()
                 .map(|x| json!({"name": x.name, "slice": x.slice, "addr": x.addr, "size": x.size}))
-                .collect::<Vec<_>>(),
-        })
+                .collect(),
+        );
+        machine
     }
+}
+
+fn machine_json(profile: &Profile, g: &Geom) -> Value {
+    let gap = |v: Option<u8>| v.map_or(Value::Null, Value::from);
+    let queues: Vec<Value> = (0..tsp_iss::geom::DATA_QUEUES)
+        .filter(|&q| queue_present(g, q))
+        .map(|q| {
+            let u = issuer_of(q);
+            let inst = u.slice as usize;
+            json!({
+                "id": q,
+                "name": queue_name(q as u16),
+                "unit": u.unit.name(),
+                "read": [gap(read_gap(g, u.unit, inst, RowId::E)), gap(read_gap(g, u.unit, inst, RowId::W))],
+                "write": [gap(write_gap(g, u.unit, inst, RowId::E)), gap(write_gap(g, u.unit, inst, RowId::W))],
+            })
+        })
+        .collect();
+    json!({
+        "profile": profile.name(),
+        "config": String::from_utf8_lossy(profile.bytes()),
+        "vlanes": g.vlanes,
+        "superlanes": g.superlanes,
+        "words_per_slice": g.words_per_slice,
+        "registers": profile.uint("geometry.srf_positions").unwrap_or(45),
+        "queues": queues,
+        "externs": [],
+    })
 }
 
 /// What a run gave.

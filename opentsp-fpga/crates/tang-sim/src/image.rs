@@ -102,6 +102,15 @@ impl Board {
     /// The optional KV interval (vector addresses, end exclusive) is for observation only.
     /// As with the directory loader, use a trusted deployment and verify its digest before loading.
     pub fn from_image(profile: &Profile, ddr: Vec<u8>, kv: Option<(usize, usize)>) -> Result<Self, Error> {
+        Self::load_image(profile, ddr, kv, false)
+    }
+
+    /// Boot as in [`Board::from_image`], retaining restart boundaries for [`Board::replay`].
+    pub fn with_history(profile: &Profile, ddr: Vec<u8>, kv: Option<(usize, usize)>) -> Result<Self, Error> {
+        Self::load_image(profile, ddr, kv, true)
+    }
+
+    fn load_image(profile: &Profile, ddr: Vec<u8>, kv: Option<(usize, usize)>, record: bool) -> Result<Self, Error> {
         if ddr.is_empty() || !ddr.len().is_multiple_of(VECTOR) || ddr.len() / VECTOR > 1 << 25 {
             return Err("invalid linked image length".into());
         }
@@ -148,6 +157,7 @@ impl Board {
             return Err("invalid boot, prefill or decode lists".into());
         }
         Self {
+            history: record.then(super::History::default),
             chip: Machine::new(profile, 0, Box::new(NoLinks))?,
             ddr,
             stages,

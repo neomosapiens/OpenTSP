@@ -4,14 +4,19 @@
 //! engine do on the board: restart the chip (SRAM keeps its contents), load the queue images, stream the stage's vectors from DDR
 //! through the ingress FIFO, and write what the chip sends back to DDR. It never computes on the data it moves.
 #![warn(missing_docs)]
+mod history;
 mod image;
+use history::History;
 use ots_isa::Code;
 use ots_profile::Profile;
 use serde_json::Value;
 use std::collections::HashMap;
 use std::path::Path;
+use tsp_iss::driver::execute::ExecElement;
 use tsp_iss::geom::MAX_LANES;
 use tsp_iss::host::{HostEvent, HostKind};
+use tsp_iss::observe::HostDma;
+use tsp_iss::{Hold, Row};
 use tsp_iss::{Machine, NoLinks, Observer};
 
 /// Bytes of a vector: 32 lanes.
@@ -101,13 +106,64 @@ pub struct Fault {
     pub drop_writes: bool,
 }
 
-struct Diagnostics<'a> {
+struct Diagnostics<'a, 'b> {
+    history: Option<&'a mut History>,
+    tap: Option<&'b mut dyn Observer>,
     problems: Vec<String>,
     counts: &'a mut [u32],
 }
 
-impl Observer for Diagnostics<'_> {
-    fn dispatch(&mut self, _: u64, queue: u16) {
+// The live viewer needs the same data-plane hooks as a stand-alone ISS run. Keep
+// diagnosis, dispatch counts and the restart journal active with or without a viewer.
+impl Observer for Diagnostics<'_, '_> {
+    fn sram(&mut self, c: u64, slice: u8, addr: u32, bytes: &[u8]) {
+        if let Some(h) = &mut self.history {
+            h.store(slice, addr, bytes);
+        }
+        if let Some(t) = &mut self.tap {
+            t.sram(c, slice, addr, bytes);
+        }
+    }
+    fn srf(&mut self, c: u64, row: Row, stream: u8, gap: u8, bytes: &[u8]) {
+        if let Some(t) = &mut self.tap {
+            t.srf(c, row, stream, gap, bytes);
+        }
+    }
+    fn host_dma(&mut self, c: u64, what: HostDma) {
+        if let Some(t) = &mut self.tap {
+            t.host_dma(c, what);
+        }
+    }
+    fn tracks_waits(&self) -> bool {
+        self.tap.as_ref().is_some_and(|t| t.tracks_waits())
+    }
+    fn wait(&mut self, c: u64, q: u16, why: Hold, since: u64) {
+        if let Some(t) = &mut self.tap {
+            t.wait(c, q, why, since);
+        }
+    }
+    fn profiling(&self) -> bool {
+        self.tap.as_ref().is_some_and(|t| t.profiling())
+    }
+    fn exec_element(&mut self, e: &ExecElement) {
+        if let Some(t) = &mut self.tap {
+            t.exec_element(e);
+        }
+    }
+    fn exec_begin(&mut self, entry: usize, queue: usize, c: u64) {
+        if let Some(t) = &mut self.tap {
+            t.exec_begin(entry, queue, c);
+        }
+    }
+    fn horizon_event(&mut self, at: u64) {
+        if let Some(t) = &mut self.tap {
+            t.horizon_event(at);
+        }
+    }
+    fn dispatch(&mut self, c: u64, queue: u16) {
+        if let Some(t) = &mut self.tap {
+            t.dispatch(c, queue);
+        }
         if let Some(n) = self.counts.get_mut(queue as usize) {
             *n += 1;
         }
@@ -122,6 +178,7 @@ impl Observer for Diagnostics<'_> {
 
 /// The board: DDR, chip and token loop.
 pub struct Board {
+    history: Option<History>,
     chip: Machine,
     ddr: Vec<u8>,
     stages: HashMap<String, Stage>,
@@ -194,6 +251,7 @@ impl Board {
         }
         let profile = Profile::load_file("tang138k", profile).map_err(|e| e.to_string())?;
         let board = Board {
+            history: None,
             chip: Machine::new(&profile, 0, Box::new(NoLinks))?,
             ddr: std::fs::read(package.join("ddr.bin")).map_err(|e| format!("ddr.bin: {e}"))?,
             stages,
@@ -237,35 +295,24 @@ impl Board {
         self.end_token
     }
 
-    fn vector(&self, address: u64) -> Result<&[u8], Error> {
-        if address >= (self.ddr.len() / VECTOR) as u64 {
-            return Err(format!("DDR vector {address} does not exist"));
-        }
-        let at = address as usize * VECTOR;
-        Ok(&self.ddr[at..at + VECTOR])
-    }
-
     /// Run one stage. Returns the vectors the chip sent to the host itself. Any diagnostic or lint is an error.
     pub fn run(&mut self, name: &str, counters: Counters) -> Result<Vec<[u8; VECTOR]>, Error> {
-        let stage = self.stages.get(name).ok_or_else(|| format!("no stage {name}"))?.clone();
+        self.run_with(name, counters, None)
+    }
+
+    fn run_with(
+        &mut self,
+        name: &str,
+        counters: Counters,
+        tap: Option<&mut dyn Observer>,
+    ) -> Result<Vec<[u8; VECTOR]>, Error> {
+        let stage = self.stages.get(name).ok_or_else(|| format!("no stage {name}"))?;
         let fail = |e: String| format!("stage {name}, {counters:?}: {e}");
-        self.chip.restart_with_links(Box::new(NoLinks));
-        for (q, units) in &stage.images {
-            self.chip.load_image(*q, units).map_err(|e| fail(e.to_string()))?;
-        }
-        let mut events = Vec::new();
-        for t in &stage.into {
-            for a in t.addresses(counters) {
-                let mut lanes = Box::new([0; MAX_LANES]);
-                lanes[..VECTOR].copy_from_slice(self.vector(a)?);
-                events.push(HostEvent { cycle: self.fault.late + events.len() as u64, kind: HostKind::Dma(lanes) });
-            }
-        }
-        let vectors = events.len() as u64;
+        let vectors = prepare(&mut self.chip, stage, counters, self.fault.late, &self.ddr, None).map_err(fail)?;
         let start = vectors.min(PRIMED);
-        self.chip.set_host_script(events, start);
         self.dispatches.fill(0);
-        let mut seen = Diagnostics { problems: Vec::new(), counts: &mut self.dispatches };
+        let mut seen =
+            Diagnostics { problems: Vec::new(), counts: &mut self.dispatches, history: self.history.as_mut(), tap };
         let end = self.chip.run(MAX_CYCLES, &mut seen).map_err(|e| fail(format!("{e:?}")))?;
         if let Some(first) = seen.problems.first() {
             return Err(fail(format!("{} diagnostics, first: {first}", seen.problems.len())));
@@ -288,12 +335,15 @@ impl Board {
             let lane = (t.counter(counters) % 32) as usize;
             for a in t.addresses(counters) {
                 let v = sent.next().ok_or_else(|| fail("the chip sent too few vectors".into()))?;
-                self.vector(a)?;
+                vector(&self.ddr, a)?;
                 self.totals.written += 1;
                 if self.fault.drop_writes {
                     continue;
                 }
                 let word = &mut self.ddr[a as usize * VECTOR..][..VECTOR];
+                if let Some(h) = &mut self.history {
+                    h.overwrite(a, word);
+                }
                 if t.lane {
                     word[lane] = v[lane];
                 } else {
@@ -304,6 +354,9 @@ impl Board {
         if sent.next().is_some() {
             return Err(fail("the chip sent too many vectors".into()));
         }
+        if let Some(h) = &mut self.history {
+            h.finish(name, counters, self.fault.late, end.last_cycle.unwrap_or(0));
+        }
         Ok(kept)
     }
 
@@ -311,6 +364,24 @@ impl Board {
     pub fn sram(&self, slice: u8, address: u32) -> Result<[u8; VECTOR], Error> {
         let w = self.chip.sram_word(slice, address).map_err(|e| e.to_string())?;
         Ok(<[u8; VECTOR]>::try_from(&w[..VECTOR]).expect("a vector has 32 lanes"))
+    }
+
+    /// Run the indicated launch of a token, optionally observing its execution, streams,
+    /// SRAM, DMA, dispatches and waits. Like `token`, return a prediction if the chip sent one.
+    pub fn launch(
+        &mut self,
+        token: u64,
+        position: u64,
+        predict: bool,
+        index: usize,
+        tap: Option<&mut dyn Observer>,
+    ) -> Result<Option<u64>, Error> {
+        if position >= self.positions {
+            return Err(format!("position {position}: the program holds {}", self.positions));
+        }
+        let (name, layer) = self.launches(predict).get(index).ok_or("unknown launch")?.clone();
+        let kept = self.run_with(&name, Counters { layer, position, token }, tap)?;
+        Ok(if let [low, high] = kept[..] { Some(u64::from(low[0]) | u64::from(high[0]) << 8) } else { None })
     }
 
     /// Run one token at `position`; the next token when `predict`, else only the cache is updated. `after` sees the board after
@@ -325,15 +396,49 @@ impl Board {
         if position >= self.positions {
             return Err(format!("position {position}: the program holds {}", self.positions));
         }
-        let steps = if predict { self.generate.clone() } else { self.prompt.clone() };
         let mut next = None;
-        for (name, layer) in steps {
-            let kept = self.run(&name, Counters { layer, position, token })?;
-            if let [low, high] = kept[..] {
-                next = Some(u64::from(low[0]) | u64::from(high[0]) << 8);
-            }
-            after(self, &name, layer)?;
+        for index in 0..self.launches(predict).len() {
+            next = self.launch(token, position, predict, index, None)?.or(next);
+            let (name, layer) = &self.launches(predict)[index];
+            after(self, name, *layer)?;
         }
         Ok(next)
     }
+}
+
+fn vector(ddr: &[u8], address: u64) -> Result<&[u8], Error> {
+    if address >= (ddr.len() / VECTOR) as u64 {
+        return Err(format!("DDR vector {address} does not exist"));
+    }
+    let at = address as usize * VECTOR;
+    Ok(&ddr[at..at + VECTOR])
+}
+
+// The same sequencer for live execution and historical inspection. Host events
+// prime the FIFO before the chip starts, even for a stage shorter than PRIMED.
+fn prepare(
+    chip: &mut Machine,
+    stage: &Stage,
+    counters: Counters,
+    late: u64,
+    ddr: &[u8],
+    past: Option<(&History, usize)>,
+) -> Result<u64, Error> {
+    chip.restart_with_links(Box::new(NoLinks));
+    for (q, units) in &stage.images {
+        chip.load_image(*q, units).map_err(|e| e.to_string())?;
+    }
+    let mut events = Vec::new();
+    for t in &stage.into {
+        for a in t.addresses(counters) {
+            let mut lanes = Box::new([0; MAX_LANES]);
+            let current = vector(ddr, a)?;
+            let bytes = past.and_then(|(h, k)| h.original(k, a)).map_or(current, |w| &w[..]);
+            lanes[..VECTOR].copy_from_slice(bytes);
+            events.push(HostEvent { cycle: late + events.len() as u64, kind: HostKind::Dma(lanes) });
+        }
+    }
+    let vectors = events.len() as u64;
+    chip.set_host_script(events, vectors.min(PRIMED));
+    Ok(vectors)
 }

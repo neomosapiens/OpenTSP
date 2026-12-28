@@ -91,6 +91,10 @@ function checkLinks(html, directory, minimumLinks) {
   const links = [...html.matchAll(/ href="([^"]+)"/g)].map(m => m[1]);
   assert.ok(links.length > minimumLinks);
   const examples = JSON.parse(readFileSync(join(site, 'playground/examples/index.json'))).map(x => x.id);
+  // The linked TSPC binary is loaded dynamically, outside the assembly catalogue.
+  if (existsSync(join(site, 'playground/tang/manifest.json')) &&
+      existsSync(join(site, 'playground/tang/playground.js')) &&
+      readFileSync(join(site, 'playground/js/app.js'), 'utf8').includes("'tinystories-8m'")) examples.push('tinystories-8m');
   for (const link of links) {
     const [address, anchor] = link.split('#');
     if (link.startsWith(REPOSITORY)) {
@@ -107,7 +111,7 @@ function checkLinks(html, directory, minimumLinks) {
     } else {
       const path = join(site, directory, address || 'index.html');
       assert.ok(existsSync(path.endsWith('/') ? join(path, 'index.html') : path), link);
-      if (address === 'playground/' && anchor) assert.ok(examples.includes(anchor.replace('example=', '')), link);
+      if (address.endsWith('playground/') && anchor) assert.ok(examples.includes(anchor.replace('example=', '')), link);
       if (!address) assert.ok(ids.includes(anchor), link);
       if (address === '../' && anchor) assert.ok(readFileSync(join(site, 'index.html'), 'utf8').includes(`id="${anchor}"`), link);
     }
@@ -117,8 +121,8 @@ function checkLinks(html, directory, minimumLinks) {
 test('every link leads to a file, a heading or a part of the page', () => {
   checkLinks(html, '.', 50);
   checkLinks(story, 'ai-native', 20);
-  assert.ok(html.includes('href="playground/tang/"'));
-  assert.ok(story.includes('href="../playground/tang/"'));
+  assert.ok(html.includes('href="playground/#example=tinystories-8m"'));
+  assert.ok(story.includes('href="../playground/#example=tinystories-8m"'));
   assert.equal(html.includes('href="playground/#example=tinystories"'), existsSync(join(site, 'playground/examples/tinystories.layout.gz')));
 });
 

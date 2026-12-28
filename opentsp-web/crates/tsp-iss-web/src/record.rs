@@ -296,12 +296,20 @@ pub struct Tap<'a, 'b> {
     rec: &'a mut Recording,
     progress: &'a mut dyn FnMut(u64),
     ticks: u32,
+    dma: Option<&'a mut Vec<u8>>,
 }
 
 impl<'a, 'b> Tap<'a, 'b> {
     /// Observe into `rec`, forwarding to `trace`.
     pub fn new(trace: &'a mut TraceObserver<'b>, rec: &'a mut Recording, progress: &'a mut dyn FnMut(u64)) -> Self {
-        Tap { trace, rec, progress, ticks: 0 }
+        Tap { trace, rec, progress, ticks: 0, dma: None }
+    }
+
+    /// Use a packed DMA table instead of bounded text notes. The low two bits of
+    /// each little-endian u32 are In/Wait/Out (0/1/2), the upper bits the cycle.
+    pub(crate) fn with_dma(mut self, output: &'a mut Vec<u8>) -> Self {
+        self.dma = Some(output);
+        self
     }
 }
 
@@ -436,6 +444,15 @@ impl Observer for Tap<'_, '_> {
     }
 
     fn host_dma(&mut self, c: u64, what: HostDma) {
+        if let Some(dma) = self.dma.as_mut() {
+            let kind = match what {
+                HostDma::In => 0,
+                HostDma::Wait => 1,
+                HostDma::Out => 2,
+            };
+            dma.extend(((column(c) << 2) | kind).to_le_bytes());
+            return;
+        }
         let text = match what {
             HostDma::In => "the host pushed a vector into the ingress FIFO",
             HostDma::Wait => "the ingress FIFO is full: the host's vector waits",

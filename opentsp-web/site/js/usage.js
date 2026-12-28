@@ -43,7 +43,7 @@ export class Usage {
       for (const s of spans) part.add(recording.exec, s.from, s.to, place);
       return part;
     };
-    this.whole = make('Whole run', [{ from: 0, to: recording.last }]);
+    this.whole = make(recording.summary?.launch === undefined ? 'Whole run' : 'This launch', [{ from: 0, to: recording.last }]);
     const { list = [], groups = [] } = recording.stages ?? {};
     this.stages = [...Map.groupBy(list, s => s.name)].map(([name, spans]) => make(name, spans));
     // a group of one stage says nothing that its stage does not
@@ -96,7 +96,8 @@ export class UsagePanel {
     const { cycles, instructions, units } = part;
     const queues = units.flatMap(u => u.queues);
     $('usage-sum').textContent = [
-      plural(cycles, 'cycle'),
+      ...(this.#recording.summary.launch === undefined ? [plural(cycles, 'cycle')] :
+        [plural(cycles, 'ISS tick') + ' including ' + this.#recording.summary.prime + ' to prime the FIFO', plural(instructions, 'instruction')]),
       `${(instructions / cycles).toFixed(1)} instructions per cycle on average`,
       `${queues.filter(q => q.worked).length} of ${plural(queues.length, 'queue')} used`,
       ...(this.#recording.summary.recording.truncated_at === null ? [] : [`counted up to cycle ${this.#recording.last.toLocaleString('en')}, where the recording ends`]),

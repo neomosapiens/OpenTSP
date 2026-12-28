@@ -1,6 +1,6 @@
 # OpenTSP playground
 
-[Run the TinyStories-8M FPGA binary](https://neomosapiens.github.io/OpenTSP/playground/tang/) · [Try the 3M editor example](https://neomosapiens.github.io/OpenTSP/playground/#example=tinystories)
+[Run the TinyStories-8M FPGA binary](https://neomosapiens.github.io/OpenTSP/playground/#example=tinystories-8m) · [Try the 3M editor example](https://neomosapiens.github.io/OpenTSP/playground/#example=tinystories)
 
 The playground runs OpenTSP programs in a browser tab. The page assembles `.ots` text and executes it on the Rust [instruction-set simulator](../opentsp-iss/README.md), compiled to WebAssembly: every cycle is worked out on the reader's own machine, and a line under the chip says so and counts the cycles. The program stands on the left and the chip on the right. While the run plays, the lines that execute light up, and so do the units of the chip and the values on its streams. The page then lists the results and the problems, each at its source line. The site is a directory of static files. Programs and data stay in the browser: there is no server part, and the page stores nothing.
 
@@ -64,21 +64,29 @@ The types are `hex`, `i8`, `u8`, `i16`, `u16`, `i32`, `u32`, `f16` and `f32`. A 
 
 ## TinyStories-8M on Tang
 
-[Open the Tang playground](https://neomosapiens.github.io/OpenTSP/playground/tang/) or choose **8M · TSPC** in the editor. The browser runs the [TSPC image used on the Tang Mega 138K Pro](../docs/fpga-prototype.md#a-complete-request) on the Rust ISS with a simulated sequencer and DDR. The program performs both lookups, all eight GPT-Neo blocks, attention and KV updates, the 50,257-way vocabulary projection and greedy first-index selection. The browser handles text, file loading and display. No FPGA connection is required.
+[Open TinyStories-8M in the Playground](https://neomosapiens.github.io/OpenTSP/playground/#example=tinystories-8m) or choose **8M · TSPC** in the editor. The browser runs the [TSPC image used on the Tang Mega 138K Pro](../docs/fpga-prototype.md#a-complete-request) on the Rust ISS with a simulated sequencer and DDR. The program performs both lookups, all eight GPT-Neo blocks, attention and KV updates, the 50,257-way vocabulary projection and greedy first-index selection. The browser handles text, file loading and display. No FPGA connection is required.
 
 ### Start a sequence
 
 1. Keep **Once upon a time** and **8** for the board example, or type your own opening. Press **Run 8M**. On the first online run, allow about 114.5 MB for the [original model and tokenizer](https://huggingface.co/roneneldan/TinyStories-8M/tree/8612e3b15c66ffa94eaa6ee0de5c96edd2d630af). A verified image stays in memory for reuse in the tab.
-2. The **Board example** button restores the default inputs. A fresh run includes the 234-cycle boot. The three earlier inputs each take 479,071 cycles. The last input generates the first output. Eight full steps cost 1,342,860 cycles each. The expected total is 12,180,327 architectural cycles. Compare the returned IDs, cycle count and 2 MiB KV digest with the [run record](../docs/tang138k-run.json). A matching run ends in “a little girl named Lily”.
-3. Set **New tokens** and choose **Continue** to use the same state. **Stop** interrupts the worker. **Run 8M** always boots a fresh image. With N input tokens, up to 257 − N outputs fit. A returned ID consumes a position only when fed back. The stop ID is 50256.
-4. Select a generated ID or an input position. One column represents a launch and one row an instruction queue. Before execution, the grid shows the initial text size. After execution, select **ISS dispatches** for counts from the simulator. Repeats and fetched pages can change the work done by the initial text. Choose **LM head** or any column and open **Inspect linked queue words** to see the initial little-endian words at byte offsets within a queue.
-5. Under **Check the program and run**, save the JSON report for the completed sequence. It contains IDs, image and IR-4 identities, the final KV digest, launch counts, DDR vector traffic, dispatch counts and ISS times. The browser reports simulation time. The [board measurement](../docs/fpga-prototype.md#measured-performance) also accounts for stalls, DMA and physical clocks.
+2. **Run 8M** follows the live simulator. **Hold** keeps the viewer on the current launch while generation continues. **Go live** returns to it. **Pause** in the header stops the sequencer at a launch boundary. **Resume** continues from there.
+3. To control execution from the beginning, choose **Step** instead. Boot opens at ISS cycle zero. Use the arrows beside **Play** for one cycle in either direction. Crossing the last recorded cycle in this mode runs exactly one more launch. Playback follows the chosen speed across restarts.
+4. **Example** restores the board inputs. **New run** returns to setup. After a completed run, **Write on** adds the number of outputs set in **Story & model files** while keeping the same KV state. With N input tokens, up to 257 − N outputs fit. A returned ID consumes a position only when fed back. The stop ID is 50256.
+5. For the board example, boot costs 234 cycles. The first three inputs take 479,071 cycles each. The fourth produces the first prediction. Eight decode steps take 1,342,860 cycles each. The expected total is 12,180,327 architectural cycles. **Results** shows the IDs, image digest and final 2 MiB KV digest. Compare them with the [run record](../docs/tang138k-run.json) or save the launch report. A matching run ends in “a little girl named Lily”.
+
+### Read the two timelines
+
+- **Overall** follows the whole sequence in architectural cycles. The colors distinguish prefill, decode and the output head. Select a token, a layer or a specific launch. A generated token chip and the **LM head** shortcut take you to the vocabulary projection. **Latest** returns to the most recent launch.
+- **Cycle** is local to one ISS launch. It starts at zero and includes ingress FIFO priming, up to 256 ticks. During prime the overall cursor stays at the restart boundary. Each launch adds its last ISS cycle minus the number of prime ticks to the board total. The start of the next launch shares that overall boundary. Step with the arrows to see both sides of a restart.
+- The left pane lists instructions in execution order, including repeats and fetched text. Click one to see its execution cycle. **Queue words** shows the original little-endian text at byte offsets within an initial queue. **In this cycle** also lists stalls, dispatches, DMA and writes. Open **Chip** to inspect queue activity or choose a value and see its lanes.
+- The schedule, utilization and memory panes in **Results** follow the selected launch. A preload is a word carried across a restart. The simulator displays architectural events. See the [board measurement](../docs/fpga-prototype.md#measured-performance) for the physical clock, stalls and DMA cost on the FPGA.
+- The [launch overview](https://neomosapiens.github.io/OpenTSP/playground/tang/) is also available. Its grid has one column per launch and one row per queue. Switch between initial text size and ISS dispatch counts, and save per-queue statistics without rendering every cycle.
 
 The LM head includes the 27 `rank` and `contract` launches from 130 to 156. It consumes 810,445 architectural cycles, about 60.4% of a decode step. Launch 157 sends the selected ID. The 118-launch prefill prefix ends at the last required KV write. It skips the LM head.
 
 ### Open the actual binary
 
-Choose **Open local files** or drop files on the Tang page. Local mode makes no model requests. A local web server or HTTPS is required for the simulator and digest checks.
+Choose **Local files** or drop files on the Playground in 8M mode. Local mode makes no model requests. A local web server or HTTPS is required for the simulator and digest checks.
 
 | Files selected together | Behavior |
 |---|---|
@@ -92,6 +100,8 @@ Use the [native IR-0 through IR-4 build](../opentsp-compiler/tspc/docs/tang/READ
 
 [The linker](../opentsp-compiler/tspc/_indexed_io.py) places the boot, prefix and decode lists and header at the end of the binary. [The image loader](../opentsp-fpga/crates/tang-sim/src/image.rs) reads these lists, initial IQ text, layer fields, DMA loops, indexed addresses and lane masks. [The session](crates/tsp-iss-web/src/tang.rs) retains one `tang_sim::Board` in the simulator worker. The board uses the two-superlane [FPGA profile](../opentsp-fpga/config/tang138k.json) and the same chip restart, ingress and egress logic as the [native package runner](../opentsp-fpga/crates/tang-sim/src/lib.rs). The Rust session feeds the selected ID back on later steps. It does not accept a replacement ID during decode.
 
+The viewer keeps one complete [ISS recording](crates/tsp-iss-web/src/record.rs) at a time. At full speed it refreshes at display rate. Every launch remains available through the [restart history](../opentsp-fpga/crates/tang-sim/src/history.rs). The history keeps the last SRAM store and the original DDR vector before the first overwrite of each changed address in each launch. A seek restores the requested inputs on an independent ISS and re-executes the same queue images. It leaves live DDR, the token cursor and the KV cache intact. A partial recording is rejected.
+
 The [test fixture](tests/data/tang138k) holds a compressed suffix beginning at byte 40,766,208, the locations of 108 tensor spans, six broadcast constants and the KV interval. The full image, original checkpoint and KV bytes stay outside the repository. The [online loader](site/tang/image.js) verifies both source files before reading fixed float spans. It never executes pickle data. It fills the same byte planes and f16 tiles as the compiler, including the padded last vocabulary row. Both paths must pass the full image digest before boot. The board record supplies comparison digests and display labels only. An ID is returned by the sequencer's output vectors.
 
 ### Reproduce the tests
@@ -103,7 +113,7 @@ python3 opentsp-web/tang8m.py --download
 just web-tang-test
 ~~~
 
-The tests compare the full statistics digest of 1,618 non-boot launches, IDs, architectural cycles and KV. They also check image corruption and a different story opening. With the original external TSPC package available, set `PKG` to its directory to compare the binary and split-file readers, including initial queue words and state after every token.
+The tests compare the full statistics digest of 1,618 non-boot launches, IDs, architectural cycles and KV. They compare all six ISS tables and DMA for boot and every launch in reverse order, check the KV digest again, reject corrupt images and exercise a different story opening. With the original external TSPC package available, set `PKG` to its directory to compare the binary and split-file readers, including initial queue words and state after every token.
 
 ~~~bash
 TANG_TEST_PACKAGE="$PKG" cargo test --release -p tang-sim --test image -- --include-ignored

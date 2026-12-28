@@ -1,7 +1,7 @@
 import { Simulator, Stopped } from '../js/sim.js';
 import { sha256, verify } from '../js/checkpoint.js';
 import { $, el, gunzip } from '../js/util.js';
-import { loadFiles, matchesBoard } from './image.js';
+import { inputsFor, loadFiles, matchesBoard } from './image.js';
 import { directory, Inspector } from './inspect.js';
 
 const fmt = n => n.toLocaleString('en-US');
@@ -78,11 +78,7 @@ async function begin(signal) {
   const { image, tokenizer } = loaded;
   $('source').textContent = 'Verified image.bin · ' + fmt(image.length) + ' bytes · cached in this tab.';
   const text = $('prompt').value;
-  const inputs = tokenizer ? tokenizer.encode(text) : text.trim().split(/[\s,]+/).map(s => /^\d+$/.test(s) ? Number(s) : NaN);
-  if (!inputs.length || inputs.some(n => !Number.isInteger(n) || n < 0 || n >= 50257)) {
-    throw new Error('Enter at least one valid input. Token IDs range from 0 to 50256.');
-  }
-  if (inputs.length > 256) throw new Error('The opening has ' + inputs.length + ' tokens. The image accepts up to 256.');
+  const inputs = inputsFor(tokenizer, text);
   status('Booting', 'Reading the three entry lists and starting the simulated chip…');
   const { summary: boot } = await call('tangImage', { kv: spec.kv }, [image]);
   signal.throwIfAborted();
