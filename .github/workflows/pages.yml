@@ -48,7 +48,7 @@ jobs:
         run: |
           node --test opentsp-site/tests/site.test.mjs
           node --test opentsp-web/tests/story.test.mjs
-          node --test --test-name-pattern 'the first example runs|TinyStories|writes a story|begins the story|every example runs' opentsp-web/tests/page.test.mjs
+          node --test --test-name-pattern 'the first example runs|TinyStories|writes a story|begins the story|every example runs|the die is drawn|a file with the line ends' opentsp-web/tests/page.test.mjs
           test -s "$OPENTSP_WEB/examples/tinystories.layout.gz"
           test -z "$(find target/site \( -name '*.safetensors*' -o -name '*.bin' -o -name 'tinystories.json.gz' -o -type l \) -print -quit)"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -100,13 +100,19 @@ jobs:
             git push origin HEAD:refs/heads/gh-pages
           fi
 
-          # Pushing with GITHUB_TOKEN does not itself trigger the branch-based Pages build.
-          gh api --method POST "$repo/pages/builds"
           url="https://neomosapiens.github.io/OpenTSP/"
           for attempt in {1..50}; do
             if [[ "$(curl -fsSL --max-time 10 "${url}revision.txt?run=$GITHUB_RUN_ID-$attempt")" == "$GITHUB_SHA" ]]; then
               echo "Published [$GITHUB_SHA]($url)" >> "$GITHUB_STEP_SUMMARY"
               exit 0
+            fi
+            # A token push may not trigger Pages. Allow the automatic build to register
+            # before requesting one, since a duplicate can cancel an active deployment.
+            if (( attempt == 2 )); then
+              latest=$(gh api "$repo/pages/builds/latest" --jq 'select(.status != "errored") | .commit')
+              if [[ "$latest" != "$(git rev-parse HEAD)" ]]; then
+                gh api --method POST "$repo/pages/builds"
+              fi
             fi
             sleep 10
           done

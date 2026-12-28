@@ -930,6 +930,11 @@ test('the die is drawn, and a unit lights up where it works', async t => {
   const page = await open(t, { reducedMotion: 'reduce' });
   await page.waitForFunction(() => !document.getElementById('view').hidden);
   await panel(page, 'chip');
+  // With reduced motion the panel opens before ResizeObserver sizes and paints the canvas.
+  await page.waitForFunction(() => {
+    const c = document.getElementById('chip');
+    return c.clientWidth && c.width === Math.round(c.clientWidth * devicePixelRatio) && c.height === Math.round(c.clientHeight * devicePixelRatio);
+  });
   /** The mean light of a part of the canvas, given in parts of its width and height. */
   const light = (x, y, w, h) =>
     page.$eval(
@@ -1297,6 +1302,8 @@ test('a file with the line ends of Windows is not an edited program', async t =>
   const asks = () => page.evaluate(() => !dispatchEvent(new Event('beforeunload', { cancelable: true })));
   assert.equal(await asks(), false);
   await page.selectOption('#example', 'chain');
+  // The previous program also says Ready while the new example is being fetched.
+  await page.waitForFunction(() => document.getElementById('source').value.startsWith('; basic/vxm_chain'));
   await says(page, 'Ready');
   assert.equal(await page.isVisible('#notice'), false);
   await edit(page, 'bundle', ' bundle');
