@@ -15,6 +15,10 @@ import { Module, execute, root, site } from './harness.mjs';
 const engine = createRequire(import.meta.url)('playwright')[process.env.OPENTSP_BROWSER ?? 'chromium'];
 const TYPES = { '.svg': 'image/svg+xml', '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
 const shots = process.env.OPENTSP_SHOTS;
+const online = existsSync(join(site, 'examples/tinystories.layout.gz'));
+const modelDir = process.env.OPENTSP_TINYSTORIES ?? join(root, 'target/checkpoint');
+const modelURL = 'https://huggingface.co/calum/tinystories-gpt2-3M/resolve/e417318f6fe8533d87dc9ac1baae2df5e739931a/';
+const modelFiles = ['model.safetensors', 'vocab.json'];
 
 /** Nested loops of 65,535 reads: some seconds until the cycle budget ends them. */
 const LONG = `.arch opentsp-tsa
@@ -73,15 +77,19 @@ function reaching(page, target, find) {
   return target;
 }
 
-/** A fresh page, ready to run. Any script error or request to another place fails the test that opened it. */
+/** A fresh page. Serve the two pinned downloads from disk in tests of the online build. */
 async function open(t, options = {}, url = base, fragment = '') {
   const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, ...options });
   const page = await context.newPage();
   page.setDefaultTimeout(10_000);
   const errors = [];
+  if (online) for (const name of modelFiles) {
+    await page.route(modelURL + name, route => route.fulfill({ path: join(modelDir, name), headers: { 'Access-Control-Allow-Origin': '*' } }));
+  }
   page.on('pageerror', e => errors.push(String(e)));
   page.on('console', m => m.type() === 'error' && errors.push(m.text()));
   page.on('request', r => {
+    if (online && modelFiles.some(name => r.url() === modelURL + name) && r.method() === 'GET' && !r.headers().referer) return;
     if (!r.url().startsWith(url) && !/^(blob|data):/.test(r.url())) errors.push(`a request to ${r.url()}`);
   });
   t.after(async () => {
@@ -146,6 +154,20 @@ test('the chip profile and the simulation speed are shown', async t => {
   const [, ms, speed] = /simulated in (\d+) ms · simulation speed: ([\d,]+) cycles\/s/.exec(await page.textContent('#status'));
   // the two agree within their rounding
   assert(Math.abs((Number(speed.replaceAll(',', '')) * Number(ms)) / 1000 / 1_896 - 1) < 0.1, `${speed} in ${ms} ms`);
+});
+
+if (online) test('TinyStories rejects damaged downloads and can use local files without reloading the page', async t => {
+  const page = await open(t);
+  assert.equal(await page.evaluate(() => performance.getEntriesByType('resource').some(e => e.name.includes('huggingface.co'))), false);
+  await page.route(modelURL + modelFiles[0], r => r.fulfill({ body: 'corrupt', headers: { 'Access-Control-Allow-Origin': '*' } }));
+  await page.click('#try-story');
+  await page.waitForFunction(() => document.getElementById('notice').textContent.includes('Unexpected SHA-256'));
+  assert.equal(await page.inputValue('#example'), 'add');
+  assert.equal(await page.isVisible('#open-story'), false);
+  await page.setInputFiles('#notice input[type=file]', modelFiles.map(name => join(modelDir, name)));
+  await page.waitForFunction(() => document.getElementById('tale').textContent.startsWith('Once upon a time there was a little'));
+  assert.equal(await page.inputValue('#example'), 'tinystories');
+  assert.equal(await page.isVisible('#notice'), false);
 });
 
 test('the model writes a story, word by word and by itself', { skip: !existsSync(join(site, 'examples/tinystories.ots')) && 'the site has no story: just web-story-test' }, async t => {

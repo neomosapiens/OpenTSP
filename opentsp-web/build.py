@@ -82,7 +82,7 @@ STORY = {
 }
 
 
-def examples(out, stories):
+def examples(out, stories, online):
     """Copy the examples; a program case of tests/programs is copied as it is, and the page converts it."""
     listed = json.loads((HERE / "examples/index.json").read_text())
     for x in listed:
@@ -108,10 +108,16 @@ def examples(out, stories):
         for key in ("source", "data", "weights", "story"):
             shutil.copyfile(stories / STORY[key], out / STORY[key])
         listed.append(STORY)
+    if online:
+        demo = {k: STORY[k] for k in ("id", "group", "title", "source", "data")}
+        demo["story"] = "tinystories.layout.gz"
+        for key in ("source", "data", "story"):
+            shutil.copyfile(online / demo[key], out / demo[key])
+        listed.insert(first, demo)
     (out / "index.json").write_text(json.dumps(listed, ensure_ascii=False))
 
 
-def site(out, stories=None):
+def site(out, stories=None, online=None):
     """Fill `out` with the site."""
     wasm = module()
     if out.exists() and any(out.iterdir()) and not (out / MODULE).exists():
@@ -123,12 +129,12 @@ def site(out, stories=None):
         shutil.copyfile(picture, out / "images" / picture.name)
     shutil.copyfile(wasm, out / MODULE)
     (out / "reference.json").write_text(json.dumps(reference(), ensure_ascii=False))
-    examples(out / "examples", stories)
+    examples(out / "examples", stories, online)
 
 
 def single(out, page):
     """The built site as one HTML file: the modules joined in dependency order, every other file as base64."""
-    order = ["util", "values", "share", "tokens", "story", "lessons", "sim", "editor", "recording", "explain", "stages", "chip", "weave", "theater", "panels", "usage", "memory", "compare", "timeline", "app"]
+    order = ["util", "values", "share", "tokens", "story", "checkpoint", "lessons", "sim", "editor", "recording", "explain", "stages", "chip", "weave", "theater", "panels", "usage", "memory", "compare", "timeline", "app"]
     names = {p.stem for p in (out / "js").glob("*.js")} - {"worker"}
     if names != set(order):
         sys.exit(f"build.py: the module order does not list {names ^ set(order)}")
@@ -169,11 +175,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--out", type=Path, default=ROOT / "target/web", help="the directory of the site (default target/web)")
     parser.add_argument("--single", type=Path, metavar="FILE", help="also write the site as one HTML file")
-    parser.add_argument("--tinystories", type=Path, metavar="DIR", help="add the whole-model example made by tinystories.py")
+    story = parser.add_mutually_exclusive_group()
+    story.add_argument("--tinystories", type=Path, metavar="DIR", help="add the whole-model example made by tinystories.py")
+    story.add_argument("--tinystories-online", type=Path, metavar="DIR", help="take the layout from tinystories_online.py and load weights on demand")
     args = parser.parse_args()
     if args.tinystories and not (args.tinystories / STORY["source"]).exists():
         sys.exit(f"build.py: {args.tinystories} holds no example: make it with opentsp-web/tinystories.py")
-    site(args.out, args.tinystories)
+    if args.tinystories_online and args.single:
+        parser.error("use --tinystories for a self-contained single file")
+    site(args.out, args.tinystories, args.tinystories_online)
     if args.single:
         single(args.out, args.single)
     size = sum(p.stat().st_size for p in args.out.rglob("*") if p.is_file())

@@ -11,9 +11,9 @@ const place = ([slice, addr]) => `${slice}:0x${addr.toString(16)}`;
 const unhex = s => Uint8Array.from({ length: s.length / 2 }, (_, k) => parseInt(s.slice(2 * k, 2 * k + 2), 16));
 const hex = bytes => Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
 
-/** Little-endian f16 values from base64. */
-function halves(base64) {
-  const b = Uint8Array.from(atob(base64), c => c.charCodeAt(0));
+/** Little-endian f16 values, bound in this tab or read from a base64 string. */
+function halves(data) {
+  const b = typeof data === 'string' ? Uint8Array.from(atob(data), c => c.charCodeAt(0)) : data;
   const v = new Float32Array(b.length / 2);
   for (let k = 0; k < v.length; k++) {
     const x = b[2 * k] | (b[2 * k + 1] << 8);

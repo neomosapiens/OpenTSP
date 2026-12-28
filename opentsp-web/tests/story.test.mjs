@@ -1,10 +1,11 @@
 // The whole-model example of a site built with `--tinystories`: the page's host logic drives the module from token to token, as
 // the numerical reference chose them, and the native simulator gives the same output.
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
 import { gunzipSync } from 'node:zlib';
+import { bindCheckpoint } from '../site/js/checkpoint.js';
 import { Recording } from '../site/js/recording.js';
 import { Stages, parseStages } from '../site/js/stages.js';
 import { Story } from '../site/js/story.js';
@@ -15,8 +16,31 @@ const read = end => readFileSync(join(site, 'examples', `tinystories.${end}`));
 assert(existsSync(join(site, 'examples/tinystories.ots')), `${site} holds no story: just web-story-test`);
 const source = String(read('ots'));
 const first = String(read('txt'));
-const weights = gunzipSync(read('safetensors.gz'));
-const host = JSON.parse(gunzipSync(read('json.gz')));
+const online = existsSync(join(site, 'examples/tinystories.layout.gz'));
+const reference = end => online ? readFileSync(join(root, 'target/tinystories', `tinystories.${end}`)) : read(end);
+const weights = gunzipSync(reference('safetensors.gz'));
+const host = JSON.parse(gunzipSync(reference('json.gz')));
+
+if (online) test('the public layout has empty weight slots and binds to the exact reference package', async () => {
+  const files = readdirSync(join(site, 'examples')).filter(f => f.startsWith('tinystories.'));
+  assert.deepEqual(files.sort(), ['tinystories.layout.gz', 'tinystories.ots', 'tinystories.txt']);
+  const raw = gunzipSync(read('layout.gz'));
+  const start = raw.indexOf(10) + 1;
+  const layout = JSON.parse(raw.subarray(0, start));
+  for (const key of ['tokens', 'words', 'positions', 'embedding', 'reference', 'opening']) assert(!(key in layout.host));
+  for (const [, , width, ...planes] of layout.plan.rows) {
+    for (const offset of planes) assert(raw.subarray(start + offset, start + offset + width).every(b => b === 0));
+  }
+  const directory = process.env.OPENTSP_TINYSTORIES ?? join(root, 'target/checkpoint');
+  const local = ['model.safetensors', 'vocab.json'].map(name => new File([readFileSync(join(directory, name))], name));
+  await assert.rejects(bindCheckpoint(raw, [new File(['corrupt'], local[0].name), local[1]]), /SHA-256/);
+  const bound = await bindCheckpoint(raw, local);
+  assert(weights.equals(bound.bytes));
+  for (const [key, value] of Object.entries(bound.host)) {
+    const actual = value instanceof Uint8Array ? Buffer.from(value).toString('base64') : value;
+    assert.deepEqual(actual, host[key], key);
+  }
+});
 
 const m = new Module();
 const run = (data, more = {}) => {

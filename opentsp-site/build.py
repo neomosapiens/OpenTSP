@@ -37,7 +37,9 @@ SHARED = {
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--out", type=Path, default=ROOT / "target/site", help="the directory of the website (default target/site)")
-    out = parser.parse_args().out
+    parser.add_argument("--tinystories-online", type=Path, metavar="DIR", help="include the on-demand TinyStories demo")
+    args = parser.parse_args()
+    out = args.out
     if out.exists() and any(out.iterdir()) and not (out / "run.json").exists():
         sys.exit(f"build.py: {out} is not empty and holds no earlier build")
     shutil.rmtree(out, ignore_errors=True)
@@ -45,7 +47,13 @@ def main():
     for name, source in SHARED.items():
         (out / name).parent.mkdir(exist_ok=True)
         shutil.copyfile(ROOT / source, out / name)
-    if subprocess.run([sys.executable, str(ROOT / "opentsp-web/build.py"), "--out", str(out / "playground")]).returncode:
+    command = [sys.executable, str(ROOT / "opentsp-web/build.py"), "--out", str(out / "playground")]
+    if args.tinystories_online:
+        command.extend(["--tinystories-online", str(args.tinystories_online)])
+        index = out / "index.html"
+        link = '<a class="button" href="playground/#example=tinystories">Run TinyStories</a>'
+        index.write_text(index.read_text().replace("<!-- TinyStories -->", link))
+    if subprocess.run(command).returncode:
         sys.exit("build.py: the playground was not built")
     size = sum(p.stat().st_size for p in out.rglob("*") if p.is_file())
     print(f"{out}: {size / 1e6:.1f} MB with the playground")

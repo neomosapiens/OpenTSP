@@ -4,7 +4,7 @@ The playground runs OpenTSP programs in a browser tab. The page assembles `.ots`
 
 ![The playground with the TinyStories example: an opening is typed, the model writes the story on, and the program and the chip light up where it works](../docs/media/tinystories-playground.gif)
 
-The screencast shows the [whole-model example](#whole-model-example) at its original speed.
+The screencast shows the [whole-model example](#whole-model-example) at its original speed. [Run TinyStories in your browser](https://neomosapiens.github.io/OpenTSP/playground/#example=tinystories).
 
 ## Build and serve
 
@@ -66,7 +66,17 @@ The menu can hold a complete language model: a GPT-2 with 8 layers and 3 million
 
 In the panel **Story** a reader types an opening of up to 48 tokens. The page splits it as GPT-2 does, and the same program reads it one token a run, with an empty cache, before the model writes on. The example holds the 7,680 tokens whose embeddings training moved the most, enough for simple stories in English; the page names the words of an opening that need others and does not run them. The curly quotes of a phone's keyboard become straight ones.
 
-The weights are not in this repository. Download `pytorch_model.bin` and `vocab.json` of [calum/tinystories-gpt2-3M](https://huggingface.co/calum/tinystories-gpt2-3M) into a directory, then:
+### Published playground
+
+Select **TinyStories** in the top bar or open [the example directly](https://neomosapiens.github.io/OpenTSP/playground/#example=tinystories). Select **Story** to type an opening. Try “A little dragon wanted a friend. One day” and press **Write this story**. Pause with **Stop writing**, then choose a cycle or inspect the results for any layer.
+
+The [model card](https://huggingface.co/calum/tinystories-gpt2-3M#intended-uses--limitations) specifies research use only. When you choose the example, your browser requests two files from Hugging Face (15.5 MB total). The input and computation stay in this tab. The browser checks both SHA-256 digests, packs the weights into the simulator's memory layout and verifies the complete package against the reference packer's digest. It reuses this package within the tab.
+
+If the download fails, choose **Retry** or **Use local model.safetensors and vocab.json**. Select both [model.safetensors](https://huggingface.co/calum/tinystories-gpt2-3M/resolve/e417318f6fe8533d87dc9ac1baae2df5e739931a/model.safetensors) and [vocab.json](https://huggingface.co/calum/tinystories-gpt2-3M/resolve/e417318f6fe8533d87dc9ac1baae2df5e739931a/vocab.json) from this revision. The local files get the same checks. See the [Pages build instructions](../opentsp-site/README.md#github-pages) to reproduce the public layout. Serve it over HTTPS or localhost for Web Crypto.
+
+### Private build with embedded weights
+
+The weights are not in this repository. Download `pytorch_model.bin` or `model.safetensors` and `vocab.json` of [calum/tinystories-gpt2-3M](https://huggingface.co/calum/tinystories-gpt2-3M) into a directory, then:
 
 ~~~bash
 source "${OPENTSP_TOOLCHAIN:-$HOME/.local/opt/opentsp-toolchain}/env.sh"

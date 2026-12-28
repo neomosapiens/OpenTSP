@@ -41,7 +41,9 @@ The 2020 paper introduces the functionally sliced processor. The 2022 paper desc
 
 ## Browser playground
 
-Write a program, run it and watch every cycle on the chip, all in a browser tab. The page runs the Rust simulator compiled to WebAssembly, so nothing is sent to a server. Here an eight-layer TinyStories GPT-2 goes on with a story from an opening typed by the reader, at one simulator run of 16,057 cycles per token.
+[Run TinyStories in the playground](https://neomosapiens.github.io/OpenTSP/playground/#example=tinystories) · [OpenTSP website](https://neomosapiens.github.io/OpenTSP/)
+
+Write a program, run it and watch every cycle on the chip, all in a browser tab. The page runs the Rust simulator compiled to WebAssembly. Choosing TinyStories loads the research model from Hugging Face. Your program and prompts stay in the tab. Here an eight-layer TinyStories GPT-2 goes on with a story from an opening typed by the reader, at one simulator run of 16,057 cycles per token.
 
 ![The playground in a browser: an opening is typed, the model writes the story on, and the program and the chip light up where it works](docs/media/tinystories-playground.gif)
 
