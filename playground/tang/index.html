@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TinyStories-8M · OpenTSP Playground</title>
+<meta name="description" content="Run the TSPC binary used on the Tang Mega 138K Pro in your browser. Follow the model from prompt to token through the instruction queues.">
+<link rel="icon" href="../images/opentsp-icon-dark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="tang.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <a href="../" class="brand"><img src="../images/opentsp-logo-dark.svg" alt="OpenTSP"> <span>Playground</span></a>
+  <nav aria-label="Playground"><a href="../../ai-native/">FPGA</a><a href="../">Editor</a><a href="../#example=tinystories">3M</a><a href="https://github.com/neomosapiens/OpenTSP/blob/main/opentsp-web/README.md#tinystories-8m-on-tang" target="_blank" rel="noopener">Guide</a></nav>
+</header>
+<main>
+  <div class="top">
+    <section class="control">
+      <div class="eyebrow"><span class="led"></span> TSPC <span>→</span> tang138k</div>
+      <h1>TinyStories-8M</h1>
+      <p>Run the same binary as the Tang Mega 138K Pro in the OpenTSP simulator in this tab.</p>
+      <form id="request">
+        <div class="labels"><label for="prompt" id="label">Story opening</label><button type="button" id="reset" class="link" disabled>Board example</button></div>
+        <textarea id="prompt" rows="2" maxlength="4096" spellcheck="false" required>Once upon a time</textarea>
+        <div class="actions">
+          <label class="limit">New tokens <input id="count" type="number" min="1" max="256" step="1" required value="8"></label>
+          <button class="primary" type="submit" id="run" disabled>Run 8M</button>
+          <button type="button" id="stop" hidden>Stop</button>
+        </div>
+      </form>
+      <div class="local"><button id="choose" disabled>Open local files</button><input type="file" id="files" hidden multiple accept=".bin,.json">
+        <button class="link" id="online" hidden>Use online</button><a href="#files-help" id="help">File guide</a></div>
+      <small id="source">First run downloads 114.5 MB from Hugging Face. Your prompt stays here.</small>
+    </section>
+    <section class="screen" aria-label="Generation">
+      <div class="line"><div class="eyebrow" id="phase">Ready</div><span class="badge">Rust ISS · WebAssembly</span></div>
+      <div id="story" aria-live="polite"><span id="opening">Once upon a time</span><strong id="generated"></strong><i></i></div>
+      <div class="tokens" id="tokens" aria-label="Generated token IDs"></div>
+      <div id="status" role="status">Choose Run 8M or open your local TSPC image.</div>
+      <progress id="progress" aria-label="Run progress" value="0" max="1"></progress>
+      <dl class="meters">
+        <div><dt>Full run · cycles</dt><dd id="total">—</dd></div>
+        <div><dt>New tokens</dt><dd id="produced">0</dd></div>
+        <div><dt>Last decode · ISS</dt><dd id="speed">—</dd></div>
+      </dl>
+      <div class="line result"><span id="comparison"></span><button id="continue" hidden>Continue</button></div>
+    </section>
+  </div>
+  <section class="map" aria-labelledby="map-title">
+    <div class="line">
+      <h2 id="map-title">Instruction queues</h2>
+      <div class="pickers">
+        <select id="step" aria-label="Inspect token"><option>Linked program</option></select>
+        <select id="measure" aria-label="Queue activity"><option value="words">Initial IQ words</option><option value="dispatch" disabled>ISS dispatches</option></select>
+      </div>
+    </div>
+    <div class="key"><span>West</span><span>Vector</span><span>East</span><small id="caption">80 queues · 158 launches</small></div>
+    <div class="plot">
+      <div id="labels"></div>
+      <div id="matrix">
+        <canvas id="heat" aria-label="One column per launch. Select a column, or use the launch selector below."></canvas>
+        <div id="cursor"></div>
+        <div id="live" hidden></div>
+        <div id="axis"></div>
+      </div>
+    </div>
+    <div class="line shortcuts">
+      <div class="jump" role="group" aria-label="Inspect a launch">
+        <button data-idx="0">Embedding</button><button data-idx="2">QKV</button>
+        <button data-idx="6">Attention</button><button data-idx="117">Last KV write</button>
+        <button data-idx="131">LM head</button><button data-idx="157">Selection</button>
+      </div>
+      <div class="pickers">
+        <button id="prev" aria-label="Previous launch">←</button><select id="stage" aria-label="Launch"></select><button id="next" aria-label="Next launch">→</button>
+      </div>
+    </div>
+    <div class="selected">
+      <div><h3 id="name">Reading image directory…</h3><p id="detail"></p></div>
+      <dl class="meters">
+        <div><dt>Launch cycles</dt><dd id="cycles">—</dd></div>
+        <div><dt>Vectors in</dt><dd id="reads">—</dd></div>
+        <div><dt>Vectors out</dt><dd id="writes">—</dd></div>
+      </dl>
+    </div>
+    <div class="cost" id="cost" hidden>
+      <div class="line"><b id="split"></b><span id="head"></span></div><div class="bar"><div id="ratio"></div></div>
+    </div>
+    <details id="words">
+      <summary>Inspect linked queue words</summary>
+      <div class="line"><select id="queue" aria-label="Instruction queue"></select><span id="iq"></span></div>
+      <pre id="hex"></pre>
+      <small>Initial 32-bit units in image order. Refills and repeats can change the number of dispatches.</small>
+    </details>
+  </section>
+  <div class="notes">
+    <details id="files-help">
+      <summary>Run online or use local files</summary>
+      <p>Run 8M loads the original <a href="https://huggingface.co/roneneldan/TinyStories-8M" target="_blank" rel="noopener">GPT-Neo checkpoint</a> once per tab. The page reads fixed data ranges, packs the weights and checks the complete binary against the board run.</p>
+      <p>To avoid a download, choose <b>Open local files</b> or drop files here. Use the TSPC <code>image.bin</code> from this deployment and <code>tokenizer.json</code>. With only the image, enter token IDs. You can also supply the two original model files together.</p>
+      <p><a id="model-link">pytorch_model.bin</a> · <a id="tokenizer-link">tokenizer.json</a></p>
+    </details>
+    <details id="identity">
+      <summary>Check the program and run</summary>
+      <p>Two superlanes · 192 KiB on-chip SRAM · 256 positions · 50,257 vocabulary entries. The first prompt IDs run the 118-launch prefix. Its last ID runs all 158 launches, including the LM head and selection. Steps share simulated DDR and KV state.</p>
+      <p>Each column is a launch. The first group includes embedding. Groups 2–8 start at each layer's QKV projection. The LM head cycle count covers vocabulary projections and running maxima. The last launch returns the selected ID.</p>
+      <p>Cycle counts come from the ISS. Browser times exclude downloading, loading and drawing. See the <a id="board" href="../../ai-native/#results">FPGA measurements</a> separately.</p>
+      <dl class="hashes"><dt>Expected image.bin · SHA-256</dt><dd id="sha"></dd><dt>TSPC IR-4 · SHA-256</dt><dd id="ir"></dd><dt>Final KV · SHA-256</dt><dd id="kv">Run the program first</dd></dl>
+      <button type="button" id="download" hidden>Save run report</button>
+    </details>
+  </div>
+</main>
+</body>
+</html>
