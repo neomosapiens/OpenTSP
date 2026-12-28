@@ -1,0 +1,23 @@
+; Lesson 3, solved: relu starts four cycles after sub.
+.arch opentsp-tsa
+.profile mini
+.extern x, slice=4, addr=0x10, size=0x1
+.extern y, slice=8, addr=0x10, size=0x1
+.section text
+bundle @cycle=0 {
+  MEM[8]: read y, E:4, 0x0
+}
+bundle @cycle=1 {
+  MEM[4]: read x, E:0, 0x0
+}
+bundle @cycle=8 {
+  ; x - y, onto stream E:8
+  VXM[0]: sub.i8 E:8, E:0, E:4
+}
+bundle @cycle=12 {
+  ; negative lanes become 0, onto stream E:12
+  VXM[1]: relu.i8 E:12, E:8.chain
+}
+bundle @cycle=20 {
+  MEM[44]: write 0x9, E:12, 0x0
+}

@@ -1,0 +1,26 @@
+; add: z = x + y, one byte per lane.
+;
+; A TSP has no caches and no arbitration: the program
+; says in which cycle each unit acts, and a value is
+; read in the one cycle in which it passes the reader.
+.arch opentsp-tsa
+.profile mini
+.extern x, slice=4, addr=0x10, size=0x1
+.extern y, slice=5, addr=0x20, size=0x1
+.section text
+bundle @cycle=0 {
+  ; Slices 4 and 5 put their words on two streams that
+  ; run east.
+  MEM[4]: read x, E:0, 0x0
+  MEM[5]: read y, E:4, 0x0
+}
+bundle @cycle=7 {
+  ; The VXM reads its operands two cycles from here,
+  ; when the values reach it.
+  VXM[0]: add.i8 E:8, E:0, E:4
+}
+bundle @cycle=15 {
+  ; Slice 44, east of the VXM, takes the sum from the
+  ; stream as it passes.
+  MEM[44]: write 0x9, E:8, 0x0
+}

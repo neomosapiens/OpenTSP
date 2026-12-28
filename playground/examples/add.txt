@@ -1,0 +1,4 @@
+; The two vectors, and the sum that has to be in slice 44 after the run.
+x = i8 ramp 0 1
+y = i8 100
+expect 44:0x9 = i8 ramp 100 1

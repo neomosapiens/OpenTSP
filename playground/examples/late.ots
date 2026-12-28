@@ -1,0 +1,27 @@
+; late: the sum of the first example, with one
+; instruction a cycle too late.
+;
+; At cycle 8 the operands have passed the VXM. The
+; simulator reports OTS-E-TIM-001, nothing is added, and
+; the write at cycle 15 finds no value either. To repair
+; the program, change @cycle=8 to @cycle=7.
+.arch opentsp-tsa
+.profile mini
+.extern x, slice=4, addr=0x10, size=0x1
+.extern y, slice=5, addr=0x20, size=0x1
+.section text
+bundle @cycle=0 {
+  ; Slices 4 and 5 put their words on two streams that
+  ; run east.
+  MEM[4]: read x, E:0, 0x0
+  MEM[5]: read y, E:4, 0x0
+}
+bundle @cycle=8 {
+  ; Too late: the values were here one cycle earlier.
+  VXM[0]: add.i8 E:8, E:0, E:4
+}
+bundle @cycle=15 {
+  ; Slice 44, east of the VXM, takes the sum from the
+  ; stream as it passes.
+  MEM[44]: write 0x9, E:8, 0x0
+}

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 580" width="1120" height="580" role="img" aria-labelledby="title desc">
+<title id="title">Board connections and clock domains</title>
+<desc id="desc">JTAG carries the package and token IDs. On the FPGA, a sequencer drives a two-superlane core and DMA. Command and reply FIFOs bridge the 50 MHz board logic to the 100 MHz controller port. The core keeps all architectural SRAM on chip.</desc>
+<style>text{font-family:Arial,"Liberation Sans",sans-serif}.head{font-size:27px;font-weight:700}.sub{font-size:21px;font-weight:700}.body{font-size:18px}.sm{font-size:16px}.tag,.code{font:700 15px "Liberation Mono",monospace}.tag{letter-spacing:1px}.code{font-size:17px}.num{font-size:30px;font-weight:700}</style>
+<defs>
+<marker id="a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse"><path d="M0 0 6 3 0 6Z" fill="#2150dc"/></marker>
+<marker id="g" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse"><path d="M0 0 6 3 0 6Z" fill="#087667"/></marker>
+</defs>
+<rect x="1" y="1" width="1118" height="578" rx="18" fill="#fcfdff" stroke="#dce3ef" />
+<text x="30" y="45" class="head" fill="#0f172a" text-anchor="start">From a token ID to the next one</text>
+<text x="1090" y="43" class="tag" fill="#536078" text-anchor="end">TANG MEGA 138K PRO   /   BOARD DATA PATH</text>
+<rect x="241" y="78" width="653" height="416" rx="14" fill="#edf3ff" stroke="#b7c9ef" />
+<text x="265" y="111" class="tag" fill="#2150dc" text-anchor="start">GW5AST-138B</text>
+<text x="870" y="111" class="code" fill="#2150dc" text-anchor="end">tang138k_top</text>
+<rect x="26" y="150" width="183" height="136" rx="10" fill="white" stroke="#b7c9ef" />
+<text x="44" y="182" class="sub" fill="#0f172a" text-anchor="start">Host</text>
+<text x="44" y="210" class="body" fill="#536078" text-anchor="start">Load image</text>
+<text x="44" y="234" class="body" fill="#536078" text-anchor="start">Send IDs</text>
+<text x="44" y="258" class="body" fill="#536078" text-anchor="start">Display text</text>
+<rect x="265" y="150" width="194" height="136" rx="10" fill="white" stroke="#b7c9ef" />
+<text x="283" y="182" class="sub" fill="#0f172a" text-anchor="start">JTAG link</text>
+<text x="283" y="210" class="body" fill="#536078" text-anchor="start">GW_JTAG</text>
+<text x="283" y="234" class="body" fill="#536078" text-anchor="start">RX / TX FIFOs</text>
+<text x="283" y="260" class="code" fill="#2150dc" text-anchor="start">TCK ↔ sys_clk</text>
+<rect x="523" y="150" width="345" height="136" rx="10" fill="#101c35" stroke="#101c35" />
+<text x="541" y="182" class="sub" fill="white" text-anchor="start">Stage sequencer + DMA</text>
+<text x="541" y="210" class="body" fill="#d8e3fb" text-anchor="start">Load queues, stream vectors</text>
+<text x="541" y="234" class="body" fill="#d8e3fb" text-anchor="start">Advance layer and position</text>
+<text x="541" y="261" class="code" fill="#d8e3fb" text-anchor="start">sys_clk   /   50 MHz</text>
+<path d="M211 219H263" fill="none" stroke="#2150dc" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a)" marker-start="url(#a)" />
+<path d="M461 219H521" fill="none" stroke="#2150dc" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a)" marker-start="url(#a)" />
+<rect x="265" y="358" width="311" height="111" rx="10" fill="white" stroke="#b7c9ef" />
+<text x="283" y="390" class="sub" fill="#2150dc" text-anchor="start">OpenTSP core</text>
+<text x="283" y="418" class="body" fill="#536078" text-anchor="start">2 superlanes · 32 byte lanes</text>
+<text x="283" y="442" class="body" fill="#536078" text-anchor="start">192 KiB SRAM on chip</text>
+<path d="M364 355V320H610V289" fill="none" stroke="#2150dc" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a)" marker-start="url(#a)" />
+<text x="401" y="346" class="sm" fill="#2150dc" text-anchor="start">IQ text + streams</text>
+<rect x="641" y="358" width="227" height="111" rx="10" fill="#e3f6f2" stroke="#9cd6cb" />
+<text x="659" y="390" class="sub" fill="#087667" text-anchor="start">DDR3 interface</text>
+<text x="659" y="418" class="body" fill="#536078" text-anchor="start">Command + reply</text>
+<text x="659" y="442" class="body" fill="#536078" text-anchor="start">256 bit · 100 MHz</text>
+<path d="M753 355V289" fill="none" stroke="#087667" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#g)" marker-start="url(#g)" />
+<text x="769" y="329" class="sm" fill="#087667" text-anchor="start">FIFOs</text>
+<rect x="927" y="226" width="168" height="243" rx="10" fill="white" stroke="#9cd6cb" />
+<text x="943" y="259" class="sub" fill="#087667" text-anchor="start">DDR3</text>
+<text x="943" y="290" class="body" fill="#0f172a" text-anchor="start">Weights</text>
+<text x="943" y="317" class="body" fill="#0f172a" text-anchor="start">Tables</text>
+<text x="943" y="344" class="body" fill="#0f172a" text-anchor="start">Program</text>
+<text x="943" y="371" class="body" fill="#0f172a" text-anchor="start">2 MiB KV</text>
+<text x="943" y="413" class="code" fill="#087667" text-anchor="start">×32 bus</text>
+<text x="943" y="440" class="code" fill="#087667" text-anchor="start">400 MHz</text>
+<path d="M870 408H925" fill="none" stroke="#087667" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#g)" marker-start="url(#g)" />
+<text x="30" y="534" class="sub" fill="#0f172a" text-anchor="start">Data stays on the board between steps.</text>
+<text x="30" y="559" class="body" fill="#536078" text-anchor="start">The host submits a run. The sequencer feeds each selected ID into the next step until EOT or the limit.</text>
+</svg>

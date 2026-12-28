@@ -1,0 +1,1512 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 860" width="1120" height="860" role="img" aria-labelledby="title desc">
+<title id="title">Xlb3 resource placement on GW5AST-138B</title>
+<desc id="desc">A row-by-row view of all exported memory and DSP instances. Six block RAM rows alternate with five DSP rows. Row-local indexes use the native Gowin resource numbering. A and B sites share an index. Clock routing and logic sites are outside this view.</desc>
+<style>text{font-family:Arial,"Liberation Sans",sans-serif}.head{font-size:27px;font-weight:700}.sub{font-size:21px;font-weight:700}.body{font-size:18px}.sm{font-size:16px}.tag,.code{font:700 15px "Liberation Mono",monospace}.tag{letter-spacing:1px}.code{font-size:17px}.num{font-size:30px;font-weight:700}</style>
+<defs>
+<marker id="a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse"><path d="M0 0 6 3 0 6Z" fill="#2150dc"/></marker>
+<marker id="g" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse"><path d="M0 0 6 3 0 6Z" fill="#087667"/></marker>
+</defs>
+<rect x="1" y="1" width="1118" height="858" rx="18" fill="#fcfdff" stroke="#dce3ef" />
+<style>#sram:target ~ .sites g:not(.sram),#sram:target ~ .legend g:not(.sram) {opacity:.10}
+#committed:target ~ .sites g:not(.committed),#committed:target ~ .legend g:not(.committed) {opacity:.10}
+#pending:target ~ .sites g:not(.pending),#pending:target ~ .legend g:not(.pending) {opacity:.10}
+#queues:target ~ .sites g:not(.queues),#queues:target ~ .legend g:not(.queues) {opacity:.10}
+#mxm:target ~ .sites g:not(.mxm),#mxm:target ~ .legend g:not(.mxm) {opacity:.10}
+#vxm:target ~ .sites g:not(.vxm),#vxm:target ~ .legend g:not(.vxm) {opacity:.10}
+#io:target ~ .sites g:not(.io),#io:target ~ .legend g:not(.io) {opacity:.10}
+#board:target ~ .sites g:not(.board),#board:target ~ .legend g:not(.board) {opacity:.10}
+#bridge:target ~ .sites g:not(.bridge),#bridge:target ~ .legend g:not(.bridge) {opacity:.10}
+#ddr:target ~ .sites g:not(.ddr),#ddr:target ~ .legend g:not(.ddr) {opacity:.10}
+#dma:target ~ .sites g:not(.dma),#dma:target ~ .legend g:not(.dma) {opacity:.10}.sites g:hover rect{stroke:#050c1e;stroke-width:2}</style>
+<g id="sram"/>
+<g id="committed"/>
+<g id="pending"/>
+<g id="queues"/>
+<g id="mxm"/>
+<g id="vxm"/>
+<g id="io"/>
+<g id="board"/>
+<g id="bridge"/>
+<g id="ddr"/>
+<g id="dma"/>
+<text x="32" y="43" class="head" fill="#0f172a" text-anchor="start">Which RTL owns each physical resource?</text>
+<text x="1086" y="41" class="tag" fill="#536078" text-anchor="end">Xlb3   /   GW5AST-138B</text>
+<text x="32" y="79" class="sub" fill="#2150dc" text-anchor="start">340 BSRAM blocks   +   75 placed DSP primitives</text>
+<text x="1086" y="77" class="code" fill="#536078" text-anchor="end">Gowin  .posp   •   415 instances</text>
+<text x="32" y="119" class="tag" fill="#536078" text-anchor="start">RAM SITE</text>
+<text x="166.85" y="119" class="sm" fill="#536078" text-anchor="middle">0</text>
+<text x="253.65" y="119" class="sm" fill="#536078" text-anchor="middle">4</text>
+<text x="340.45" y="119" class="sm" fill="#536078" text-anchor="middle">8</text>
+<text x="427.25" y="119" class="sm" fill="#536078" text-anchor="middle">12</text>
+<text x="514.05" y="119" class="sm" fill="#536078" text-anchor="middle">16</text>
+<text x="600.85" y="119" class="sm" fill="#536078" text-anchor="middle">20</text>
+<text x="687.65" y="119" class="sm" fill="#536078" text-anchor="middle">24</text>
+<text x="774.45" y="119" class="sm" fill="#536078" text-anchor="middle">28</text>
+<text x="861.25" y="119" class="sm" fill="#536078" text-anchor="middle">32</text>
+<text x="948.05" y="119" class="sm" fill="#536078" text-anchor="middle">36</text>
+<text x="1018" y="119" class="sm" fill="#536078" text-anchor="middle">39</text>
+<text x="1087" y="118" class="tag" fill="#536078" text-anchor="end">USED</text>
+<g class="sites">
+<text x="31" y="155" class="code" fill="#0f172a" text-anchor="start">R10</text>
+<text x="85" y="155" class="tag" fill="#2150dc" text-anchor="start">RAM</text>
+<rect x="156" y="133" width="868" height="33" rx="4" fill="#eaf0fa" stroke="none" />
+<path d="M242.8 133v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M329.6 133v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M416.4 133v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M503.2 133v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M590 133v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M676.8 133v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M763.6 133v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M850.4 133v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M937.2 133v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<text x="1085" y="155" class="code" fill="#0f172a" text-anchor="end">60</text>
+<g class="ddr" data-site="BSRAM_R10[0]"><title>BSRAM_R10[0] • DDR3 controller • u_ddr3</title>
+<rect x="157.00" y="134" width="19.70" height="31" rx="2" fill="#1b2944" stroke="none" />
+</g>
+<g class="ddr" data-site="BSRAM_R10[1][A]"><title>BSRAM_R10[1][A] • DDR3 controller • u_ddr3</title>
+<rect x="178.70" y="134" width="19.70" height="14.5" rx="2" fill="#1b2944" stroke="none" />
+</g>
+<g class="ddr" data-site="BSRAM_R10[1][B]"><title>BSRAM_R10[1][B] • DDR3 controller • u_ddr3</title>
+<rect x="178.70" y="150.5" width="19.70" height="14.5" rx="2" fill="#1b2944" stroke="none" />
+</g>
+<g class="ddr" data-site="BSRAM_R10[2]"><title>BSRAM_R10[2] • DDR3 controller • u_ddr3</title>
+<rect x="200.40" y="134" width="19.70" height="31" rx="2" fill="#1b2944" stroke="none" />
+</g>
+<g class="queues" data-site="BSRAM_R10[3][A]"><title>BSRAM_R10[3][A] • Queues and heads • u_board/u_core/g_mem_queues[2].u_queues/u_iq/mem_mem_0_1_s</title>
+<rect x="222.10" y="134" width="19.70" height="14.5" rx="2" fill="#ac4b17" stroke="none" />
+</g>
+<g class="queues" data-site="BSRAM_R10[3][B]"><title>BSRAM_R10[3][B] • Queues and heads • u_board/u_core/g_mem_queues[2].u_queues/u_iq/mem_mem_0_0_s</title>
+<rect x="222.10" y="150.5" width="19.70" height="14.5" rx="2" fill="#ac4b17" stroke="none" />
+</g>
+<g class="queues" data-site="BSRAM_R10[4]"><title>BSRAM_R10[4] • Queues and heads • u_board/u_core/g_mem_queues[0].u_queues/u_iq/mem_mem_0_0_s</title>
+<rect x="243.80" y="134" width="19.70" height="31" rx="2" fill="#ac4b17" stroke="none" />
+</g>
+<g class="queues" data-site="BSRAM_R10[5][A]"><title>BSRAM_R10[5][A] • Queues and heads • u_board/u_core/g_vxm_queues.u_queues/u_iq/mem_mem_0_0_s</title>
+<rect x="265.50" y="134" width="19.70" height="14.5" rx="2" fill="#ac4b17" stroke="none" />
+</g>
+<g class="queues" data-site="BSRAM_R10[5][B]"><title>BSRAM_R10[5][B] • Queues and heads • u_board/u_core/g_vxm_queues.u_queues/u_iq/mem_mem_0_1_s</title>
+<rect x="265.50" y="150.5" width="19.70" height="14.5" rx="2" fill="#ac4b17" stroke="none" />
+</g>
+<g class="queues" data-site="BSRAM_R10[6]"><title>BSRAM_R10[6] • Queues and heads • u_board/u_core/g_link_queues.u_queues/u_iq/mem_mem_0_1_s</title>
+<rect x="287.20" y="134" width="19.70" height="31" rx="2" fill="#ac4b17" stroke="none" />
+</g>
+<g class="queues" data-site="BSRAM_R10[7][A]"><title>BSRAM_R10[7][A] • Queues and heads • u_board/u_core/g_unit_queues.u_queues/u_iq/mem_mem_0_2_s</title>
+<rect x="308.90" y="134" width="19.70" height="14.5" rx="2" fill="#ac4b17" stroke="none" />
+</g>
+<g class="queues" data-site="BSRAM_R10[7][B]"><title>BSRAM_R10[7][B] • Queues and heads • u_board/u_core/g_unit_queues.u_queues/u_iq/mem_mem_0_3_s</title>
+<rect x="308.90" y="150.5" width="19.70" height="14.5" rx="2" fill="#ac4b17" stroke="none" />
+</g>
+<g class="queues" data-site="BSRAM_R10[8]"><title>BSRAM_R10[8] • Queues and heads • u_board/u_core/g_unit_queues.u_queues/u_iq/mem_mem_0_0_s</title>
+<rect x="330.60" y="134" width="19.70" height="31" rx="2" fill="#ac4b17" stroke="none" />
+</g>
+<g class="queues" data-site="BSRAM_R10[9][A]"><title>BSRAM_R10[9][A] • Queues and heads • u_board/u_core/g_unit_queues.u_queues/u_iq/mem_mem_0_1_s</title>
+<rect x="352.30" y="134" width="19.70" height="14.5" rx="2" fill="#ac4b17" stroke="none" />
+</g>
+<g class="queues" data-site="BSRAM_R10[9][B]"><title>BSRAM_R10[9][B] • Queues and heads • u_board/u_core/g_vxm_queues.u_queues/u_iq/mem_mem_0_3_s</title>
+<rect x="352.30" y="150.5" width="19.70" height="14.5" rx="2" fill="#ac4b17" stroke="none" />
+</g>
+<g class="queues" data-site="BSRAM_R10[10]"><title>BSRAM_R10[10] • Queues and heads • u_board/u_core/g_vxm_queues.u_queues/u_iq/mem_mem_0_2_s</title>
+<rect x="374.00" y="134" width="19.70" height="31" rx="2" fill="#ac4b17" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R10[11][A]"><title>BSRAM_R10[11][A] • Architectural SRAM • u_board/u_core/u_store/g_pair[0].u_mem/g_part[28].u</title>
+<rect x="395.70" y="134" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R10[11][B]"><title>BSRAM_R10[11][B] • Architectural SRAM • u_board/u_core/u_store/g_pair[1].u_mem/g_part[28].u</title>
+<rect x="395.70" y="150.5" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R10[12]"><title>BSRAM_R10[12] • Architectural SRAM • u_board/u_core/u_store/g_pair[2].u_mem/g_part[28].u</title>
+<rect x="417.40" y="134" width="19.70" height="31" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="committed" data-site="BSRAM_R10[13][A]"><title>BSRAM_R10[13][A] • Committed streams • u_board/u_core/u_store/g_parity[1].u_high/g_part[7].u</title>
+<rect x="439.10" y="134" width="19.70" height="14.5" rx="2" fill="#008979" stroke="none" />
+</g>
+<g class="committed" data-site="BSRAM_R10[13][B]"><title>BSRAM_R10[13][B] • Committed streams • u_board/u_core/u_store/g_parity[1].u_low/g_part[14].u</title>
+<rect x="439.10" y="150.5" width="19.70" height="14.5" rx="2" fill="#008979" stroke="none" />
+</g>
+<g class="committed" data-site="BSRAM_R10[14]"><title>BSRAM_R10[14] • Committed streams • u_board/u_core/u_store/g_parity[0].u_low/g_part[14].u</title>
+<rect x="460.80" y="134" width="19.70" height="31" rx="2" fill="#008979" stroke="none" />
+</g>
+<g class="committed" data-site="BSRAM_R10[15][A]"><title>BSRAM_R10[15][A] • Committed streams • u_board/u_core/u_store/g_parity[0].u_high/g_part[7].u</title>
+<rect x="482.50" y="134" width="19.70" height="14.5" rx="2" fill="#008979" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R10[15][B]"><title>BSRAM_R10[15][B] • Architectural SRAM • u_board/u_core/u_store/g_pair[1].u_mem/g_part[24].u</title>
+<rect x="482.50" y="150.5" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R10[16]"><title>BSRAM_R10[16] • Architectural SRAM • u_board/u_core/u_store/g_pair[0].u_mem/g_part[24].u</title>
+<rect x="504.20" y="134" width="19.70" height="31" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R10[17][A]"><title>BSRAM_R10[17][A] • Pending results • u_board/u_core/u_store/g_pending[0].u_ram/g_part[27].u</title>
+<rect x="525.90" y="134" width="19.70" height="14.5" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R10[17][B]"><title>BSRAM_R10[17][B] • Pending results • u_board/u_core/u_store/g_pending[1].u_ram/g_part[27].u</title>
+<rect x="525.90" y="150.5" width="19.70" height="14.5" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R10[18]"><title>BSRAM_R10[18] • Pending results • u_board/u_core/u_store/g_pending[0].u_ram/g_part[20].u</title>
+<rect x="547.60" y="134" width="19.70" height="31" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R10[19][A]"><title>BSRAM_R10[19][A] • Pending results • u_board/u_core/u_store/g_pending[1].u_ram/g_part[20].u</title>
+<rect x="569.30" y="134" width="19.70" height="14.5" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R10[19][B]"><title>BSRAM_R10[19][B] • Architectural SRAM • u_board/u_core/u_store/g_pair[1].u_mem/g_part[10].u</title>
+<rect x="569.30" y="150.5" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R10[20][A]"><title>BSRAM_R10[20][A] • Architectural SRAM • u_board/u_core/u_store/g_pair[2].u_mem/g_part[10].u</title>
+<rect x="591.00" y="134" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R10[20][B]"><title>BSRAM_R10[20][B] • Architectural SRAM • u_board/u_core/u_store/g_pair[0].u_mem/g_part[10].u</title>
+<rect x="591.00" y="150.5" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R10[21]"><title>BSRAM_R10[21] • Architectural SRAM • u_board/u_core/u_store/g_pair[2].u_mem/g_part[26].u</title>
+<rect x="612.70" y="134" width="19.70" height="31" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R10[22][A]"><title>BSRAM_R10[22][A] • Architectural SRAM • u_board/u_core/u_store/g_pair[1].u_mem/g_part[26].u</title>
+<rect x="634.40" y="134" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R10[22][B]"><title>BSRAM_R10[22][B] • Architectural SRAM • u_board/u_core/u_store/g_pair[2].u_mem/g_part[23].u</title>
+<rect x="634.40" y="150.5" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R10[23]"><title>BSRAM_R10[23] • Architectural SRAM • u_board/u_core/u_store/g_pair[0].u_mem/g_part[23].u</title>
+<rect x="656.10" y="134" width="19.70" height="31" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R10[24][A]"><title>BSRAM_R10[24][A] • Architectural SRAM • u_board/u_core/u_store/g_pair[1].u_mem/g_part[23].u</title>
+<rect x="677.80" y="134" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R10[24][B]"><title>BSRAM_R10[24][B] • Pending results • u_board/u_core/u_store/g_pending[1].u_ram/g_part[24].u</title>
+<rect x="677.80" y="150.5" width="19.70" height="14.5" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R10[25]"><title>BSRAM_R10[25] • Pending results • u_board/u_core/u_store/g_pending[0].u_ram/g_part[24].u</title>
+<rect x="699.50" y="134" width="19.70" height="31" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R10[26][A]"><title>BSRAM_R10[26][A] • Pending results • u_board/u_core/u_store/g_pending[0].u_ram/g_part[28].u</title>
+<rect x="721.20" y="134" width="19.70" height="14.5" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R10[26][B]"><title>BSRAM_R10[26][B] • Pending results • u_board/u_core/u_store/g_pending[1].u_ram/g_part[28].u</title>
+<rect x="721.20" y="150.5" width="19.70" height="14.5" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R10[27]"><title>BSRAM_R10[27] • Pending results • u_board/u_core/u_store/u_other/g_part[14].u</title>
+<rect x="742.90" y="134" width="19.70" height="31" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="vxm" data-site="BSRAM_R10[28][A]"><title>BSRAM_R10[28][A] • Vector engine • u_board/u_core/u_vxm/u_func/u_rsqrt/m_m_0_0_s</title>
+<rect x="764.60" y="134" width="19.70" height="14.5" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="vxm" data-site="BSRAM_R10[28][B]"><title>BSRAM_R10[28][B] • Vector engine • u_board/u_core/u_vxm/u_func/u_t2/m_m_0_1_s</title>
+<rect x="764.60" y="150.5" width="19.70" height="14.5" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="vxm" data-site="BSRAM_R10[29]"><title>BSRAM_R10[29] • Vector engine • u_board/u_core/u_vxm/u_func/u_t1/m_m_0_1_s</title>
+<rect x="786.30" y="134" width="19.70" height="31" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="vxm" data-site="BSRAM_R10[30][A]"><title>BSRAM_R10[30][A] • Vector engine • u_board/u_core/u_vxm/u_func/u_t1/m_m_0_0_s</title>
+<rect x="808.00" y="134" width="19.70" height="14.5" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="vxm" data-site="BSRAM_R10[30][B]"><title>BSRAM_R10[30][B] • Vector engine • u_board/u_core/u_vxm/u_func/u_t2/m_m_0_0_s</title>
+<rect x="808.00" y="150.5" width="19.70" height="14.5" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="committed" data-site="BSRAM_R10[31]"><title>BSRAM_R10[31] • Committed streams • u_board/u_core/u_store/g_parity[0].u_low/g_part[4].u</title>
+<rect x="829.70" y="134" width="19.70" height="31" rx="2" fill="#008979" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R10[32][A]"><title>BSRAM_R10[32][A] • Architectural SRAM • u_board/u_core/u_store/g_pair[2].u_mem/g_part[1].u</title>
+<rect x="851.40" y="134" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R10[32][B]"><title>BSRAM_R10[32][B] • Pending results • u_board/u_core/u_store/g_pending[1].u_ram/g_part[29].u</title>
+<rect x="851.40" y="150.5" width="19.70" height="14.5" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R10[33]"><title>BSRAM_R10[33] • Pending results • u_board/u_core/u_store/g_pending[0].u_ram/g_part[29].u</title>
+<rect x="873.10" y="134" width="19.70" height="31" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R10[34][A]"><title>BSRAM_R10[34][A] • Architectural SRAM • u_board/u_core/u_store/g_pair[0].u_mem/g_part[1].u</title>
+<rect x="894.80" y="134" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R10[34][B]"><title>BSRAM_R10[34][B] • Architectural SRAM • u_board/u_core/u_store/g_pair[1].u_mem/g_part[1].u</title>
+<rect x="894.80" y="150.5" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="committed" data-site="BSRAM_R10[35]"><title>BSRAM_R10[35] • Committed streams • u_board/u_core/u_store/g_parity[1].u_low/g_part[3].u</title>
+<rect x="916.50" y="134" width="19.70" height="31" rx="2" fill="#008979" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R10[36][A]"><title>BSRAM_R10[36][A] • Architectural SRAM • u_board/u_core/u_store/g_pair[0].u_mem/g_part[4].u</title>
+<rect x="938.20" y="134" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R10[36][B]"><title>BSRAM_R10[36][B] • Architectural SRAM • u_board/u_core/u_store/g_pair[1].u_mem/g_part[4].u</title>
+<rect x="938.20" y="150.5" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R10[37]"><title>BSRAM_R10[37] • Pending results • u_board/u_core/u_store/g_pending[0].u_ram/g_part[16].u</title>
+<rect x="959.90" y="134" width="19.70" height="31" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="vxm" data-site="BSRAM_R10[38][A]"><title>BSRAM_R10[38][A] • Vector engine • u_board/u_core/u_vxm/u_func/u_recip/m_m_0_0_s</title>
+<rect x="981.60" y="134" width="19.70" height="14.5" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R10[38][B]"><title>BSRAM_R10[38][B] • Architectural SRAM • u_board/u_core/u_store/g_pair[0].u_mem/g_part[6].u</title>
+<rect x="981.60" y="150.5" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R10[39]"><title>BSRAM_R10[39] • Architectural SRAM • u_board/u_core/u_store/g_pair[1].u_mem/g_part[6].u</title>
+<rect x="1003.30" y="134" width="19.70" height="31" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<text x="31" y="196" class="code" fill="#0f172a" text-anchor="start">R19</text>
+<text x="85" y="196" class="tag" fill="#536078" text-anchor="start">DSP</text>
+<rect x="156" y="174" width="868" height="33" rx="4" fill="#f0f2f7" stroke="none" />
+<path d="M242.8 174v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M329.6 174v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M416.4 174v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M503.2 174v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M590 174v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M676.8 174v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M763.6 174v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M850.4 174v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M937.2 174v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<text x="1085" y="196" class="code" fill="#0f172a" text-anchor="end">20</text>
+<g class="vxm" data-site="DSP_R19[20]"><title>DSP_R19[20] • R19C62 • Vector engine • u_board/u_core/u_vxm/u_func/u_p2/g_no_in.u</title>
+<rect x="446.33" y="175" width="12.47" height="31" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="vxm" data-site="DSP_R19[22]"><title>DSP_R19[22] • R19C68 • Vector engine • u_board/u_core/u_vxm/u_func/u_d1/g_a[0].g_b[0].u/g_no_in.u</title>
+<rect x="475.27" y="175" width="12.47" height="31" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="vxm" data-site="DSP_R19[24]"><title>DSP_R19[24] • R19C74 • Vector engine • u_board/u_core/u_vxm/u_func/u_n1/g_a[0].g_b[0].u/g_no_in.u</title>
+<rect x="504.20" y="175" width="12.47" height="31" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="vxm" data-site="DSP_R19[26]"><title>DSP_R19[26] • R19C80 • Vector engine • u_board/u_core/u_vxm/u_func/u_n1/g_a[0].g_b[1].u/g_no_in.u</title>
+<rect x="533.13" y="175" width="12.47" height="31" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="vxm" data-site="DSP_R19[28]"><title>DSP_R19[28] • R19C86 • Vector engine • u_board/u_core/u_vxm/u_func/u_p1/g_a[1].g_b[0].u/g_no_in.u</title>
+<rect x="562.07" y="175" width="12.47" height="31" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="vxm" data-site="DSP_R19[30]"><title>DSP_R19[30] • R19C92 • Vector engine • u_board/u_core/u_vxm/u_func/u_p1/g_a[1].g_b[1].u/g_no_in.u</title>
+<rect x="591.00" y="175" width="12.47" height="31" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="vxm" data-site="DSP_R19[32]"><title>DSP_R19[32] • R19C98 • Vector engine • u_board/u_core/u_vxm/g_lane[1].u_lane/high/g_no_in.u</title>
+<rect x="619.93" y="175" width="12.47" height="31" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="vxm" data-site="DSP_R19[34]"><title>DSP_R19[34] • R19C104 • Vector engine • u_board/u_core/u_vxm/g_lane[0].u_lane/high/g_no_in.u</title>
+<rect x="648.87" y="175" width="12.47" height="31" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="vxm" data-site="DSP_R19[36]"><title>DSP_R19[36] • R19C110 • Vector engine • u_board/u_core/u_vxm/g_lane[1].u_lane/low/g_no_in.u</title>
+<rect x="677.80" y="175" width="12.47" height="31" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="vxm" data-site="DSP_R19[38]"><title>DSP_R19[38] • R19C116 • Vector engine • u_board/u_core/u_vxm/g_lane[0].u_lane/low/g_no_in.u</title>
+<rect x="706.73" y="175" width="12.47" height="31" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="vxm" data-site="DSP_R19[40]"><title>DSP_R19[40] • R19C122 • Vector engine • u_board/u_core/u_vxm/u_func/u_z/g_a[0].g_b[0].u/g_no_in.u</title>
+<rect x="735.67" y="175" width="12.47" height="31" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="vxm" data-site="DSP_R19[42]"><title>DSP_R19[42] • R19C128 • Vector engine • u_board/u_core/u_vxm/u_func/u_t/g_a[1].g_b[1].u/g_no_in.u</title>
+<rect x="764.60" y="175" width="12.47" height="31" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="vxm" data-site="DSP_R19[44]"><title>DSP_R19[44] • R19C134 • Vector engine • u_board/u_core/u_vxm/u_func/u_t/g_a[0].g_b[0].u/g_no_in.u</title>
+<rect x="793.53" y="175" width="12.47" height="31" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="vxm" data-site="DSP_R19[46]"><title>DSP_R19[46] • R19C140 • Vector engine • u_board/u_core/u_vxm/u_func/u_t/g_a[0].g_b[1].u/g_no_in.u</title>
+<rect x="822.47" y="175" width="12.47" height="31" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="vxm" data-site="DSP_R19[48]"><title>DSP_R19[48] • R19C146 • Vector engine • u_board/u_core/u_vxm/u_func/u_t/g_a[1].g_b[0].u/g_no_in.u</title>
+<rect x="851.40" y="175" width="12.47" height="31" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="vxm" data-site="DSP_R19[50]"><title>DSP_R19[50] • R19C152 • Vector engine • u_board/u_core/u_vxm/u_func/u_mw/g_a[0].g_b[0].u/g_no_in.u</title>
+<rect x="880.33" y="175" width="12.47" height="31" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="vxm" data-site="DSP_R19[52]"><title>DSP_R19[52] • R19C158 • Vector engine • u_board/u_core/u_vxm/u_func/u_mw/g_a[0].g_b[1].u/g_no_in.u</title>
+<rect x="909.27" y="175" width="12.47" height="31" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="vxm" data-site="DSP_R19[54]"><title>DSP_R19[54] • R19C164 • Vector engine • u_board/u_core/u_vxm/u_func/u_p1/g_a[0].g_b[1].u/g_no_in.u</title>
+<rect x="938.20" y="175" width="12.47" height="31" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="vxm" data-site="DSP_R19[56]"><title>DSP_R19[56] • R19C170 • Vector engine • u_board/u_core/u_vxm/u_func/u_h/g_a[0].g_b[0].u/g_no_in.u</title>
+<rect x="967.13" y="175" width="12.47" height="31" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="vxm" data-site="DSP_R19[58]"><title>DSP_R19[58] • R19C176 • Vector engine • u_board/u_core/u_vxm/u_func/u_h/g_a[0].g_b[1].u/g_no_in.u</title>
+<rect x="996.07" y="175" width="12.47" height="31" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<text x="31" y="237" class="code" fill="#0f172a" text-anchor="start">R28</text>
+<text x="85" y="237" class="tag" fill="#2150dc" text-anchor="start">RAM</text>
+<rect x="156" y="215" width="868" height="33" rx="4" fill="#eaf0fa" stroke="none" />
+<path d="M242.8 215v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M329.6 215v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M416.4 215v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M503.2 215v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M590 215v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M676.8 215v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M763.6 215v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M850.4 215v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M937.2 215v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<text x="1085" y="237" class="code" fill="#0f172a" text-anchor="end">52</text>
+<g class="ddr" data-site="BSRAM_R28[0]"><title>BSRAM_R28[0] • DDR3 controller • u_ddr3</title>
+<rect x="157.00" y="216" width="19.70" height="31" rx="2" fill="#1b2944" stroke="none" />
+</g>
+<g class="ddr" data-site="BSRAM_R28[1]"><title>BSRAM_R28[1] • DDR3 controller • u_ddr3</title>
+<rect x="178.70" y="216" width="19.70" height="31" rx="2" fill="#1b2944" stroke="none" />
+</g>
+<g class="ddr" data-site="BSRAM_R28[2][A]"><title>BSRAM_R28[2][A] • DDR3 controller • u_ddr3</title>
+<rect x="200.40" y="216" width="19.70" height="14.5" rx="2" fill="#1b2944" stroke="none" />
+</g>
+<g class="ddr" data-site="BSRAM_R28[2][B]"><title>BSRAM_R28[2][B] • DDR3 controller • u_ddr3</title>
+<rect x="200.40" y="232.5" width="19.70" height="14.5" rx="2" fill="#1b2944" stroke="none" />
+</g>
+<g class="board" data-site="BSRAM_R28[3]"><title>BSRAM_R28[3] • Board sequencer • u_board/tokens_tokens_0_1_s</title>
+<rect x="222.10" y="216" width="19.70" height="31" rx="2" fill="#967321" stroke="none" />
+</g>
+<g class="board" data-site="BSRAM_R28[4][A]"><title>BSRAM_R28[4][A] • Board sequencer • u_board/tokens_tokens_0_0_s</title>
+<rect x="243.80" y="216" width="19.70" height="14.5" rx="2" fill="#967321" stroke="none" />
+</g>
+<g class="queues" data-site="BSRAM_R28[4][B]"><title>BSRAM_R28[4][B] • Queues and heads • u_board/u_core/g_mem_queues[1].u_queues/u_iq/mem_mem_0_1_s</title>
+<rect x="243.80" y="232.5" width="19.70" height="14.5" rx="2" fill="#ac4b17" stroke="none" />
+</g>
+<g class="queues" data-site="BSRAM_R28[5]"><title>BSRAM_R28[5] • Queues and heads • u_board/u_core/g_mem_queues[0].u_queues/u_iq/mem_mem_0_1_s</title>
+<rect x="265.50" y="216" width="19.70" height="31" rx="2" fill="#ac4b17" stroke="none" />
+</g>
+<g class="queues" data-site="BSRAM_R28[6][A]"><title>BSRAM_R28[6][A] • Queues and heads • u_board/u_core/g_mem_queues[1].u_queues/u_iq/mem_mem_0_0_s</title>
+<rect x="287.20" y="216" width="19.70" height="14.5" rx="2" fill="#ac4b17" stroke="none" />
+</g>
+<g class="queues" data-site="BSRAM_R28[6][B]"><title>BSRAM_R28[6][B] • Queues and heads • u_board/u_core/g_link_queues.u_queues/u_iq/mem_mem_0_0_s</title>
+<rect x="287.20" y="232.5" width="19.70" height="14.5" rx="2" fill="#ac4b17" stroke="none" />
+</g>
+<g class="queues" data-site="BSRAM_R28[7]"><title>BSRAM_R28[7] • Queues and heads • u_board/u_core/g_mem_queues[3].u_queues/u_iq/mem_mem_0_1_s</title>
+<rect x="308.90" y="216" width="19.70" height="31" rx="2" fill="#ac4b17" stroke="none" />
+</g>
+<g class="io" data-site="BSRAM_R28[8][A]"><title>BSRAM_R28[8][A] • Ingress and egress • u_board/u_core/egress_egress_0_7_s</title>
+<rect x="330.60" y="216" width="19.70" height="14.5" rx="2" fill="#596d14" stroke="none" />
+</g>
+<g class="io" data-site="BSRAM_R28[8][B]"><title>BSRAM_R28[8][B] • Ingress and egress • u_board/u_core/egress_egress_0_0_s</title>
+<rect x="330.60" y="232.5" width="19.70" height="14.5" rx="2" fill="#596d14" stroke="none" />
+</g>
+<g class="io" data-site="BSRAM_R28[9]"><title>BSRAM_R28[9] • Ingress and egress • u_board/u_core/egress_egress_0_4_s</title>
+<rect x="352.30" y="216" width="19.70" height="31" rx="2" fill="#596d14" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R28[10][A]"><title>BSRAM_R28[10][A] • Architectural SRAM • u_board/u_core/u_store/g_pair[0].u_mem/g_part[22].u</title>
+<rect x="374.00" y="216" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="io" data-site="BSRAM_R28[10][B]"><title>BSRAM_R28[10][B] • Ingress and egress • u_board/u_core/egress_egress_0_6_s</title>
+<rect x="374.00" y="232.5" width="19.70" height="14.5" rx="2" fill="#596d14" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R28[11]"><title>BSRAM_R28[11] • Architectural SRAM • u_board/u_core/u_store/g_pair[1].u_mem/g_part[22].u</title>
+<rect x="395.70" y="216" width="19.70" height="31" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="io" data-site="BSRAM_R28[12][A]"><title>BSRAM_R28[12][A] • Ingress and egress • u_board/u_core/egress_egress_0_2_s</title>
+<rect x="417.40" y="216" width="19.70" height="14.5" rx="2" fill="#596d14" stroke="none" />
+</g>
+<g class="io" data-site="BSRAM_R28[12][B]"><title>BSRAM_R28[12][B] • Ingress and egress • u_board/u_core/egress_egress_0_1_s</title>
+<rect x="417.40" y="232.5" width="19.70" height="14.5" rx="2" fill="#596d14" stroke="none" />
+</g>
+<g class="io" data-site="BSRAM_R28[13]"><title>BSRAM_R28[13] • Ingress and egress • u_board/u_core/egress_egress_0_5_s</title>
+<rect x="439.10" y="216" width="19.70" height="31" rx="2" fill="#596d14" stroke="none" />
+</g>
+<g class="io" data-site="BSRAM_R28[14][A]"><title>BSRAM_R28[14][A] • Ingress and egress • u_board/u_core/egress_egress_0_3_s</title>
+<rect x="460.80" y="216" width="19.70" height="14.5" rx="2" fill="#596d14" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R28[14][B]"><title>BSRAM_R28[14][B] • Architectural SRAM • u_board/u_core/u_store/g_pair[2].u_mem/g_part[24].u</title>
+<rect x="460.80" y="232.5" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="queues" data-site="BSRAM_R28[15]"><title>BSRAM_R28[15] • Queues and heads • u_board/u_core/g_vxm_queues.u_head/fifo_fifo_0_1_s</title>
+<rect x="482.50" y="216" width="19.70" height="31" rx="2" fill="#ac4b17" stroke="none" />
+</g>
+<g class="queues" data-site="BSRAM_R28[16][A]"><title>BSRAM_R28[16][A] • Queues and heads • u_board/u_core/g_vxm_queues.u_head/fifo_fifo_0_0_s</title>
+<rect x="504.20" y="216" width="19.70" height="14.5" rx="2" fill="#ac4b17" stroke="none" />
+</g>
+<g class="queues" data-site="BSRAM_R28[16][B]"><title>BSRAM_R28[16][B] • Queues and heads • u_board/u_core/g_mem_queues[0].u_head/fifo_fifo_0_0_s</title>
+<rect x="504.20" y="232.5" width="19.70" height="14.5" rx="2" fill="#ac4b17" stroke="none" />
+</g>
+<g class="queues" data-site="BSRAM_R28[17]"><title>BSRAM_R28[17] • Queues and heads • u_board/u_core/g_unit_queues.u_head/fifo_fifo_0_0_s</title>
+<rect x="525.90" y="216" width="19.70" height="31" rx="2" fill="#ac4b17" stroke="none" />
+</g>
+<g class="queues" data-site="BSRAM_R28[18]"><title>BSRAM_R28[18] • Queues and heads • u_board/u_core/g_vxm_queues.u_head/fifo_fifo_0_2_s</title>
+<rect x="547.60" y="216" width="19.70" height="31" rx="2" fill="#ac4b17" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R28[19][A]"><title>BSRAM_R28[19][A] • Architectural SRAM • u_board/u_core/u_store/g_pair[0].u_mem/g_part[26].u</title>
+<rect x="569.30" y="216" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="committed" data-site="BSRAM_R28[19][B]"><title>BSRAM_R28[19][B] • Committed streams • u_board/u_core/u_store/g_parity[1].u_low/g_part[12].u</title>
+<rect x="569.30" y="232.5" width="19.70" height="14.5" rx="2" fill="#008979" stroke="none" />
+</g>
+<g class="committed" data-site="BSRAM_R28[20]"><title>BSRAM_R28[20] • Committed streams • u_board/u_core/u_store/g_parity[0].u_low/g_part[12].u</title>
+<rect x="591.00" y="216" width="19.70" height="31" rx="2" fill="#008979" stroke="none" />
+</g>
+<g class="committed" data-site="BSRAM_R28[21][A]"><title>BSRAM_R28[21][A] • Committed streams • u_board/u_core/u_store/g_parity[1].u_low/g_part[11].u</title>
+<rect x="612.70" y="216" width="19.70" height="14.5" rx="2" fill="#008979" stroke="none" />
+</g>
+<g class="committed" data-site="BSRAM_R28[21][B]"><title>BSRAM_R28[21][B] • Committed streams • u_board/u_core/u_store/g_parity[0].u_low/g_part[11].u</title>
+<rect x="612.70" y="232.5" width="19.70" height="14.5" rx="2" fill="#008979" stroke="none" />
+</g>
+<g class="committed" data-site="BSRAM_R28[22]"><title>BSRAM_R28[22] • Committed streams • u_board/u_core/u_store/g_parity[0].u_low/g_part[9].u</title>
+<rect x="634.40" y="216" width="19.70" height="31" rx="2" fill="#008979" stroke="none" />
+</g>
+<g class="committed" data-site="BSRAM_R28[23][A]"><title>BSRAM_R28[23][A] • Committed streams • u_board/u_core/u_store/g_parity[1].u_low/g_part[9].u</title>
+<rect x="656.10" y="216" width="19.70" height="14.5" rx="2" fill="#008979" stroke="none" />
+</g>
+<g class="committed" data-site="BSRAM_R28[23][B]"><title>BSRAM_R28[23][B] • Committed streams • u_board/u_core/u_store/g_parity[1].u_low/g_part[8].u</title>
+<rect x="656.10" y="232.5" width="19.70" height="14.5" rx="2" fill="#008979" stroke="none" />
+</g>
+<g class="committed" data-site="BSRAM_R28[24]"><title>BSRAM_R28[24] • Committed streams • u_board/u_core/u_store/g_parity[1].u_low/g_part[0].u</title>
+<rect x="677.80" y="216" width="19.70" height="31" rx="2" fill="#008979" stroke="none" />
+</g>
+<g class="committed" data-site="BSRAM_R28[25][A]"><title>BSRAM_R28[25][A] • Committed streams • u_board/u_core/u_store/g_parity[0].u_low/g_part[0].u</title>
+<rect x="699.50" y="216" width="19.70" height="14.5" rx="2" fill="#008979" stroke="none" />
+</g>
+<g class="committed" data-site="BSRAM_R28[25][B]"><title>BSRAM_R28[25][B] • Committed streams • u_board/u_core/u_store/g_parity[0].u_high/g_part[4].u</title>
+<rect x="699.50" y="232.5" width="19.70" height="14.5" rx="2" fill="#008979" stroke="none" />
+</g>
+<g class="committed" data-site="BSRAM_R28[26]"><title>BSRAM_R28[26] • Committed streams • u_board/u_core/u_store/g_parity[1].u_high/g_part[4].u</title>
+<rect x="721.20" y="216" width="19.70" height="31" rx="2" fill="#008979" stroke="none" />
+</g>
+<g class="committed" data-site="BSRAM_R28[27][A]"><title>BSRAM_R28[27][A] • Committed streams • u_board/u_core/u_store/g_parity[1].u_high/g_part[6].u</title>
+<rect x="742.90" y="216" width="19.70" height="14.5" rx="2" fill="#008979" stroke="none" />
+</g>
+<g class="committed" data-site="BSRAM_R28[27][B]"><title>BSRAM_R28[27][B] • Committed streams • u_board/u_core/u_store/g_parity[0].u_high/g_part[6].u</title>
+<rect x="742.90" y="232.5" width="19.70" height="14.5" rx="2" fill="#008979" stroke="none" />
+</g>
+<g class="committed" data-site="BSRAM_R28[28]"><title>BSRAM_R28[28] • Committed streams • u_board/u_core/u_store/g_parity[0].u_low/g_part[13].u</title>
+<rect x="764.60" y="216" width="19.70" height="31" rx="2" fill="#008979" stroke="none" />
+</g>
+<g class="committed" data-site="BSRAM_R28[29][A]"><title>BSRAM_R28[29][A] • Committed streams • u_board/u_core/u_store/g_parity[1].u_low/g_part[7].u</title>
+<rect x="786.30" y="216" width="19.70" height="14.5" rx="2" fill="#008979" stroke="none" />
+</g>
+<g class="committed" data-site="BSRAM_R28[29][B]"><title>BSRAM_R28[29][B] • Committed streams • u_board/u_core/u_store/g_parity[1].u_high/g_part[1].u</title>
+<rect x="786.30" y="232.5" width="19.70" height="14.5" rx="2" fill="#008979" stroke="none" />
+</g>
+<g class="committed" data-site="BSRAM_R28[30]"><title>BSRAM_R28[30] • Committed streams • u_board/u_core/u_store/g_parity[0].u_low/g_part[7].u</title>
+<rect x="808.00" y="216" width="19.70" height="31" rx="2" fill="#008979" stroke="none" />
+</g>
+<g class="committed" data-site="BSRAM_R28[31][A]"><title>BSRAM_R28[31][A] • Committed streams • u_board/u_core/u_store/g_parity[0].u_low/g_part[2].u</title>
+<rect x="829.70" y="216" width="19.70" height="14.5" rx="2" fill="#008979" stroke="none" />
+</g>
+<g class="committed" data-site="BSRAM_R28[31][B]"><title>BSRAM_R28[31][B] • Committed streams • u_board/u_core/u_store/g_parity[0].u_high/g_part[1].u</title>
+<rect x="829.70" y="232.5" width="19.70" height="14.5" rx="2" fill="#008979" stroke="none" />
+</g>
+<g class="committed" data-site="BSRAM_R28[32]"><title>BSRAM_R28[32] • Committed streams • u_board/u_core/u_store/g_parity[1].u_low/g_part[2].u</title>
+<rect x="851.40" y="216" width="19.70" height="31" rx="2" fill="#008979" stroke="none" />
+</g>
+<g class="committed" data-site="BSRAM_R28[33][A]"><title>BSRAM_R28[33][A] • Committed streams • u_board/u_core/u_store/g_parity[0].u_low/g_part[3].u</title>
+<rect x="873.10" y="216" width="19.70" height="14.5" rx="2" fill="#008979" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R28[33][B]"><title>BSRAM_R28[33][B] • Architectural SRAM • u_board/u_core/u_store/g_pair[2].u_mem/g_part[7].u</title>
+<rect x="873.10" y="232.5" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R28[34]"><title>BSRAM_R28[34] • Architectural SRAM • u_board/u_core/u_store/g_pair[0].u_mem/g_part[7].u</title>
+<rect x="894.80" y="216" width="19.70" height="31" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R28[35]"><title>BSRAM_R28[35] • Architectural SRAM • u_board/u_core/u_store/g_pair[1].u_mem/g_part[7].u</title>
+<rect x="916.50" y="216" width="19.70" height="31" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<text x="31" y="278" class="code" fill="#0f172a" text-anchor="start">R37</text>
+<text x="85" y="278" class="tag" fill="#536078" text-anchor="start">DSP</text>
+<rect x="156" y="256" width="868" height="33" rx="4" fill="#f0f2f7" stroke="none" />
+<path d="M242.8 256v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M329.6 256v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M416.4 256v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M503.2 256v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M590 256v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M676.8 256v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M763.6 256v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M850.4 256v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M937.2 256v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<text x="1085" y="278" class="code" fill="#0f172a" text-anchor="end">19</text>
+<g class="queues" data-site="DSP_R37[14]"><title>DSP_R37[14] • R37C44 • Queues and heads • u_board/u_core/g_link_queues.u_queues/n1405_s</title>
+<rect x="359.53" y="257" width="12.47" height="31" rx="2" fill="#ac4b17" stroke="none" />
+</g>
+<g class="queues" data-site="DSP_R37[24]"><title>DSP_R37[24] • R37C74 • Queues and heads • u_board/u_core/g_unit_queues.u_queues/n1678_s</title>
+<rect x="504.20" y="257" width="12.47" height="31" rx="2" fill="#ac4b17" stroke="none" />
+</g>
+<g class="vxm" data-site="DSP_R37[27]"><title>DSP_R37[27] • R37C83 • Vector engine • u_board/u_core/u_vxm/u_func/u_p3/g_no_in.u</title>
+<rect x="547.60" y="257" width="12.47" height="31" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="vxm" data-site="DSP_R37[29]"><title>DSP_R37[29] • R37C89 • Vector engine • u_board/u_core/u_vxm/u_func/u_cc/g_no_in.u</title>
+<rect x="576.53" y="257" width="12.47" height="31" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="vxm" data-site="DSP_R37[31]"><title>DSP_R37[31] • R37C95 • Vector engine • u_board/u_core/u_vxm/u_func/u_t/g_a[2].g_b[0].u/g_no_in.u</title>
+<rect x="605.47" y="257" width="12.47" height="31" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="vxm" data-site="DSP_R37[33]"><title>DSP_R37[33] • R37C101 • Vector engine • u_board/u_core/u_vxm/u_func/u_mw/g_a[1].g_b[1].u/g_no_in.u</title>
+<rect x="634.40" y="257" width="12.47" height="31" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="vxm" data-site="DSP_R37[35]"><title>DSP_R37[35] • R37C107 • Vector engine • u_board/u_core/u_vxm/u_func/u_y/g_a[0].g_b[1].u/g_no_in.u</title>
+<rect x="663.33" y="257" width="12.47" height="31" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="vxm" data-site="DSP_R37[37]"><title>DSP_R37[37] • R37C113 • Vector engine • u_board/u_core/u_vxm/u_func/u_y/g_a[0].g_b[2].u/g_no_in.u</title>
+<rect x="692.27" y="257" width="12.47" height="31" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="vxm" data-site="DSP_R37[39]"><title>DSP_R37[39] • R37C119 • Vector engine • u_board/u_core/u_vxm/u_func/u_y/g_a[0].g_b[0].u/g_no_in.u</title>
+<rect x="721.20" y="257" width="12.47" height="31" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="vxm" data-site="DSP_R37[41]"><title>DSP_R37[41] • R37C125 • Vector engine • u_board/u_core/u_vxm/u_func/u_z/g_a[1].g_b[1].u/g_no_in.u</title>
+<rect x="750.13" y="257" width="12.47" height="31" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="vxm" data-site="DSP_R37[43]"><title>DSP_R37[43] • R37C131 • Vector engine • u_board/u_core/u_vxm/u_func/u_z/g_a[0].g_b[1].u/g_no_in.u</title>
+<rect x="779.07" y="257" width="12.47" height="31" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="vxm" data-site="DSP_R37[45]"><title>DSP_R37[45] • R37C137 • Vector engine • u_board/u_core/u_vxm/u_func/u_p1/g_a[0].g_b[0].u/g_no_in.u</title>
+<rect x="808.00" y="257" width="12.47" height="31" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="vxm" data-site="DSP_R37[47]"><title>DSP_R37[47] • R37C143 • Vector engine • u_board/u_core/u_vxm/u_func/u_pe/g_no_in.u</title>
+<rect x="836.93" y="257" width="12.47" height="31" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="vxm" data-site="DSP_R37[49]"><title>DSP_R37[49] • R37C149 • Vector engine • u_board/u_core/u_vxm/u_func/u_e2/g_a[0].g_b[1].u/g_no_in.u</title>
+<rect x="865.87" y="257" width="12.47" height="31" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="vxm" data-site="DSP_R37[51]"><title>DSP_R37[51] • R37C155 • Vector engine • u_board/u_core/u_vxm/u_func/u_h/g_a[1].g_b[0].u/g_no_in.u</title>
+<rect x="894.80" y="257" width="12.47" height="31" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="vxm" data-site="DSP_R37[53]"><title>DSP_R37[53] • R37C161 • Vector engine • u_board/u_core/u_vxm/u_func/u_ng/g_a[0].g_b[0].u/g_no_in.u</title>
+<rect x="923.73" y="257" width="12.47" height="31" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="mxm" data-site="DSP_R37[55]"><title>DSP_R37[55] • R37C167 • Matrix engine • u_board/u_core/u_mxm/u_dot/g_mul[12].u/g_in.u</title>
+<rect x="952.67" y="257" width="12.47" height="31" rx="2" fill="#c12462" stroke="none" />
+</g>
+<g class="vxm" data-site="DSP_R37[57]"><title>DSP_R37[57] • R37C173 • Vector engine • u_board/u_core/u_vxm/u_func/n7677_s0</title>
+<rect x="981.60" y="257" width="12.47" height="31" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="vxm" data-site="DSP_R37[58]"><title>DSP_R37[58] • R37C176 • Vector engine • u_board/u_core/u_vxm/u_func/u_ng/g_a[0].g_b[1].u/g_no_in.u</title>
+<rect x="996.07" y="257" width="12.47" height="31" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<text x="31" y="319" class="code" fill="#0f172a" text-anchor="start">R46</text>
+<text x="85" y="319" class="tag" fill="#2150dc" text-anchor="start">RAM</text>
+<rect x="156" y="297" width="868" height="33" rx="4" fill="#eaf0fa" stroke="none" />
+<path d="M242.8 297v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M329.6 297v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M416.4 297v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M503.2 297v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M590 297v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M676.8 297v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M763.6 297v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M850.4 297v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M937.2 297v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<text x="1085" y="319" class="code" fill="#0f172a" text-anchor="end">58</text>
+<g class="ddr" data-site="BSRAM_R46[0][A]"><title>BSRAM_R46[0][A] • DDR3 controller • u_ddr3</title>
+<rect x="157.00" y="298" width="19.70" height="14.5" rx="2" fill="#1b2944" stroke="none" />
+</g>
+<g class="ddr" data-site="BSRAM_R46[0][B]"><title>BSRAM_R46[0][B] • DDR3 controller • u_ddr3</title>
+<rect x="157.00" y="314.5" width="19.70" height="14.5" rx="2" fill="#1b2944" stroke="none" />
+</g>
+<g class="ddr" data-site="BSRAM_R46[1]"><title>BSRAM_R46[1] • DDR3 controller • u_ddr3</title>
+<rect x="178.70" y="298" width="19.70" height="31" rx="2" fill="#1b2944" stroke="none" />
+</g>
+<g class="ddr" data-site="BSRAM_R46[2][A]"><title>BSRAM_R46[2][A] • DDR3 controller • u_ddr3</title>
+<rect x="200.40" y="298" width="19.70" height="14.5" rx="2" fill="#1b2944" stroke="none" />
+</g>
+<g class="ddr" data-site="BSRAM_R46[2][B]"><title>BSRAM_R46[2][B] • DDR3 controller • u_ddr3</title>
+<rect x="200.40" y="314.5" width="19.70" height="14.5" rx="2" fill="#1b2944" stroke="none" />
+</g>
+<g class="ddr" data-site="BSRAM_R46[3]"><title>BSRAM_R46[3] • DDR3 controller • u_ddr3</title>
+<rect x="222.10" y="298" width="19.70" height="31" rx="2" fill="#1b2944" stroke="none" />
+</g>
+<g class="ddr" data-site="BSRAM_R46[4][A]"><title>BSRAM_R46[4][A] • DDR3 controller • u_ddr3</title>
+<rect x="243.80" y="298" width="19.70" height="14.5" rx="2" fill="#1b2944" stroke="none" />
+</g>
+<g class="ddr" data-site="BSRAM_R46[4][B]"><title>BSRAM_R46[4][B] • DDR3 controller • u_ddr3</title>
+<rect x="243.80" y="314.5" width="19.70" height="14.5" rx="2" fill="#1b2944" stroke="none" />
+</g>
+<g class="board" data-site="BSRAM_R46[5]"><title>BSRAM_R46[5] • Board sequencer • u_board/text_fifo_text_fifo_0_6_s</title>
+<rect x="265.50" y="298" width="19.70" height="31" rx="2" fill="#967321" stroke="none" />
+</g>
+<g class="board" data-site="BSRAM_R46[6][A]"><title>BSRAM_R46[6][A] • Board sequencer • u_board/text_fifo_text_fifo_0_2_s</title>
+<rect x="287.20" y="298" width="19.70" height="14.5" rx="2" fill="#967321" stroke="none" />
+</g>
+<g class="board" data-site="BSRAM_R46[6][B]"><title>BSRAM_R46[6][B] • Board sequencer • u_board/text_fifo_text_fifo_0_4_s</title>
+<rect x="287.20" y="314.5" width="19.70" height="14.5" rx="2" fill="#967321" stroke="none" />
+</g>
+<g class="queues" data-site="BSRAM_R46[7]"><title>BSRAM_R46[7] • Queues and heads • u_board/u_core/g_mem_queues[3].u_queues/u_iq/mem_mem_0_0_s</title>
+<rect x="308.90" y="298" width="19.70" height="31" rx="2" fill="#ac4b17" stroke="none" />
+</g>
+<g class="board" data-site="BSRAM_R46[8][A]"><title>BSRAM_R46[8][A] • Board sequencer • u_board/text_fifo_text_fifo_0_0_s</title>
+<rect x="330.60" y="298" width="19.70" height="14.5" rx="2" fill="#967321" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R46[8][B]"><title>BSRAM_R46[8][B] • Architectural SRAM • u_board/u_core/u_store/g_pair[2].u_mem/g_part[13].u</title>
+<rect x="330.60" y="314.5" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R46[9]"><title>BSRAM_R46[9] • Architectural SRAM • u_board/u_core/u_store/g_pair[0].u_mem/g_part[13].u</title>
+<rect x="352.30" y="298" width="19.70" height="31" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R46[10][A]"><title>BSRAM_R46[10][A] • Architectural SRAM • u_board/u_core/u_store/g_pair[2].u_mem/g_part[22].u</title>
+<rect x="374.00" y="298" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R46[10][B]"><title>BSRAM_R46[10][B] • Architectural SRAM • u_board/u_core/u_store/g_pair[1].u_mem/g_part[13].u</title>
+<rect x="374.00" y="314.5" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R46[11]"><title>BSRAM_R46[11] • Architectural SRAM • u_board/u_core/u_store/g_pair[1].u_mem/g_part[20].u</title>
+<rect x="395.70" y="298" width="19.70" height="31" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R46[12][A]"><title>BSRAM_R46[12][A] • Architectural SRAM • u_board/u_core/u_store/g_pair[2].u_mem/g_part[20].u</title>
+<rect x="417.40" y="298" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R46[12][B]"><title>BSRAM_R46[12][B] • Architectural SRAM • u_board/u_core/u_store/g_pair[0].u_mem/g_part[5].u</title>
+<rect x="417.40" y="314.5" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R46[13]"><title>BSRAM_R46[13] • Architectural SRAM • u_board/u_core/u_store/g_pair[2].u_mem/g_part[5].u</title>
+<rect x="439.10" y="298" width="19.70" height="31" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R46[14][A]"><title>BSRAM_R46[14][A] • Architectural SRAM • u_board/u_core/u_store/g_pair[1].u_mem/g_part[5].u</title>
+<rect x="460.80" y="298" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R46[14][B]"><title>BSRAM_R46[14][B] • Architectural SRAM • u_board/u_core/u_store/g_pair[0].u_mem/g_part[17].u</title>
+<rect x="460.80" y="314.5" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R46[15]"><title>BSRAM_R46[15] • Architectural SRAM • u_board/u_core/u_store/g_pair[1].u_mem/g_part[17].u</title>
+<rect x="482.50" y="298" width="19.70" height="31" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="queues" data-site="BSRAM_R46[16][A]"><title>BSRAM_R46[16][A] • Queues and heads • u_board/u_core/g_mem_queues[2].u_head/fifo_fifo_0_0_s</title>
+<rect x="504.20" y="298" width="19.70" height="14.5" rx="2" fill="#ac4b17" stroke="none" />
+</g>
+<g class="queues" data-site="BSRAM_R46[16][B]"><title>BSRAM_R46[16][B] • Queues and heads • u_board/u_core/g_mem_queues[1].u_head/fifo_fifo_0_0_s</title>
+<rect x="504.20" y="314.5" width="19.70" height="14.5" rx="2" fill="#ac4b17" stroke="none" />
+</g>
+<g class="queues" data-site="BSRAM_R46[17]"><title>BSRAM_R46[17] • Queues and heads • u_board/u_core/g_mem_queues[3].u_head/fifo_fifo_0_0_s</title>
+<rect x="525.90" y="298" width="19.70" height="31" rx="2" fill="#ac4b17" stroke="none" />
+</g>
+<g class="queues" data-site="BSRAM_R46[18][A]"><title>BSRAM_R46[18][A] • Queues and heads • u_board/u_core/g_unit_queues.u_head/fifo_fifo_0_1_s</title>
+<rect x="547.60" y="298" width="19.70" height="14.5" rx="2" fill="#ac4b17" stroke="none" />
+</g>
+<g class="queues" data-site="BSRAM_R46[18][B]"><title>BSRAM_R46[18][B] • Queues and heads • u_board/u_core/g_link_queues.u_head/fifo_fifo_0_0_s</title>
+<rect x="547.60" y="314.5" width="19.70" height="14.5" rx="2" fill="#ac4b17" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R46[19][A]"><title>BSRAM_R46[19][A] • Pending results • u_board/u_core/u_store/g_pending[0].u_ram/g_part[21].u</title>
+<rect x="569.30" y="298" width="19.70" height="14.5" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R46[19][B]"><title>BSRAM_R46[19][B] • Pending results • u_board/u_core/u_store/g_pending[1].u_ram/g_part[25].u</title>
+<rect x="569.30" y="314.5" width="19.70" height="14.5" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R46[20]"><title>BSRAM_R46[20] • Pending results • u_board/u_core/u_store/g_pending[0].u_ram/g_part[25].u</title>
+<rect x="591.00" y="298" width="19.70" height="31" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R46[21][A]"><title>BSRAM_R46[21][A] • Pending results • u_board/u_core/u_store/u_other/g_part[10].u</title>
+<rect x="612.70" y="298" width="19.70" height="14.5" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="committed" data-site="BSRAM_R46[21][B]"><title>BSRAM_R46[21][B] • Committed streams • u_board/u_core/u_store/g_parity[1].u_low/g_part[6].u</title>
+<rect x="612.70" y="314.5" width="19.70" height="14.5" rx="2" fill="#008979" stroke="none" />
+</g>
+<g class="committed" data-site="BSRAM_R46[22]"><title>BSRAM_R46[22] • Committed streams • u_board/u_core/u_store/g_parity[0].u_low/g_part[6].u</title>
+<rect x="634.40" y="298" width="19.70" height="31" rx="2" fill="#008979" stroke="none" />
+</g>
+<g class="committed" data-site="BSRAM_R46[23][A]"><title>BSRAM_R46[23][A] • Committed streams • u_board/u_core/u_store/g_parity[0].u_low/g_part[10].u</title>
+<rect x="656.10" y="298" width="19.70" height="14.5" rx="2" fill="#008979" stroke="none" />
+</g>
+<g class="committed" data-site="BSRAM_R46[23][B]"><title>BSRAM_R46[23][B] • Committed streams • u_board/u_core/u_store/g_parity[1].u_low/g_part[10].u</title>
+<rect x="656.10" y="314.5" width="19.70" height="14.5" rx="2" fill="#008979" stroke="none" />
+</g>
+<g class="committed" data-site="BSRAM_R46[24]"><title>BSRAM_R46[24] • Committed streams • u_board/u_core/u_store/g_parity[1].u_high/g_part[5].u</title>
+<rect x="677.80" y="298" width="19.70" height="31" rx="2" fill="#008979" stroke="none" />
+</g>
+<g class="committed" data-site="BSRAM_R46[25][A]"><title>BSRAM_R46[25][A] • Committed streams • u_board/u_core/u_store/g_parity[0].u_high/g_part[5].u</title>
+<rect x="699.50" y="298" width="19.70" height="14.5" rx="2" fill="#008979" stroke="none" />
+</g>
+<g class="committed" data-site="BSRAM_R46[25][B]"><title>BSRAM_R46[25][B] • Committed streams • u_board/u_core/u_store/g_parity[0].u_low/g_part[8].u</title>
+<rect x="699.50" y="314.5" width="19.70" height="14.5" rx="2" fill="#008979" stroke="none" />
+</g>
+<g class="committed" data-site="BSRAM_R46[26]"><title>BSRAM_R46[26] • Committed streams • u_board/u_core/u_store/g_parity[1].u_low/g_part[1].u</title>
+<rect x="721.20" y="298" width="19.70" height="31" rx="2" fill="#008979" stroke="none" />
+</g>
+<g class="committed" data-site="BSRAM_R46[27][A]"><title>BSRAM_R46[27][A] • Committed streams • u_board/u_core/u_store/g_parity[0].u_high/g_part[0].u</title>
+<rect x="742.90" y="298" width="19.70" height="14.5" rx="2" fill="#008979" stroke="none" />
+</g>
+<g class="committed" data-site="BSRAM_R46[27][B]"><title>BSRAM_R46[27][B] • Committed streams • u_board/u_core/u_store/g_parity[1].u_high/g_part[0].u</title>
+<rect x="742.90" y="314.5" width="19.70" height="14.5" rx="2" fill="#008979" stroke="none" />
+</g>
+<g class="committed" data-site="BSRAM_R46[28]"><title>BSRAM_R46[28] • Committed streams • u_board/u_core/u_store/g_parity[0].u_low/g_part[1].u</title>
+<rect x="764.60" y="298" width="19.70" height="31" rx="2" fill="#008979" stroke="none" />
+</g>
+<g class="committed" data-site="BSRAM_R46[29][A]"><title>BSRAM_R46[29][A] • Committed streams • u_board/u_core/u_store/g_parity[0].u_high/g_part[2].u</title>
+<rect x="786.30" y="298" width="19.70" height="14.5" rx="2" fill="#008979" stroke="none" />
+</g>
+<g class="committed" data-site="BSRAM_R46[29][B]"><title>BSRAM_R46[29][B] • Committed streams • u_board/u_core/u_store/g_parity[1].u_high/g_part[2].u</title>
+<rect x="786.30" y="314.5" width="19.70" height="14.5" rx="2" fill="#008979" stroke="none" />
+</g>
+<g class="committed" data-site="BSRAM_R46[30]"><title>BSRAM_R46[30] • Committed streams • u_board/u_core/u_store/g_parity[1].u_high/g_part[3].u</title>
+<rect x="808.00" y="298" width="19.70" height="31" rx="2" fill="#008979" stroke="none" />
+</g>
+<g class="committed" data-site="BSRAM_R46[31][A]"><title>BSRAM_R46[31][A] • Committed streams • u_board/u_core/u_store/g_parity[0].u_high/g_part[3].u</title>
+<rect x="829.70" y="298" width="19.70" height="14.5" rx="2" fill="#008979" stroke="none" />
+</g>
+<g class="mxm" data-site="BSRAM_R46[31][B]"><title>BSRAM_R46[31][B] • Matrix engine • u_board/u_core/u_mxm/u_weights/g_part[6].u</title>
+<rect x="829.70" y="314.5" width="19.70" height="14.5" rx="2" fill="#c12462" stroke="none" />
+</g>
+<g class="mxm" data-site="BSRAM_R46[32]"><title>BSRAM_R46[32] • Matrix engine • u_board/u_core/u_mxm/u_weights/g_part[4].u</title>
+<rect x="851.40" y="298" width="19.70" height="31" rx="2" fill="#c12462" stroke="none" />
+</g>
+<g class="mxm" data-site="BSRAM_R46[33][A]"><title>BSRAM_R46[33][A] • Matrix engine • u_board/u_core/u_mxm/u_weights/g_part[11].u</title>
+<rect x="873.10" y="298" width="19.70" height="14.5" rx="2" fill="#c12462" stroke="none" />
+</g>
+<g class="mxm" data-site="BSRAM_R46[33][B]"><title>BSRAM_R46[33][B] • Matrix engine • u_board/u_core/u_mxm/u_weights/g_part[5].u</title>
+<rect x="873.10" y="314.5" width="19.70" height="14.5" rx="2" fill="#c12462" stroke="none" />
+</g>
+<g class="mxm" data-site="BSRAM_R46[34]"><title>BSRAM_R46[34] • Matrix engine • u_board/u_core/u_mxm/u_weights/g_part[10].u</title>
+<rect x="894.80" y="298" width="19.70" height="31" rx="2" fill="#c12462" stroke="none" />
+</g>
+<g class="mxm" data-site="BSRAM_R46[35][A]"><title>BSRAM_R46[35][A] • Matrix engine • u_board/u_core/u_mxm/u_weights/g_part[12].u</title>
+<rect x="916.50" y="298" width="19.70" height="14.5" rx="2" fill="#c12462" stroke="none" />
+</g>
+<g class="mxm" data-site="BSRAM_R46[35][B]"><title>BSRAM_R46[35][B] • Matrix engine • u_board/u_core/u_mxm/u_weights/g_part[13].u</title>
+<rect x="916.50" y="314.5" width="19.70" height="14.5" rx="2" fill="#c12462" stroke="none" />
+</g>
+<g class="mxm" data-site="BSRAM_R46[36]"><title>BSRAM_R46[36] • Matrix engine • u_board/u_core/u_mxm/u_weights/g_part[14].u</title>
+<rect x="938.20" y="298" width="19.70" height="31" rx="2" fill="#c12462" stroke="none" />
+</g>
+<g class="mxm" data-site="BSRAM_R46[37][A]"><title>BSRAM_R46[37][A] • Matrix engine • u_board/u_core/u_mxm/u_weights/g_part[3].u</title>
+<rect x="959.90" y="298" width="19.70" height="14.5" rx="2" fill="#c12462" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R46[37][B]"><title>BSRAM_R46[37][B] • Architectural SRAM • u_board/u_core/u_store/g_pair[2].u_mem/g_part[6].u</title>
+<rect x="959.90" y="314.5" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<text x="31" y="360" class="code" fill="#0f172a" text-anchor="start">R55</text>
+<text x="85" y="360" class="tag" fill="#536078" text-anchor="start">DSP</text>
+<rect x="156" y="338" width="868" height="33" rx="4" fill="#f0f2f7" stroke="none" />
+<path d="M242.8 338v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M329.6 338v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M416.4 338v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M503.2 338v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M590 338v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M676.8 338v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M763.6 338v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M850.4 338v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M937.2 338v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<text x="1085" y="360" class="code" fill="#0f172a" text-anchor="end">14</text>
+<g class="vxm" data-site="DSP_R55[31][B]"><title>DSP_R55[31][B] • R55C101 • Vector engine • u_board/u_core/u_vxm/u_func/u_c/u</title>
+<rect x="605.47" y="355.5" width="12.47" height="14.5" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="vxm" data-site="DSP_R55[32]"><title>DSP_R55[32] • R55C104 • Vector engine • u_board/u_core/u_vxm/u_func/u_ee/g_no_in.u</title>
+<rect x="619.93" y="339" width="12.47" height="31" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="vxm" data-site="DSP_R55[34]"><title>DSP_R55[34] • R55C110 • Vector engine • u_board/u_core/u_vxm/u_func/u_n2/g_a[0].g_b[0].u/g_no_in.u</title>
+<rect x="648.87" y="339" width="12.47" height="31" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="vxm" data-site="DSP_R55[36]"><title>DSP_R55[36] • R55C116 • Vector engine • u_board/u_core/u_vxm/u_func/u_t/g_a[2].g_b[1].u/g_no_in.u</title>
+<rect x="677.80" y="339" width="12.47" height="31" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="vxm" data-site="DSP_R55[38]"><title>DSP_R55[38] • R55C122 • Vector engine • u_board/u_core/u_vxm/u_func/u_ng/g_a[1].g_b[0].u/g_no_in.u</title>
+<rect x="706.73" y="339" width="12.47" height="31" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="vxm" data-site="DSP_R55[40]"><title>DSP_R55[40] • R55C128 • Vector engine • u_board/u_core/u_vxm/u_func/u_mw/g_a[1].g_b[0].u/g_no_in.u</title>
+<rect x="735.67" y="339" width="12.47" height="31" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="vxm" data-site="DSP_R55[42]"><title>DSP_R55[42] • R55C134 • Vector engine • u_board/u_core/u_vxm/u_func/u_z/g_a[1].g_b[0].u/g_no_in.u</title>
+<rect x="764.60" y="339" width="12.47" height="31" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="vxm" data-site="DSP_R55[44]"><title>DSP_R55[44] • R55C140 • Vector engine • u_board/u_core/u_vxm/u_func/u_h/g_a[1].g_b[1].u/g_no_in.u</title>
+<rect x="793.53" y="339" width="12.47" height="31" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="vxm" data-site="DSP_R55[46]"><title>DSP_R55[46] • R55C146 • Vector engine • u_board/u_core/u_vxm/u_func/u_e2/g_a[0].g_b[0].u/g_no_in.u</title>
+<rect x="822.47" y="339" width="12.47" height="31" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="mxm" data-site="DSP_R55[48]"><title>DSP_R55[48] • R55C152 • Matrix engine • u_board/u_core/u_mxm/u_dot/g_mul[15].u/g_in.u</title>
+<rect x="851.40" y="339" width="12.47" height="31" rx="2" fill="#c12462" stroke="none" />
+</g>
+<g class="mxm" data-site="DSP_R55[50]"><title>DSP_R55[50] • R55C158 • Matrix engine • u_board/u_core/u_mxm/u_dot/g_mul[13].u/g_in.u</title>
+<rect x="880.33" y="339" width="12.47" height="31" rx="2" fill="#c12462" stroke="none" />
+</g>
+<g class="mxm" data-site="DSP_R55[52]"><title>DSP_R55[52] • R55C164 • Matrix engine • u_board/u_core/u_mxm/u_dot/g_mul[4].u/g_in.u</title>
+<rect x="909.27" y="339" width="12.47" height="31" rx="2" fill="#c12462" stroke="none" />
+</g>
+<g class="mxm" data-site="DSP_R55[54]"><title>DSP_R55[54] • R55C170 • Matrix engine • u_board/u_core/u_mxm/u_dot/g_mul[10].u/g_in.u</title>
+<rect x="938.20" y="339" width="12.47" height="31" rx="2" fill="#c12462" stroke="none" />
+</g>
+<g class="mxm" data-site="DSP_R55[56]"><title>DSP_R55[56] • R55C176 • Matrix engine • u_board/u_core/u_mxm/u_dot/g_mul[14].u/g_in.u</title>
+<rect x="967.13" y="339" width="12.47" height="31" rx="2" fill="#c12462" stroke="none" />
+</g>
+<text x="31" y="401" class="code" fill="#0f172a" text-anchor="start">R64</text>
+<text x="85" y="401" class="tag" fill="#2150dc" text-anchor="start">RAM</text>
+<rect x="156" y="379" width="868" height="33" rx="4" fill="#eaf0fa" stroke="none" />
+<path d="M242.8 379v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M329.6 379v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M416.4 379v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M503.2 379v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M590 379v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M676.8 379v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M763.6 379v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M850.4 379v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M937.2 379v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<text x="1085" y="401" class="code" fill="#0f172a" text-anchor="end">58</text>
+<g class="bridge" data-site="BSRAM_R64[0][A]"><title>BSRAM_R64[0][A] • Clock bridge • u_bridge/u_cmd/mem_mem_0_2_s</title>
+<rect x="157.00" y="380" width="19.70" height="14.5" rx="2" fill="#177abf" stroke="none" />
+</g>
+<g class="bridge" data-site="BSRAM_R64[0][B]"><title>BSRAM_R64[0][B] • Clock bridge • u_bridge/u_cmd/mem_mem_0_5_s</title>
+<rect x="157.00" y="396.5" width="19.70" height="14.5" rx="2" fill="#177abf" stroke="none" />
+</g>
+<g class="bridge" data-site="BSRAM_R64[1]"><title>BSRAM_R64[1] • Clock bridge • u_bridge/u_cmd/mem_mem_0_6_s</title>
+<rect x="178.70" y="380" width="19.70" height="31" rx="2" fill="#177abf" stroke="none" />
+</g>
+<g class="bridge" data-site="BSRAM_R64[2][A]"><title>BSRAM_R64[2][A] • Clock bridge • u_bridge/u_cmd/mem_mem_0_8_s</title>
+<rect x="200.40" y="380" width="19.70" height="14.5" rx="2" fill="#177abf" stroke="none" />
+</g>
+<g class="bridge" data-site="BSRAM_R64[2][B]"><title>BSRAM_R64[2][B] • Clock bridge • u_bridge/u_cmd/mem_mem_0_0_s</title>
+<rect x="200.40" y="396.5" width="19.70" height="14.5" rx="2" fill="#177abf" stroke="none" />
+</g>
+<g class="queues" data-site="BSRAM_R64[3]"><title>BSRAM_R64[3] • Queues and heads • u_board/u_core/g_mem_queues[3].u_queues/levels_levels_0_0_s</title>
+<rect x="222.10" y="380" width="19.70" height="31" rx="2" fill="#ac4b17" stroke="none" />
+</g>
+<g class="queues" data-site="BSRAM_R64[4][A]"><title>BSRAM_R64[4][A] • Queues and heads • u_board/u_core/g_mem_queues[1].u_queues/levels_levels_0_0_s</title>
+<rect x="243.80" y="380" width="19.70" height="14.5" rx="2" fill="#ac4b17" stroke="none" />
+</g>
+<g class="queues" data-site="BSRAM_R64[4][B]"><title>BSRAM_R64[4][B] • Queues and heads • u_board/u_core/g_mem_queues[2].u_queues/levels_levels_0_0_s</title>
+<rect x="243.80" y="396.5" width="19.70" height="14.5" rx="2" fill="#ac4b17" stroke="none" />
+</g>
+<g class="queues" data-site="BSRAM_R64[5]"><title>BSRAM_R64[5] • Queues and heads • u_board/u_core/g_mem_queues[0].u_queues/levels_levels_0_0_s</title>
+<rect x="265.50" y="380" width="19.70" height="31" rx="2" fill="#ac4b17" stroke="none" />
+</g>
+<g class="board" data-site="BSRAM_R64[6][A]"><title>BSRAM_R64[6][A] • Board sequencer • u_board/text_fifo_text_fifo_0_5_s</title>
+<rect x="287.20" y="380" width="19.70" height="14.5" rx="2" fill="#967321" stroke="none" />
+</g>
+<g class="board" data-site="BSRAM_R64[6][B]"><title>BSRAM_R64[6][B] • Board sequencer • u_board/text_fifo_text_fifo_0_3_s</title>
+<rect x="287.20" y="396.5" width="19.70" height="14.5" rx="2" fill="#967321" stroke="none" />
+</g>
+<g class="board" data-site="BSRAM_R64[7]"><title>BSRAM_R64[7] • Board sequencer • u_board/text_fifo_text_fifo_0_7_s</title>
+<rect x="308.90" y="380" width="19.70" height="31" rx="2" fill="#967321" stroke="none" />
+</g>
+<g class="board" data-site="BSRAM_R64[8][A]"><title>BSRAM_R64[8][A] • Board sequencer • u_board/text_fifo_text_fifo_0_1_s</title>
+<rect x="330.60" y="380" width="19.70" height="14.5" rx="2" fill="#967321" stroke="none" />
+</g>
+<g class="queues" data-site="BSRAM_R64[8][B]"><title>BSRAM_R64[8][B] • Queues and heads • u_board/u_core/g_mem_queues[2].u_queues/levels_levels_0_1_s</title>
+<rect x="330.60" y="396.5" width="19.70" height="14.5" rx="2" fill="#ac4b17" stroke="none" />
+</g>
+<g class="queues" data-site="BSRAM_R64[9]"><title>BSRAM_R64[9] • Queues and heads • u_board/u_core/g_mem_queues[1].u_queues/levels_levels_0_1_s</title>
+<rect x="352.30" y="380" width="19.70" height="31" rx="2" fill="#ac4b17" stroke="none" />
+</g>
+<g class="queues" data-site="BSRAM_R64[10][A]"><title>BSRAM_R64[10][A] • Queues and heads • u_board/u_core/g_mem_queues[0].u_queues/levels_levels_0_1_s</title>
+<rect x="374.00" y="380" width="19.70" height="14.5" rx="2" fill="#ac4b17" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R64[10][B]"><title>BSRAM_R64[10][B] • Architectural SRAM • u_board/u_core/u_store/g_pair[0].u_mem/g_part[20].u</title>
+<rect x="374.00" y="396.5" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R64[11]"><title>BSRAM_R64[11] • Architectural SRAM • u_board/u_core/u_store/g_pair[0].u_mem/g_part[15].u</title>
+<rect x="395.70" y="380" width="19.70" height="31" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R64[12][A]"><title>BSRAM_R64[12][A] • Architectural SRAM • u_board/u_core/u_store/g_pair[2].u_mem/g_part[15].u</title>
+<rect x="417.40" y="380" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R64[12][B]"><title>BSRAM_R64[12][B] • Architectural SRAM • u_board/u_core/u_store/g_pair[1].u_mem/g_part[15].u</title>
+<rect x="417.40" y="396.5" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R64[13]"><title>BSRAM_R64[13] • Architectural SRAM • u_board/u_core/u_store/g_pair[2].u_mem/g_part[17].u</title>
+<rect x="439.10" y="380" width="19.70" height="31" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R64[14][A]"><title>BSRAM_R64[14][A] • Architectural SRAM • u_board/u_core/u_store/g_pair[1].u_mem/g_part[25].u</title>
+<rect x="460.80" y="380" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R64[14][B]"><title>BSRAM_R64[14][B] • Architectural SRAM • u_board/u_core/u_store/g_pair[2].u_mem/g_part[25].u</title>
+<rect x="460.80" y="396.5" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R64[15]"><title>BSRAM_R64[15] • Architectural SRAM • u_board/u_core/u_store/g_pair[0].u_mem/g_part[25].u</title>
+<rect x="482.50" y="380" width="19.70" height="31" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R64[16][A]"><title>BSRAM_R64[16][A] • Architectural SRAM • u_board/u_core/u_store/g_pair[2].u_mem/g_part[12].u</title>
+<rect x="504.20" y="380" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R64[16][B]"><title>BSRAM_R64[16][B] • Architectural SRAM • u_board/u_core/u_store/g_pair[1].u_mem/g_part[12].u</title>
+<rect x="504.20" y="396.5" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R64[17]"><title>BSRAM_R64[17] • Architectural SRAM • u_board/u_core/u_store/g_pair[0].u_mem/g_part[12].u</title>
+<rect x="525.90" y="380" width="19.70" height="31" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R64[18][A]"><title>BSRAM_R64[18][A] • Architectural SRAM • u_board/u_core/u_store/g_pair[0].u_mem/g_part[16].u</title>
+<rect x="547.60" y="380" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R64[18][B]"><title>BSRAM_R64[18][B] • Architectural SRAM • u_board/u_core/u_store/g_pair[2].u_mem/g_part[16].u</title>
+<rect x="547.60" y="396.5" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R64[19][A]"><title>BSRAM_R64[19][A] • Architectural SRAM • u_board/u_core/u_store/g_pair[1].u_mem/g_part[16].u</title>
+<rect x="569.30" y="380" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R64[19][B]"><title>BSRAM_R64[19][B] • Pending results • u_board/u_core/u_store/g_pending[1].u_ram/g_part[21].u</title>
+<rect x="569.30" y="396.5" width="19.70" height="14.5" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R64[20]"><title>BSRAM_R64[20] • Pending results • u_board/u_core/u_store/g_pending[0].u_ram/g_part[12].u</title>
+<rect x="591.00" y="380" width="19.70" height="31" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R64[21][A]"><title>BSRAM_R64[21][A] • Pending results • u_board/u_core/u_store/g_pending[1].u_ram/g_part[12].u</title>
+<rect x="612.70" y="380" width="19.70" height="14.5" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R64[21][B]"><title>BSRAM_R64[21][B] • Pending results • u_board/u_core/u_store/g_pending[1].u_ram/g_part[26].u</title>
+<rect x="612.70" y="396.5" width="19.70" height="14.5" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R64[22]"><title>BSRAM_R64[22] • Pending results • u_board/u_core/u_store/g_pending[0].u_ram/g_part[26].u</title>
+<rect x="634.40" y="380" width="19.70" height="31" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R64[23][A]"><title>BSRAM_R64[23][A] • Pending results • u_board/u_core/u_store/g_pending[0].u_ram/g_part[18].u</title>
+<rect x="656.10" y="380" width="19.70" height="14.5" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R64[23][B]"><title>BSRAM_R64[23][B] • Pending results • u_board/u_core/u_store/g_pending[1].u_ram/g_part[18].u</title>
+<rect x="656.10" y="396.5" width="19.70" height="14.5" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R64[24]"><title>BSRAM_R64[24] • Pending results • u_board/u_core/u_store/u_other/g_part[13].u</title>
+<rect x="677.80" y="380" width="19.70" height="31" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R64[25][A]"><title>BSRAM_R64[25][A] • Pending results • u_board/u_core/u_store/u_other/g_part[12].u</title>
+<rect x="699.50" y="380" width="19.70" height="14.5" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R64[25][B]"><title>BSRAM_R64[25][B] • Pending results • u_board/u_core/u_store/g_pending[1].u_ram/g_part[15].u</title>
+<rect x="699.50" y="396.5" width="19.70" height="14.5" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R64[26]"><title>BSRAM_R64[26] • Pending results • u_board/u_core/u_store/g_pending[0].u_ram/g_part[15].u</title>
+<rect x="721.20" y="380" width="19.70" height="31" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R64[27][A]"><title>BSRAM_R64[27][A] • Pending results • u_board/u_core/u_store/u_other/g_part[7].u</title>
+<rect x="742.90" y="380" width="19.70" height="14.5" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R64[27][B]"><title>BSRAM_R64[27][B] • Pending results • u_board/u_core/u_store/u_other/g_part[6].u</title>
+<rect x="742.90" y="396.5" width="19.70" height="14.5" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R64[28]"><title>BSRAM_R64[28] • Pending results • u_board/u_core/u_store/u_other/g_part[9].u</title>
+<rect x="764.60" y="380" width="19.70" height="31" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="committed" data-site="BSRAM_R64[29][A]"><title>BSRAM_R64[29][A] • Committed streams • u_board/u_core/u_store/g_parity[0].u_low/g_part[5].u</title>
+<rect x="786.30" y="380" width="19.70" height="14.5" rx="2" fill="#008979" stroke="none" />
+</g>
+<g class="committed" data-site="BSRAM_R64[29][B]"><title>BSRAM_R64[29][B] • Committed streams • u_board/u_core/u_store/g_parity[1].u_low/g_part[5].u</title>
+<rect x="786.30" y="396.5" width="19.70" height="14.5" rx="2" fill="#008979" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R64[30]"><title>BSRAM_R64[30] • Architectural SRAM • u_board/u_core/u_store/g_pair[2].u_mem/g_part[11].u</title>
+<rect x="808.00" y="380" width="19.70" height="31" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="committed" data-site="BSRAM_R64[31][A]"><title>BSRAM_R64[31][A] • Committed streams • u_board/u_core/u_store/g_parity[1].u_low/g_part[4].u</title>
+<rect x="829.70" y="380" width="19.70" height="14.5" rx="2" fill="#008979" stroke="none" />
+</g>
+<g class="committed" data-site="BSRAM_R64[31][B]"><title>BSRAM_R64[31][B] • Committed streams • u_board/u_core/u_store/g_parity[1].u_low/g_part[13].u</title>
+<rect x="829.70" y="396.5" width="19.70" height="14.5" rx="2" fill="#008979" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R64[32]"><title>BSRAM_R64[32] • Pending results • u_board/u_core/u_store/u_other/g_part[8].u</title>
+<rect x="851.40" y="380" width="19.70" height="31" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R64[33][A]"><title>BSRAM_R64[33][A] • Pending results • u_board/u_core/u_store/g_pending[1].u_ram/g_part[16].u</title>
+<rect x="873.10" y="380" width="19.70" height="14.5" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R64[33][B]"><title>BSRAM_R64[33][B] • Architectural SRAM • u_board/u_core/u_store/g_pair[2].u_mem/g_part[4].u</title>
+<rect x="873.10" y="396.5" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="mxm" data-site="BSRAM_R64[34]"><title>BSRAM_R64[34] • Matrix engine • u_board/u_core/u_mxm/u_weights/g_part[1].u</title>
+<rect x="894.80" y="380" width="19.70" height="31" rx="2" fill="#c12462" stroke="none" />
+</g>
+<g class="mxm" data-site="BSRAM_R64[35][A]"><title>BSRAM_R64[35][A] • Matrix engine • u_board/u_core/u_mxm/u_weights/g_part[8].u</title>
+<rect x="916.50" y="380" width="19.70" height="14.5" rx="2" fill="#c12462" stroke="none" />
+</g>
+<g class="mxm" data-site="BSRAM_R64[35][B]"><title>BSRAM_R64[35][B] • Matrix engine • u_board/u_core/u_mxm/u_weights/g_part[0].u</title>
+<rect x="916.50" y="396.5" width="19.70" height="14.5" rx="2" fill="#c12462" stroke="none" />
+</g>
+<g class="mxm" data-site="BSRAM_R64[36]"><title>BSRAM_R64[36] • Matrix engine • u_board/u_core/u_mxm/u_weights/g_part[7].u</title>
+<rect x="938.20" y="380" width="19.70" height="31" rx="2" fill="#c12462" stroke="none" />
+</g>
+<g class="mxm" data-site="BSRAM_R64[37][A]"><title>BSRAM_R64[37][A] • Matrix engine • u_board/u_core/u_mxm/u_weights/g_part[2].u</title>
+<rect x="959.90" y="380" width="19.70" height="14.5" rx="2" fill="#c12462" stroke="none" />
+</g>
+<g class="mxm" data-site="BSRAM_R64[37][B]"><title>BSRAM_R64[37][B] • Matrix engine • u_board/u_core/u_mxm/u_weights/g_part[9].u</title>
+<rect x="959.90" y="396.5" width="19.70" height="14.5" rx="2" fill="#c12462" stroke="none" />
+</g>
+<text x="31" y="442" class="code" fill="#0f172a" text-anchor="start">R73</text>
+<text x="85" y="442" class="tag" fill="#536078" text-anchor="start">DSP</text>
+<rect x="156" y="420" width="868" height="33" rx="4" fill="#f0f2f7" stroke="none" />
+<path d="M242.8 420v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M329.6 420v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M416.4 420v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M503.2 420v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M590 420v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M676.8 420v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M763.6 420v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M850.4 420v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M937.2 420v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<text x="1085" y="442" class="code" fill="#0f172a" text-anchor="end">12</text>
+<g class="dma" data-site="DSP_R73[5]"><title>DSP_R73[5] • R73C17 • DMA addressing • u_board/u_out/u_address/u_product/g_no_in.u</title>
+<rect x="229.33" y="421" width="12.47" height="31" rx="2" fill="#8d4d7b" stroke="none" />
+</g>
+<g class="queues" data-site="DSP_R73[15]"><title>DSP_R73[15] • R73C47 • Queues and heads • u_board/u_core/g_vxm_queues.u_queues/n1937_s</title>
+<rect x="374.00" y="421" width="12.47" height="31" rx="2" fill="#ac4b17" stroke="none" />
+</g>
+<g class="vxm" data-site="DSP_R73[40]"><title>DSP_R73[40] • R73C122 • Vector engine • u_board/u_core/u_vxm/u_func/u_v/g_a[0].g_b[0].u/g_no_in.u</title>
+<rect x="735.67" y="421" width="12.47" height="31" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="vxm" data-site="DSP_R73[42]"><title>DSP_R73[42] • R73C128 • Vector engine • u_board/u_core/u_vxm/u_func/u_zz/g_a[1].g_b[0].u/g_no_in.u</title>
+<rect x="764.60" y="421" width="12.47" height="31" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="vxm" data-site="DSP_R73[44]"><title>DSP_R73[44] • R73C134 • Vector engine • u_board/u_core/u_vxm/u_func/u_zz/g_a[0].g_b[0].u/g_no_in.u</title>
+<rect x="793.53" y="421" width="12.47" height="31" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="mxm" data-site="DSP_R73[46]"><title>DSP_R73[46] • R73C140 • Matrix engine • u_board/u_core/u_mxm/u_dot/g_mul[9].u/g_in.u</title>
+<rect x="822.47" y="421" width="12.47" height="31" rx="2" fill="#c12462" stroke="none" />
+</g>
+<g class="mxm" data-site="DSP_R73[48]"><title>DSP_R73[48] • R73C146 • Matrix engine • u_board/u_core/u_mxm/u_dot/g_mul[7].u/g_in.u</title>
+<rect x="851.40" y="421" width="12.47" height="31" rx="2" fill="#c12462" stroke="none" />
+</g>
+<g class="mxm" data-site="DSP_R73[50]"><title>DSP_R73[50] • R73C152 • Matrix engine • u_board/u_core/u_mxm/u_dot/g_mul[6].u/g_in.u</title>
+<rect x="880.33" y="421" width="12.47" height="31" rx="2" fill="#c12462" stroke="none" />
+</g>
+<g class="mxm" data-site="DSP_R73[52]"><title>DSP_R73[52] • R73C158 • Matrix engine • u_board/u_core/u_mxm/u_dot/g_mul[1].u/g_in.u</title>
+<rect x="909.27" y="421" width="12.47" height="31" rx="2" fill="#c12462" stroke="none" />
+</g>
+<g class="mxm" data-site="DSP_R73[54]"><title>DSP_R73[54] • R73C164 • Matrix engine • u_board/u_core/u_mxm/u_dot/g_mul[3].u/g_in.u</title>
+<rect x="938.20" y="421" width="12.47" height="31" rx="2" fill="#c12462" stroke="none" />
+</g>
+<g class="mxm" data-site="DSP_R73[56]"><title>DSP_R73[56] • R73C170 • Matrix engine • u_board/u_core/u_mxm/u_dot/g_mul[0].u/g_in.u</title>
+<rect x="967.13" y="421" width="12.47" height="31" rx="2" fill="#c12462" stroke="none" />
+</g>
+<g class="mxm" data-site="DSP_R73[58]"><title>DSP_R73[58] • R73C176 • Matrix engine • u_board/u_core/u_mxm/u_dot/g_mul[2].u/g_in.u</title>
+<rect x="996.07" y="421" width="12.47" height="31" rx="2" fill="#c12462" stroke="none" />
+</g>
+<text x="31" y="483" class="code" fill="#0f172a" text-anchor="start">R82</text>
+<text x="85" y="483" class="tag" fill="#2150dc" text-anchor="start">RAM</text>
+<rect x="156" y="461" width="868" height="33" rx="4" fill="#eaf0fa" stroke="none" />
+<path d="M242.8 461v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M329.6 461v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M416.4 461v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M503.2 461v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M590 461v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M676.8 461v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M763.6 461v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M850.4 461v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M937.2 461v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<text x="1085" y="483" class="code" fill="#0f172a" text-anchor="end">52</text>
+<g class="ddr" data-site="BSRAM_R82[0]"><title>BSRAM_R82[0] • DDR3 controller • u_ddr3</title>
+<rect x="157.00" y="462" width="19.70" height="31" rx="2" fill="#1b2944" stroke="none" />
+</g>
+<g class="ddr" data-site="BSRAM_R82[1]"><title>BSRAM_R82[1] • DDR3 controller • u_ddr3</title>
+<rect x="178.70" y="462" width="19.70" height="31" rx="2" fill="#1b2944" stroke="none" />
+</g>
+<g class="ddr" data-site="BSRAM_R82[2][A]"><title>BSRAM_R82[2][A] • DDR3 controller • u_ddr3</title>
+<rect x="200.40" y="462" width="19.70" height="14.5" rx="2" fill="#1b2944" stroke="none" />
+</g>
+<g class="bridge" data-site="BSRAM_R82[2][B]"><title>BSRAM_R82[2][B] • Clock bridge • u_bridge/u_cmd/mem_mem_0_4_s</title>
+<rect x="200.40" y="478.5" width="19.70" height="14.5" rx="2" fill="#177abf" stroke="none" />
+</g>
+<g class="bridge" data-site="BSRAM_R82[3]"><title>BSRAM_R82[3] • Clock bridge • u_bridge/u_reply/mem_mem_0_4_s</title>
+<rect x="222.10" y="462" width="19.70" height="31" rx="2" fill="#177abf" stroke="none" />
+</g>
+<g class="queues" data-site="BSRAM_R82[4][A]"><title>BSRAM_R82[4][A] • Queues and heads • u_board/u_core/g_mem_queues[3].u_queues/index_index_0_0_s</title>
+<rect x="243.80" y="462" width="19.70" height="14.5" rx="2" fill="#ac4b17" stroke="none" />
+</g>
+<g class="queues" data-site="BSRAM_R82[4][B]"><title>BSRAM_R82[4][B] • Queues and heads • u_board/u_core/g_mem_queues[0].u_queues/index_index_0_0_s</title>
+<rect x="243.80" y="478.5" width="19.70" height="14.5" rx="2" fill="#ac4b17" stroke="none" />
+</g>
+<g class="queues" data-site="BSRAM_R82[5]"><title>BSRAM_R82[5] • Queues and heads • u_board/u_core/g_mem_queues[1].u_queues/index_index_0_0_s</title>
+<rect x="265.50" y="462" width="19.70" height="31" rx="2" fill="#ac4b17" stroke="none" />
+</g>
+<g class="queues" data-site="BSRAM_R82[6][A]"><title>BSRAM_R82[6][A] • Queues and heads • u_board/u_core/g_mem_queues[2].u_queues/index_index_0_0_s</title>
+<rect x="287.20" y="462" width="19.70" height="14.5" rx="2" fill="#ac4b17" stroke="none" />
+</g>
+<g class="bridge" data-site="BSRAM_R82[6][B]"><title>BSRAM_R82[6][B] • Clock bridge • u_bridge/u_reply/mem_mem_0_0_s</title>
+<rect x="287.20" y="478.5" width="19.70" height="14.5" rx="2" fill="#177abf" stroke="none" />
+</g>
+<g class="bridge" data-site="BSRAM_R82[7]"><title>BSRAM_R82[7] • Clock bridge • u_bridge/u_cmd/mem_mem_0_7_s</title>
+<rect x="308.90" y="462" width="19.70" height="31" rx="2" fill="#177abf" stroke="none" />
+</g>
+<g class="queues" data-site="BSRAM_R82[8][A]"><title>BSRAM_R82[8][A] • Queues and heads • u_board/u_core/g_mem_queues[3].u_queues/levels_levels_0_1_s</title>
+<rect x="330.60" y="462" width="19.70" height="14.5" rx="2" fill="#ac4b17" stroke="none" />
+</g>
+<g class="bridge" data-site="BSRAM_R82[8][B]"><title>BSRAM_R82[8][B] • Clock bridge • u_bridge/u_reply/mem_mem_0_2_s</title>
+<rect x="330.60" y="478.5" width="19.70" height="14.5" rx="2" fill="#177abf" stroke="none" />
+</g>
+<g class="io" data-site="BSRAM_R82[9]"><title>BSRAM_R82[9] • Ingress and egress • u_board/u_core/u_ingress/g_part[3].u</title>
+<rect x="352.30" y="462" width="19.70" height="31" rx="2" fill="#596d14" stroke="none" />
+</g>
+<g class="io" data-site="BSRAM_R82[10][A]"><title>BSRAM_R82[10][A] • Ingress and egress • u_board/u_core/u_ingress/g_part[5].u</title>
+<rect x="374.00" y="462" width="19.70" height="14.5" rx="2" fill="#596d14" stroke="none" />
+</g>
+<g class="io" data-site="BSRAM_R82[10][B]"><title>BSRAM_R82[10][B] • Ingress and egress • u_board/u_core/u_ingress/g_part[4].u</title>
+<rect x="374.00" y="478.5" width="19.70" height="14.5" rx="2" fill="#596d14" stroke="none" />
+</g>
+<g class="io" data-site="BSRAM_R82[11]"><title>BSRAM_R82[11] • Ingress and egress • u_board/u_core/u_ingress/g_part[2].u</title>
+<rect x="395.70" y="462" width="19.70" height="31" rx="2" fill="#596d14" stroke="none" />
+</g>
+<g class="io" data-site="BSRAM_R82[12][A]"><title>BSRAM_R82[12][A] • Ingress and egress • u_board/u_core/u_ingress/g_part[0].u</title>
+<rect x="417.40" y="462" width="19.70" height="14.5" rx="2" fill="#596d14" stroke="none" />
+</g>
+<g class="io" data-site="BSRAM_R82[12][B]"><title>BSRAM_R82[12][B] • Ingress and egress • u_board/u_core/u_ingress/g_part[6].u</title>
+<rect x="417.40" y="478.5" width="19.70" height="14.5" rx="2" fill="#596d14" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R82[13]"><title>BSRAM_R82[13] • Architectural SRAM • u_board/u_core/u_store/g_pair[1].u_mem/g_part[18].u</title>
+<rect x="439.10" y="462" width="19.70" height="31" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="io" data-site="BSRAM_R82[14][A]"><title>BSRAM_R82[14][A] • Ingress and egress • u_board/u_core/u_ingress/g_part[1].u</title>
+<rect x="460.80" y="462" width="19.70" height="14.5" rx="2" fill="#596d14" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R82[14][B]"><title>BSRAM_R82[14][B] • Architectural SRAM • u_board/u_core/u_store/g_pair[2].u_mem/g_part[19].u</title>
+<rect x="460.80" y="478.5" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R82[15]"><title>BSRAM_R82[15] • Architectural SRAM • u_board/u_core/u_store/g_pair[2].u_mem/g_part[27].u</title>
+<rect x="482.50" y="462" width="19.70" height="31" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R82[16][A]"><title>BSRAM_R82[16][A] • Pending results • u_board/u_core/u_store/g_pending[1].u_ram/g_part[1].u</title>
+<rect x="504.20" y="462" width="19.70" height="14.5" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R82[16][B]"><title>BSRAM_R82[16][B] • Pending results • u_board/u_core/u_store/g_pending[0].u_ram/g_part[1].u</title>
+<rect x="504.20" y="478.5" width="19.70" height="14.5" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R82[17]"><title>BSRAM_R82[17] • Pending results • u_board/u_core/u_store/g_pending[0].u_ram/g_part[23].u</title>
+<rect x="525.90" y="462" width="19.70" height="31" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R82[18]"><title>BSRAM_R82[18] • Pending results • u_board/u_core/u_store/g_pending[1].u_ram/g_part[23].u</title>
+<rect x="547.60" y="462" width="19.70" height="31" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="mxm" data-site="BSRAM_R82[19][A]"><title>BSRAM_R82[19][A] • Matrix engine • u_board/u_core/u_mxm/u_products/g_part[0].u</title>
+<rect x="569.30" y="462" width="19.70" height="14.5" rx="2" fill="#c12462" stroke="none" />
+</g>
+<g class="mxm" data-site="BSRAM_R82[19][B]"><title>BSRAM_R82[19][B] • Matrix engine • u_board/u_core/u_mxm/u_products/g_part[1].u</title>
+<rect x="569.30" y="478.5" width="19.70" height="14.5" rx="2" fill="#c12462" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R82[20]"><title>BSRAM_R82[20] • Pending results • u_board/u_core/u_store/g_pending[0].u_ram/g_part[6].u</title>
+<rect x="591.00" y="462" width="19.70" height="31" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R82[21][A]"><title>BSRAM_R82[21][A] • Pending results • u_board/u_core/u_store/g_pending[1].u_ram/g_part[6].u</title>
+<rect x="612.70" y="462" width="19.70" height="14.5" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R82[21][B]"><title>BSRAM_R82[21][B] • Pending results • u_board/u_core/u_store/u_other/g_part[11].u</title>
+<rect x="612.70" y="478.5" width="19.70" height="14.5" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R82[22]"><title>BSRAM_R82[22] • Pending results • u_board/u_core/u_store/g_pending[0].u_ram/g_part[22].u</title>
+<rect x="634.40" y="462" width="19.70" height="31" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R82[23][A]"><title>BSRAM_R82[23][A] • Pending results • u_board/u_core/u_store/g_pending[1].u_ram/g_part[22].u</title>
+<rect x="656.10" y="462" width="19.70" height="14.5" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R82[23][B]"><title>BSRAM_R82[23][B] • Pending results • u_board/u_core/u_store/g_pending[1].u_ram/g_part[0].u</title>
+<rect x="656.10" y="478.5" width="19.70" height="14.5" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R82[24]"><title>BSRAM_R82[24] • Pending results • u_board/u_core/u_store/u_other/g_part[0].u</title>
+<rect x="677.80" y="462" width="19.70" height="31" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R82[25][A]"><title>BSRAM_R82[25][A] • Pending results • u_board/u_core/u_store/u_other/g_part[3].u</title>
+<rect x="699.50" y="462" width="19.70" height="14.5" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R82[25][B]"><title>BSRAM_R82[25][B] • Pending results • u_board/u_core/u_store/u_other/g_part[2].u</title>
+<rect x="699.50" y="478.5" width="19.70" height="14.5" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R82[26]"><title>BSRAM_R82[26] • Pending results • u_board/u_core/u_store/g_pending[0].u_ram/g_part[5].u</title>
+<rect x="721.20" y="462" width="19.70" height="31" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R82[27][A]"><title>BSRAM_R82[27][A] • Pending results • u_board/u_core/u_store/g_pending[1].u_ram/g_part[5].u</title>
+<rect x="742.90" y="462" width="19.70" height="14.5" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R82[27][B]"><title>BSRAM_R82[27][B] • Pending results • u_board/u_core/u_store/u_other/g_part[5].u</title>
+<rect x="742.90" y="478.5" width="19.70" height="14.5" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R82[28]"><title>BSRAM_R82[28] • Pending results • u_board/u_core/u_store/g_pending[1].u_ram/g_part[10].u</title>
+<rect x="764.60" y="462" width="19.70" height="31" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R82[29][A]"><title>BSRAM_R82[29][A] • Pending results • u_board/u_core/u_store/g_pending[0].u_ram/g_part[10].u</title>
+<rect x="786.30" y="462" width="19.70" height="14.5" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R82[29][B]"><title>BSRAM_R82[29][B] • Pending results • u_board/u_core/u_store/g_pending[1].u_ram/g_part[11].u</title>
+<rect x="786.30" y="478.5" width="19.70" height="14.5" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R82[30]"><title>BSRAM_R82[30] • Pending results • u_board/u_core/u_store/g_pending[0].u_ram/g_part[11].u</title>
+<rect x="808.00" y="462" width="19.70" height="31" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R82[31][A]"><title>BSRAM_R82[31][A] • Pending results • u_board/u_core/u_store/g_pending[0].u_ram/g_part[19].u</title>
+<rect x="829.70" y="462" width="19.70" height="14.5" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R82[31][B]"><title>BSRAM_R82[31][B] • Pending results • u_board/u_core/u_store/g_pending[1].u_ram/g_part[19].u</title>
+<rect x="829.70" y="478.5" width="19.70" height="14.5" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R82[32]"><title>BSRAM_R82[32] • Pending results • u_board/u_core/u_store/g_pending[0].u_ram/g_part[17].u</title>
+<rect x="851.40" y="462" width="19.70" height="31" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R82[33][A]"><title>BSRAM_R82[33][A] • Pending results • u_board/u_core/u_store/g_pending[1].u_ram/g_part[17].u</title>
+<rect x="873.10" y="462" width="19.70" height="14.5" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R82[33][B]"><title>BSRAM_R82[33][B] • Architectural SRAM • u_board/u_core/u_store/g_pair[0].u_mem/g_part[8].u</title>
+<rect x="873.10" y="478.5" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R82[34]"><title>BSRAM_R82[34] • Architectural SRAM • u_board/u_core/u_store/g_pair[1].u_mem/g_part[8].u</title>
+<rect x="894.80" y="462" width="19.70" height="31" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R82[35]"><title>BSRAM_R82[35] • Architectural SRAM • u_board/u_core/u_store/g_pair[2].u_mem/g_part[8].u</title>
+<rect x="916.50" y="462" width="19.70" height="31" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<text x="31" y="524" class="code" fill="#0f172a" text-anchor="start">R91</text>
+<text x="85" y="524" class="tag" fill="#536078" text-anchor="start">DSP</text>
+<rect x="156" y="502" width="868" height="33" rx="4" fill="#f0f2f7" stroke="none" />
+<path d="M242.8 502v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M329.6 502v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M416.4 502v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M503.2 502v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M590 502v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M676.8 502v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M763.6 502v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M850.4 502v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M937.2 502v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<text x="1085" y="524" class="code" fill="#0f172a" text-anchor="end">10</text>
+<g class="dma" data-site="DSP_R91[5]"><title>DSP_R91[5] • R91C17 • DMA addressing • u_board/u_in/u_address/u_product/g_no_in.u</title>
+<rect x="229.33" y="503" width="12.47" height="31" rx="2" fill="#8d4d7b" stroke="none" />
+</g>
+<g class="mxm" data-site="DSP_R91[34]"><title>DSP_R91[34] • R91C104 • Matrix engine • u_board/u_core/u_mxm/u_adder/high/g_no_in.u</title>
+<rect x="648.87" y="503" width="12.47" height="31" rx="2" fill="#c12462" stroke="none" />
+</g>
+<g class="mxm" data-site="DSP_R91[36]"><title>DSP_R91[36] • R91C110 • Matrix engine • u_board/u_core/u_mxm/u_adder/low/g_no_in.u</title>
+<rect x="677.80" y="503" width="12.47" height="31" rx="2" fill="#c12462" stroke="none" />
+</g>
+<g class="vxm" data-site="DSP_R91[46]"><title>DSP_R91[46] • R91C140 • Vector engine • u_board/u_core/u_vxm/u_func/u_v/g_a[0].g_b[1].u/g_no_in.u</title>
+<rect x="822.47" y="503" width="12.47" height="31" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="vxm" data-site="DSP_R91[48]"><title>DSP_R91[48] • R91C146 • Vector engine • u_board/u_core/u_vxm/u_func/u_d1/g_a[0].g_b[1].u/g_no_in.u</title>
+<rect x="851.40" y="503" width="12.47" height="31" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="vxm" data-site="DSP_R91[50]"><title>DSP_R91[50] • R91C152 • Vector engine • u_board/u_core/u_vxm/u_func/u_n2/g_a[0].g_b[1].u/g_no_in.u</title>
+<rect x="880.33" y="503" width="12.47" height="31" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="vxm" data-site="DSP_R91[52]"><title>DSP_R91[52] • R91C158 • Vector engine • u_board/u_core/u_vxm/u_func/u_ng/g_a[1].g_b[1].u/g_no_in.u</title>
+<rect x="909.27" y="503" width="12.47" height="31" rx="2" fill="#3b718b" stroke="none" />
+</g>
+<g class="mxm" data-site="DSP_R91[54]"><title>DSP_R91[54] • R91C164 • Matrix engine • u_board/u_core/u_mxm/u_dot/g_mul[5].u/g_in.u</title>
+<rect x="938.20" y="503" width="12.47" height="31" rx="2" fill="#c12462" stroke="none" />
+</g>
+<g class="mxm" data-site="DSP_R91[56]"><title>DSP_R91[56] • R91C170 • Matrix engine • u_board/u_core/u_mxm/u_dot/g_mul[11].u/g_in.u</title>
+<rect x="967.13" y="503" width="12.47" height="31" rx="2" fill="#c12462" stroke="none" />
+</g>
+<g class="mxm" data-site="DSP_R91[58]"><title>DSP_R91[58] • R91C176 • Matrix engine • u_board/u_core/u_mxm/u_dot/g_mul[8].u/g_in.u</title>
+<rect x="996.07" y="503" width="12.47" height="31" rx="2" fill="#c12462" stroke="none" />
+</g>
+<text x="31" y="565" class="code" fill="#0f172a" text-anchor="start">R100</text>
+<text x="85" y="565" class="tag" fill="#2150dc" text-anchor="start">RAM</text>
+<rect x="156" y="543" width="868" height="33" rx="4" fill="#eaf0fa" stroke="none" />
+<path d="M242.8 543v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M329.6 543v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M416.4 543v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M503.2 543v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M590 543v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M676.8 543v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M763.6 543v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M850.4 543v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M937.2 543v33" fill="none" stroke="#dbe4f4" stroke-width="2.5" stroke-linejoin="round" />
+<text x="1085" y="565" class="code" fill="#0f172a" text-anchor="end">60</text>
+<g class="ddr" data-site="BSRAM_R100[0]"><title>BSRAM_R100[0] • DDR3 controller • u_ddr3</title>
+<rect x="157.00" y="544" width="19.70" height="31" rx="2" fill="#1b2944" stroke="none" />
+</g>
+<g class="ddr" data-site="BSRAM_R100[1][A]"><title>BSRAM_R100[1][A] • DDR3 controller • u_ddr3</title>
+<rect x="178.70" y="544" width="19.70" height="14.5" rx="2" fill="#1b2944" stroke="none" />
+</g>
+<g class="ddr" data-site="BSRAM_R100[1][B]"><title>BSRAM_R100[1][B] • DDR3 controller • u_ddr3</title>
+<rect x="178.70" y="560.5" width="19.70" height="14.5" rx="2" fill="#1b2944" stroke="none" />
+</g>
+<g class="ddr" data-site="BSRAM_R100[2]"><title>BSRAM_R100[2] • DDR3 controller • u_ddr3</title>
+<rect x="200.40" y="544" width="19.70" height="31" rx="2" fill="#1b2944" stroke="none" />
+</g>
+<g class="ddr" data-site="BSRAM_R100[3][A]"><title>BSRAM_R100[3][A] • DDR3 controller • u_ddr3</title>
+<rect x="222.10" y="544" width="19.70" height="14.5" rx="2" fill="#1b2944" stroke="none" />
+</g>
+<g class="bridge" data-site="BSRAM_R100[3][B]"><title>BSRAM_R100[3][B] • Clock bridge • u_bridge/u_cmd/mem_mem_0_3_s</title>
+<rect x="222.10" y="560.5" width="19.70" height="14.5" rx="2" fill="#177abf" stroke="none" />
+</g>
+<g class="bridge" data-site="BSRAM_R100[4]"><title>BSRAM_R100[4] • Clock bridge • u_bridge/u_cmd/mem_mem_0_1_s</title>
+<rect x="243.80" y="544" width="19.70" height="31" rx="2" fill="#177abf" stroke="none" />
+</g>
+<g class="bridge" data-site="BSRAM_R100[5][A]"><title>BSRAM_R100[5][A] • Clock bridge • u_bridge/u_reply/mem_mem_0_5_s</title>
+<rect x="265.50" y="544" width="19.70" height="14.5" rx="2" fill="#177abf" stroke="none" />
+</g>
+<g class="bridge" data-site="BSRAM_R100[5][B]"><title>BSRAM_R100[5][B] • Clock bridge • u_bridge/u_reply/mem_mem_0_3_s</title>
+<rect x="265.50" y="560.5" width="19.70" height="14.5" rx="2" fill="#177abf" stroke="none" />
+</g>
+<g class="bridge" data-site="BSRAM_R100[6]"><title>BSRAM_R100[6] • Clock bridge • u_bridge/u_reply/mem_mem_0_6_s</title>
+<rect x="287.20" y="544" width="19.70" height="31" rx="2" fill="#177abf" stroke="none" />
+</g>
+<g class="bridge" data-site="BSRAM_R100[7][A]"><title>BSRAM_R100[7][A] • Clock bridge • u_bridge/u_reply/mem_mem_0_1_s</title>
+<rect x="308.90" y="544" width="19.70" height="14.5" rx="2" fill="#177abf" stroke="none" />
+</g>
+<g class="bridge" data-site="BSRAM_R100[7][B]"><title>BSRAM_R100[7][B] • Clock bridge • u_bridge/u_reply/mem_mem_0_7_s</title>
+<rect x="308.90" y="560.5" width="19.70" height="14.5" rx="2" fill="#177abf" stroke="none" />
+</g>
+<g class="io" data-site="BSRAM_R100[8]"><title>BSRAM_R100[8] • Ingress and egress • u_board/u_core/u_ingress/g_part[7].u</title>
+<rect x="330.60" y="544" width="19.70" height="31" rx="2" fill="#596d14" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R100[9][A]"><title>BSRAM_R100[9][A] • Architectural SRAM • u_board/u_core/u_store/g_pair[2].u_mem/g_part[14].u</title>
+<rect x="352.30" y="544" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R100[9][B]"><title>BSRAM_R100[9][B] • Architectural SRAM • u_board/u_core/u_store/g_pair[0].u_mem/g_part[14].u</title>
+<rect x="352.30" y="560.5" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R100[10]"><title>BSRAM_R100[10] • Architectural SRAM • u_board/u_core/u_store/g_pair[1].u_mem/g_part[14].u</title>
+<rect x="374.00" y="544" width="19.70" height="31" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R100[11][A]"><title>BSRAM_R100[11][A] • Architectural SRAM • u_board/u_core/u_store/g_pair[0].u_mem/g_part[0].u</title>
+<rect x="395.70" y="544" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R100[11][B]"><title>BSRAM_R100[11][B] • Architectural SRAM • u_board/u_core/u_store/g_pair[1].u_mem/g_part[0].u</title>
+<rect x="395.70" y="560.5" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R100[12]"><title>BSRAM_R100[12] • Architectural SRAM • u_board/u_core/u_store/g_pair[2].u_mem/g_part[0].u</title>
+<rect x="417.40" y="544" width="19.70" height="31" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R100[13][A]"><title>BSRAM_R100[13][A] • Architectural SRAM • u_board/u_core/u_store/g_pair[0].u_mem/g_part[18].u</title>
+<rect x="439.10" y="544" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R100[13][B]"><title>BSRAM_R100[13][B] • Architectural SRAM • u_board/u_core/u_store/g_pair[2].u_mem/g_part[18].u</title>
+<rect x="439.10" y="560.5" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R100[14]"><title>BSRAM_R100[14] • Architectural SRAM • u_board/u_core/u_store/g_pair[2].u_mem/g_part[21].u</title>
+<rect x="460.80" y="544" width="19.70" height="31" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R100[15][A]"><title>BSRAM_R100[15][A] • Architectural SRAM • u_board/u_core/u_store/g_pair[0].u_mem/g_part[21].u</title>
+<rect x="482.50" y="544" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R100[15][B]"><title>BSRAM_R100[15][B] • Architectural SRAM • u_board/u_core/u_store/g_pair[1].u_mem/g_part[21].u</title>
+<rect x="482.50" y="560.5" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R100[16]"><title>BSRAM_R100[16] • Architectural SRAM • u_board/u_core/u_store/g_pair[1].u_mem/g_part[19].u</title>
+<rect x="504.20" y="544" width="19.70" height="31" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R100[17][A]"><title>BSRAM_R100[17][A] • Architectural SRAM • u_board/u_core/u_store/g_pair[1].u_mem/g_part[27].u</title>
+<rect x="525.90" y="544" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R100[17][B]"><title>BSRAM_R100[17][B] • Architectural SRAM • u_board/u_core/u_store/g_pair[0].u_mem/g_part[27].u</title>
+<rect x="525.90" y="560.5" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R100[18]"><title>BSRAM_R100[18] • Architectural SRAM • u_board/u_core/u_store/g_pair[0].u_mem/g_part[19].u</title>
+<rect x="547.60" y="544" width="19.70" height="31" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R100[19][A]"><title>BSRAM_R100[19][A] • Architectural SRAM • u_board/u_core/u_store/g_pair[0].u_mem/g_part[3].u</title>
+<rect x="569.30" y="544" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R100[19][B]"><title>BSRAM_R100[19][B] • Architectural SRAM • u_board/u_core/u_store/g_pair[1].u_mem/g_part[3].u</title>
+<rect x="569.30" y="560.5" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R100[20][A]"><title>BSRAM_R100[20][A] • Architectural SRAM • u_board/u_core/u_store/g_pair[2].u_mem/g_part[3].u</title>
+<rect x="591.00" y="544" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="board" data-site="BSRAM_R100[20][B]"><title>BSRAM_R100[20][B] • Board sequencer • u_board/u_link/u_tx/mem_mem_0_0_s</title>
+<rect x="591.00" y="560.5" width="19.70" height="14.5" rx="2" fill="#967321" stroke="none" />
+</g>
+<g class="board" data-site="BSRAM_R100[21]"><title>BSRAM_R100[21] • Board sequencer • u_board/u_link/u_rx/mem_mem_0_0_s</title>
+<rect x="612.70" y="544" width="19.70" height="31" rx="2" fill="#967321" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R100[22][A]"><title>BSRAM_R100[22][A] • Pending results • u_board/u_core/u_store/g_pending[0].u_ram/g_part[2].u</title>
+<rect x="634.40" y="544" width="19.70" height="14.5" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R100[22][B]"><title>BSRAM_R100[22][B] • Pending results • u_board/u_core/u_store/g_pending[1].u_ram/g_part[2].u</title>
+<rect x="634.40" y="560.5" width="19.70" height="14.5" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R100[23]"><title>BSRAM_R100[23] • Pending results • u_board/u_core/u_store/g_pending[0].u_ram/g_part[8].u</title>
+<rect x="656.10" y="544" width="19.70" height="31" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R100[24][A]"><title>BSRAM_R100[24][A] • Pending results • u_board/u_core/u_store/g_pending[1].u_ram/g_part[8].u</title>
+<rect x="677.80" y="544" width="19.70" height="14.5" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R100[24][B]"><title>BSRAM_R100[24][B] • Pending results • u_board/u_core/u_store/g_pending[1].u_ram/g_part[7].u</title>
+<rect x="677.80" y="560.5" width="19.70" height="14.5" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R100[25]"><title>BSRAM_R100[25] • Pending results • u_board/u_core/u_store/g_pending[0].u_ram/g_part[7].u</title>
+<rect x="699.50" y="544" width="19.70" height="31" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R100[26][A]"><title>BSRAM_R100[26][A] • Pending results • u_board/u_core/u_store/g_pending[1].u_ram/g_part[3].u</title>
+<rect x="721.20" y="544" width="19.70" height="14.5" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R100[26][B]"><title>BSRAM_R100[26][B] • Pending results • u_board/u_core/u_store/g_pending[0].u_ram/g_part[3].u</title>
+<rect x="721.20" y="560.5" width="19.70" height="14.5" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R100[27]"><title>BSRAM_R100[27] • Pending results • u_board/u_core/u_store/g_pending[0].u_ram/g_part[0].u</title>
+<rect x="742.90" y="544" width="19.70" height="31" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R100[28][A]"><title>BSRAM_R100[28][A] • Pending results • u_board/u_core/u_store/u_other/g_part[1].u</title>
+<rect x="764.60" y="544" width="19.70" height="14.5" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R100[28][B]"><title>BSRAM_R100[28][B] • Pending results • u_board/u_core/u_store/g_pending[0].u_ram/g_part[4].u</title>
+<rect x="764.60" y="560.5" width="19.70" height="14.5" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R100[29]"><title>BSRAM_R100[29] • Pending results • u_board/u_core/u_store/g_pending[1].u_ram/g_part[4].u</title>
+<rect x="786.30" y="544" width="19.70" height="31" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R100[30][A]"><title>BSRAM_R100[30][A] • Pending results • u_board/u_core/u_store/u_other/g_part[4].u</title>
+<rect x="808.00" y="544" width="19.70" height="14.5" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R100[30][B]"><title>BSRAM_R100[30][B] • Pending results • u_board/u_core/u_store/g_pending[0].u_ram/g_part[9].u</title>
+<rect x="808.00" y="560.5" width="19.70" height="14.5" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R100[31]"><title>BSRAM_R100[31] • Pending results • u_board/u_core/u_store/g_pending[1].u_ram/g_part[9].u</title>
+<rect x="829.70" y="544" width="19.70" height="31" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R100[32][A]"><title>BSRAM_R100[32][A] • Pending results • u_board/u_core/u_store/g_pending[1].u_ram/g_part[13].u</title>
+<rect x="851.40" y="544" width="19.70" height="14.5" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R100[32][B]"><title>BSRAM_R100[32][B] • Pending results • u_board/u_core/u_store/g_pending[0].u_ram/g_part[13].u</title>
+<rect x="851.40" y="560.5" width="19.70" height="14.5" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R100[33]"><title>BSRAM_R100[33] • Architectural SRAM • u_board/u_core/u_store/g_pair[2].u_mem/g_part[2].u</title>
+<rect x="873.10" y="544" width="19.70" height="31" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R100[34][A]"><title>BSRAM_R100[34][A] • Architectural SRAM • u_board/u_core/u_store/g_pair[2].u_mem/g_part[9].u</title>
+<rect x="894.80" y="544" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R100[34][B]"><title>BSRAM_R100[34][B] • Architectural SRAM • u_board/u_core/u_store/g_pair[1].u_mem/g_part[11].u</title>
+<rect x="894.80" y="560.5" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R100[35]"><title>BSRAM_R100[35] • Architectural SRAM • u_board/u_core/u_store/g_pair[0].u_mem/g_part[2].u</title>
+<rect x="916.50" y="544" width="19.70" height="31" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R100[36][A]"><title>BSRAM_R100[36][A] • Pending results • u_board/u_core/u_store/g_pending[1].u_ram/g_part[14].u</title>
+<rect x="938.20" y="544" width="19.70" height="14.5" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="pending" data-site="BSRAM_R100[36][B]"><title>BSRAM_R100[36][B] • Pending results • u_board/u_core/u_store/g_pending[0].u_ram/g_part[14].u</title>
+<rect x="938.20" y="560.5" width="19.70" height="14.5" rx="2" fill="#6838b5" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R100[37]"><title>BSRAM_R100[37] • Architectural SRAM • u_board/u_core/u_store/g_pair[1].u_mem/g_part[2].u</title>
+<rect x="959.90" y="544" width="19.70" height="31" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R100[38][A]"><title>BSRAM_R100[38][A] • Architectural SRAM • u_board/u_core/u_store/g_pair[0].u_mem/g_part[11].u</title>
+<rect x="981.60" y="544" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R100[38][B]"><title>BSRAM_R100[38][B] • Architectural SRAM • u_board/u_core/u_store/g_pair[0].u_mem/g_part[9].u</title>
+<rect x="981.60" y="560.5" width="19.70" height="14.5" rx="2" fill="#2051d9" stroke="none" />
+</g>
+<g class="sram" data-site="BSRAM_R100[39]"><title>BSRAM_R100[39] • Architectural SRAM • u_board/u_core/u_store/g_pair[1].u_mem/g_part[9].u</title>
+<rect x="1003.30" y="544" width="19.70" height="31" rx="2" fill="#2051d9" stroke="none" />
+</g>
+</g>
+<text x="32" y="602" class="tag" fill="#536078" text-anchor="start">DSP SITE</text>
+<text x="163.23333333333332" y="602" class="sm" fill="#536078" text-anchor="middle">0</text>
+<text x="250.03333333333333" y="602" class="sm" fill="#536078" text-anchor="middle">6</text>
+<text x="336.83333333333337" y="602" class="sm" fill="#536078" text-anchor="middle">12</text>
+<text x="423.6333333333333" y="602" class="sm" fill="#536078" text-anchor="middle">18</text>
+<text x="510.43333333333334" y="602" class="sm" fill="#536078" text-anchor="middle">24</text>
+<text x="597.2333333333333" y="602" class="sm" fill="#536078" text-anchor="middle">30</text>
+<text x="684.0333333333333" y="602" class="sm" fill="#536078" text-anchor="middle">36</text>
+<text x="770.8333333333334" y="602" class="sm" fill="#536078" text-anchor="middle">42</text>
+<text x="857.6333333333333" y="602" class="sm" fill="#536078" text-anchor="middle">48</text>
+<text x="944.4333333333333" y="602" class="sm" fill="#536078" text-anchor="middle">54</text>
+<text x="1018" y="602" class="sm" fill="#536078" text-anchor="middle">59</text>
+<rect x="31" y="626" width="1058" height="139" rx="9" fill="white" stroke="#dbe4f4" />
+<g class="legend">
+<g class="sram">
+<rect x="48" y="645" width="17" height="17" rx="3" fill="#2051d9" stroke="none" />
+<text x="71" y="659" class="sm" fill="#0f172a" text-anchor="start">Architectural SRAM</text>
+<text x="280" y="659" class="code" fill="#2051d9" text-anchor="end">87</text>
+</g>
+<g class="committed">
+<rect x="311" y="645" width="17" height="17" rx="3" fill="#008979" stroke="none" />
+<text x="334" y="659" class="sm" fill="#0f172a" text-anchor="start">Committed streams</text>
+<text x="543" y="659" class="code" fill="#008979" text-anchor="end">46</text>
+</g>
+<g class="pending">
+<rect x="574" y="645" width="17" height="17" rx="3" fill="#6838b5" stroke="none" />
+<text x="597" y="659" class="sm" fill="#0f172a" text-anchor="start">Pending results</text>
+<text x="806" y="659" class="code" fill="#6838b5" text-anchor="end">75</text>
+</g>
+<g class="queues">
+<rect x="837" y="645" width="17" height="17" rx="3" fill="#ac4b17" stroke="none" />
+<text x="860" y="659" class="sm" fill="#0f172a" text-anchor="start">Queues and heads</text>
+<text x="1069" y="659" class="code" fill="#ac4b17" text-anchor="end">43</text>
+</g>
+<g class="mxm">
+<rect x="48" y="686" width="17" height="17" rx="3" fill="#c12462" stroke="none" />
+<text x="71" y="700" class="sm" fill="#0f172a" text-anchor="start">Matrix engine</text>
+<text x="280" y="700" class="code" fill="#c12462" text-anchor="end">35</text>
+</g>
+<g class="vxm">
+<rect x="311" y="686" width="17" height="17" rx="3" fill="#3b718b" stroke="none" />
+<text x="334" y="700" class="sm" fill="#0f172a" text-anchor="start">Vector engine</text>
+<text x="543" y="700" class="code" fill="#3b718b" text-anchor="end">58</text>
+</g>
+<g class="io">
+<rect x="574" y="686" width="17" height="17" rx="3" fill="#596d14" stroke="none" />
+<text x="597" y="700" class="sm" fill="#0f172a" text-anchor="start">Ingress and egress</text>
+<text x="806" y="700" class="code" fill="#596d14" text-anchor="end">16</text>
+</g>
+<g class="board">
+<rect x="837" y="686" width="17" height="17" rx="3" fill="#967321" stroke="none" />
+<text x="860" y="700" class="sm" fill="#0f172a" text-anchor="start">Board sequencer</text>
+<text x="1069" y="700" class="code" fill="#967321" text-anchor="end">12</text>
+</g>
+<g class="bridge">
+<rect x="48" y="727" width="17" height="17" rx="3" fill="#177abf" stroke="none" />
+<text x="71" y="741" class="sm" fill="#0f172a" text-anchor="start">Clock bridge</text>
+<text x="280" y="741" class="code" fill="#177abf" text-anchor="end">17</text>
+</g>
+<g class="ddr">
+<rect x="311" y="727" width="17" height="17" rx="3" fill="#1b2944" stroke="none" />
+<text x="334" y="741" class="sm" fill="#0f172a" text-anchor="start">DDR3 controller</text>
+<text x="543" y="741" class="code" fill="#1b2944" text-anchor="end">24</text>
+</g>
+<g class="dma">
+<rect x="574" y="727" width="17" height="17" rx="3" fill="#8d4d7b" stroke="none" />
+<text x="597" y="741" class="sm" fill="#0f172a" text-anchor="start">DMA addressing</text>
+<text x="806" y="741" class="code" fill="#8d4d7b" text-anchor="end">2</text>
+</g>
+<text x="838" y="743" class="sm" fill="#536078" text-anchor="start">Instance counts by owner</text>
+</g>
+<text x="32" y="799" class="sm" fill="#536078" text-anchor="start">Rows follow the physical grid. Each resource class has its own horizontal index. Split marks show A above B.</text>
+<text x="32" y="827" class="sm" fill="#536078" text-anchor="start">The drawing shows exported instances only. Indexes are local to a row. Gray space gives no capacity guarantee.</text>
+</svg>

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OpenTSP playground</title>
+<meta name="description" content="Write a scheduled program for the OpenTSP tensor streaming processor, run it on the Rust instruction-set simulator, compiled to WebAssembly, in this tab, and watch every value travel across the chip.">
+<link rel="icon" type="image/svg+xml" href="images/opentsp-icon.svg">
+<link rel="icon" type="image/svg+xml" href="images/opentsp-icon-dark.svg" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="theater" aria-hidden="true"></canvas>
+<header>
+  <div class="brand">
+    <h1><img class="logo" src="images/opentsp-logo-dark.svg" alt="OpenTSP" width="1160" height="260"><span class="hidden"> playground: a chip simulator that runs in your browser</span></h1>
+  </div>
+  <label class="pick"><span class="hidden">Example</span><select id="example" disabled></select></label>
+  <button id="learn" title="Learn the chip in short tasks" hidden disabled>Guided lessons</button>
+  <button id="open-story" data-panel="story" aria-controls="panel-story" aria-expanded="false" hidden>Story</button>
+  <button data-panel="chip" aria-controls="panel-chip" aria-expanded="false">Chip</button>
+  <button data-panel="results" aria-controls="panel-results" aria-expanded="false">Results</button>
+  <div class="actions">
+    <button id="open" title="Open .ots, .txt, .elf or .safetensors files, or drop them on the page" disabled>Open</button>
+    <details id="save">
+      <summary>Save</summary>
+      <div class="menu glass">
+        <button data-save="ots">Program <small>.ots</small></button>
+        <button data-save="txt">Data sheet <small>.txt</small></button>
+        <button data-save="safetensors" hidden>Weights <small>.safetensors</small></button>
+        <button data-save="elf">Object <small>.elf</small></button>
+        <button data-save="input.txt">Simulator input <small>.txt</small></button>
+        <button data-save="trace.txt">Simulator output with trace <small>.txt</small></button>
+      </div>
+    </details>
+    <button id="share" title="Copy a link that holds the program and its data" disabled>Copy link</button>
+    <input type="file" id="files" multiple hidden aria-label="Files to open">
+  </div>
+  <button id="run" class="primary" title="Ctrl+Enter or ⌘+Enter" disabled>Run</button>
+</header>
+<main>
+  <section id="book" aria-label="Sources">
+    <section id="lesson" class="glass" aria-label="Lesson" hidden>
+      <nav aria-label="Lessons"><span aria-hidden="true">Lesson</span><span id="lessons"></span></nav>
+      <div id="lesson-text"></div>
+      <ul id="goals" aria-label="Goals"></ul>
+      <ol id="hints" aria-label="Hints" hidden></ol>
+      <p id="lesson-end" role="status"></p>
+      <div class="lesson-actions">
+        <button id="lesson-next" class="primary" hidden>Next lesson</button>
+        <button id="hint">Hint</button>
+        <button id="solution">Show the solution</button>
+        <button id="again">Start over</button>
+      </div>
+    </section>
+    <div class="sources glass">
+      <div class="tabs" role="tablist" aria-label="Sources">
+        <button role="tab" id="tab-ots" aria-controls="pane-ots" aria-selected="true">Program</button>
+        <button role="tab" id="tab-data" aria-controls="pane-data" aria-selected="false" tabindex="-1">Data</button>
+      </div>
+      <div class="pane" role="tabpanel" id="pane-ots" aria-labelledby="tab-ots"><button id="follow" hidden>Follow the run</button></div>
+      <div class="pane" role="tabpanel" id="pane-data" aria-labelledby="tab-data" hidden>
+        <p class="note" id="attached" hidden></p>
+        <div class="note">
+          <p>These lines fill the memory before the run, and say what to show and to check after it.</p>
+          <table>
+            <tr><td><code>x = i8 3</code></td><td>every lane of <code>x</code> is 3</td></tr>
+            <tr><td><code>x = i8 ramp 0 1</code></td><td>0, 1, 2, …</td></tr>
+            <tr><td><code>show 44:0x9 as i8</code></td><td>list the word at slice 44, address 0x9</td></tr>
+            <tr><td><code>expect 44:0x9 = i8 7</code></td><td>list it and compare</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div id="doing" class="glass">
+      <h2>In this cycle</h2>
+      <ul id="now"></ul>
+    </div>
+  </section>
+  <p id="status" role="status">Loading the simulator…</p>
+  <details id="engine">
+    <summary><i class="live"></i><span><b>Running in this tab:</b> the Rust instruction-set simulator, compiled to WebAssembly</span> <span id="odometer"></span></summary>
+    <div class="glass">
+      <p>There is no server behind this page. It loaded <span id="module">the simulator</span> as WebAssembly, made from the same Rust code as the native simulator <code>tsp-iss</code>. Your own processor assembles the program and works out every cycle of the chip, so your program and data stay on this device.</p>
+      <dl>
+        <div><dt>Simulated here so far</dt><dd id="total">0 cycles</dd></div>
+        <div><dt>Runs</dt><dd id="runs">0</dd></div>
+        <div><dt>Fastest run</dt><dd id="fastest">none yet</dd></div>
+      </dl>
+    </div>
+  </details>
+  <p id="notice" class="note" hidden></p>
+  <section id="story" aria-label="Story" hidden>
+    <div class="lines"><p id="tale"></p></div>
+    <ol id="choices" aria-label="The likeliest next tokens"></ol>
+  </section>
+  <div id="view" class="dock glass" hidden>
+    <div class="keys">
+      <button id="tell" hidden>Write on</button>
+      <button id="back" aria-label="One cycle back" title="One cycle back"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 3v10L4 8z"/></svg></button>
+      <button id="play">Play</button>
+      <button id="next" aria-label="One cycle on" title="One cycle on"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10l7-5z"/></svg></button>
+    </div>
+    <div class="loom"><canvas id="weave" aria-hidden="true"></canvas><input type="range" id="scrub" min="0" max="0" value="0" aria-label="Cycle"></div>
+    <div class="keys">
+      <label class="cycle">Cycle <input id="cycle" type="number" min="0" value="0" inputmode="numeric"></label>
+      <span id="of" class="hidden"></span>
+      <label><span class="hidden">Speed</span><select id="speed">
+        <option value="0">Whole run in 8 s</option>
+        <option value="1">1 cycle/s</option>
+        <option value="4">4 cycles/s</option>
+        <option value="20">20 cycles/s</option>
+        <option value="100">100 cycles/s</option>
+      </select></label>
+    </div>
+    <div id="map" hidden>
+      <div class="stagebar">
+        <button id="stage-back" aria-label="Back to the start of the stage, or to the stage before" title="Stage back"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h2v10H3zM13 3v10L6 8z"/></svg></button>
+        <label><span class="hidden">Stage</span><select id="stage"></select></label>
+        <button id="stage-next" aria-label="Next stage" title="Next stage"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 3h2v10h-2zM3 3v10l7-5z"/></svg></button>
+        <span id="stage-about" class="hidden"></span>
+      </div>
+      <div id="groups" class="strip" aria-hidden="true"></div>
+      <div id="stages" class="strip" aria-hidden="true"></div>
+    </div>
+  </div>
+  <section id="panel-story" class="sheet glass" aria-label="Story" hidden>
+    <button class="close" aria-label="Close Story" title="Close (Esc)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 3 8 6.8 11.8 3 13 4.2 9.2 8 13 11.8 11.8 13 8 9.2 4.2 13 3 11.8 6.8 8 3 4.2z"/></svg></button>
+    <h2>Write your own</h2>
+    <form id="opening">
+      <label for="begin">Start the story yourself</label>
+      <div><input id="begin" maxlength="400" autocomplete="off" enterkeyhint="go" placeholder="A little dragon wanted a friend. One day" aria-describedby="opening-note"> <button id="opening-go">Write this story</button></div>
+      <p id="opening-note" class="quiet" role="status"></p>
+    </form>
+    <p>Or go on by a single word: <button id="word">Next word</button></p>
+    <p class="quiet"><span id="host"></span> <span id="credit"></span></p>
+  </section>
+  <section id="panel-chip" class="sheet glass" aria-label="Chip" hidden>
+    <button class="close" aria-label="Close Chip" title="Close (Esc)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 3 8 6.8 11.8 3 13 4.2 9.2 8 13 11.8 11.8 13 8 9.2 4.2 13 3 11.8 6.8 8 3 4.2z"/></svg></button>
+    <h2>The chip from above</h2>
+    <canvas id="chip" role="img" aria-label="Floorplan of the chip on a picture of its die, with the values on its streams. The list of the cycle says the same in words."></canvas>
+    <p class="legend on-die">Each cell at the top is an instruction queue: <i class="k-exec"></i> executes, <i class="k-wait"></i> waits, <i class="k-wrong">×</i> reports a problem. Below, the streams cross the chip, and a value moves one register per cycle. A unit lights up where it works. Select a cell or a value. Every unit has its own color, the same in the program, on the chip and in the time slider. In the slider, the cloth is the whole run: a thread for every queue in use, with a stitch where it executes. The picture of the die is an illustration, not a photo.</p>
+    <div class="moment">
+      <div>
+        <h2><label for="values">Value on a stream</label> <select id="values"></select></h2>
+        <div id="vector"></div>
+      </div>
+    </div>
+    <details id="profile" class="profile"><summary></summary><table></table></details>
+  </section>
+  <section id="panel-results" class="sheet glass" aria-label="Results" hidden>
+    <button class="close" aria-label="Close Results" title="Close (Esc)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 3 8 6.8 11.8 3 13 4.2 9.2 8 13 11.8 11.8 13 8 9.2 4.2 13 3 11.8 6.8 8 3 4.2z"/></svg></button>
+  <div id="output" hidden>
+    <div class="tabs" role="tablist" aria-label="Run">
+      <button role="tab" id="tab-results" aria-controls="pane-results" aria-selected="true">Results</button>
+      <button role="tab" id="tab-problems" aria-controls="pane-problems" aria-selected="false" tabindex="-1">Problems</button>
+      <button role="tab" id="tab-stages" aria-controls="pane-stages" aria-selected="false" tabindex="-1" hidden>Stages</button>
+      <button role="tab" id="tab-usage" aria-controls="pane-usage" aria-selected="false" tabindex="-1">Utilization</button>
+      <button role="tab" id="tab-memory" aria-controls="pane-memory" aria-selected="false" tabindex="-1">Memory</button>
+      <button role="tab" id="tab-schedule" aria-controls="pane-schedule" aria-selected="false" tabindex="-1">Schedule</button>
+      <button role="tab" id="tab-compare" aria-controls="pane-compare" aria-selected="false" tabindex="-1">Compare</button>
+    </div>
+    <div class="panel" role="tabpanel" id="pane-results" aria-labelledby="tab-results"></div>
+    <div class="panel" role="tabpanel" id="pane-problems" aria-labelledby="tab-problems" hidden><ul id="problem-list"></ul></div>
+    <div class="panel" role="tabpanel" id="pane-stages" aria-labelledby="tab-stages" hidden></div>
+    <div class="panel" role="tabpanel" id="pane-usage" aria-labelledby="tab-usage" hidden>
+      <p class="quiet" id="no-usage">Run the program to see how busy each unit is.</p>
+      <div id="has-usage" hidden>
+        <label class="part">Show <select id="part"></select></label>
+        <p id="usage-sum"></p>
+        <div class="scroll" tabindex="0" role="group" aria-label="Use of the units">
+          <table class="totals usage">
+            <thead><tr><th scope="col">Unit</th><th scope="col" class="number">At work</th><th class="wide"></th><th scope="col" class="number">Average queue</th><th scope="col">Busiest queue</th><th scope="col" class="number">Queues used</th><th scope="col" class="number">Instructions</th></tr></thead>
+            <tbody id="units"></tbody>
+          </table>
+        </div>
+        <p class="legend">A queue works in a cycle in which it executes an instruction. <b>At work</b> is the share of the cycles in which at least one queue of the unit does. <b>Average queue</b> is the share for one queue, averaged over all queues of the unit. The time an instruction then takes inside the unit is not counted. Select a unit to see its queues.</p>
+        <div id="heat">
+          <h3>Stage by stage</h3>
+          <div class="scroll" tabindex="0" role="group" aria-label="Share of the cycles at work, by stage and unit"><table class="heat" id="by-stage"></table></div>
+          <p class="legend">The share of a stage’s cycles in which the unit is at work. The stronger the shade, the more.</p>
+        </div>
+      </div>
+    </div>
+    <div class="panel" role="tabpanel" id="pane-memory" aria-labelledby="tab-memory" hidden>
+      <p class="quiet" id="no-memory">Run the program to see what its memory holds.</p>
+      <div id="has-memory" hidden>
+        <p id="memory-sum"></p>
+        <div class="memory-map"><canvas id="memory-map" role="img" aria-label="Map of the memory: a column for every slice, with address 0 at the top. The list below says the same in words."></canvas></div>
+        <p class="legend">A column for every slice, address 0 at the top: <i class="k-loaded"></i> loaded before the run, <i class="k-written"></i> written by the program, <i class="k-writing"></i> written in this cycle. Select a place to see its words.</p>
+        <div class="bar memory-bar">
+          <label>Slice <select id="memory-slice"></select></label>
+          <label>as <select id="memory-type"></select></label>
+          <button id="memory-next">Next write here</button>
+        </div>
+        <div class="bar memory-bar"><p id="memory-range"></p><button id="memory-back" aria-label="Words at lower addresses" title="Lower addresses"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 3v10L4 8z"/></svg></button><button id="memory-on" aria-label="Words at higher addresses" title="Higher addresses"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10l7-5z"/></svg></button></div>
+        <div class="scroll" tabindex="0" role="group" aria-label="Words of the slice">
+          <table class="totals words"><thead><tr><th scope="col">Address</th><th scope="col">Name</th><th scope="col">Contents</th><th scope="col">Written</th></tr></thead><tbody id="words"></tbody></table>
+        </div>
+        <p class="legend">A word has one byte for every lane. A 16-bit or 32-bit value has its bytes at the same address of two or four neighboring slices, which are then read together. A word that nobody wrote is zero and is not listed.</p>
+      </div>
+    </div>
+    <div class="panel" role="tabpanel" id="pane-compare" aria-labelledby="tab-compare" hidden>
+      <p id="compared"></p>
+      <div class="bar memory-bar"><button id="keep">Keep this run to compare with</button><button id="reopen">Open the program from before</button><button id="unkeep">Forget the kept run</button></div>
+      <div id="has-compare" hidden>
+        <p id="verdict"></p>
+        <div id="lengths"></div>
+        <ul id="remarks"></ul>
+        <div class="scroll" tabindex="0" role="group" aria-label="The two runs in numbers"><table class="totals changes figures"><thead><tr><td></td><th scope="col" class="number">Before</th><th scope="col" class="number">Now</th><th scope="col" class="number">Difference</th></tr></thead><tbody id="figures"></tbody></table></div>
+        <h3>Cycles of each stage</h3>
+        <p class="quiet" id="no-stage-changes"></p>
+        <div class="scroll" tabindex="0" role="group" aria-label="Cycles of each stage in both runs"><table class="totals changes"><thead><tr><th scope="col">Stage</th><th scope="col" class="number">Before</th><th scope="col" class="number">Now</th><th scope="col" class="number">Difference</th><td class="wide legend"><i class="k-before"></i> before <i class="k-exec"></i> now</td></tr></thead><tbody id="stage-changes"></tbody></table></div>
+        <h3>Units at work</h3>
+        <div class="scroll" tabindex="0" role="group" aria-label="Units at work in both runs"><table class="totals changes figures"><thead><tr><th scope="col">Unit</th><th scope="col" class="number">Before</th><th scope="col" class="number">Now</th><th scope="col" class="number">Points</th></tr></thead><tbody id="unit-changes"></tbody></table></div>
+        <p class="legend">The share of the cycles of each run in which at least one queue of the unit executes an instruction. A shorter run with the same work has higher shares.</p>
+      </div>
+    </div>
+    <div class="panel" role="tabpanel" id="pane-schedule" aria-labelledby="tab-schedule" hidden>
+      <p class="quiet" id="no-schedule">Run the program to see its schedule.</p>
+      <div id="has-schedule" hidden>
+        <div class="bar">
+          <p class="legend">One row per queue: <i class="k-exec"></i> executes, <i class="k-wait"></i> waits or is under way, <i class="k-wrong">×</i> reports a problem. Select a cycle to see it on the chip.</p>
+          <button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-fit">Fit</button>
+        </div>
+        <div class="timeline" id="timeline" tabindex="0" role="group" aria-label="Schedule: queues by cycle. The arrow keys move one cycle."><div id="rows"><canvas id="schedule"></canvas></div></div>
+      </div>
+    </div>
+  </div>
+  </section>
+</main>
+<p id="drop" class="drop" hidden>Drop the files to open them</p>
+<div id="tip" class="tip" role="tooltip" hidden></div>
+<script type="module" src="js/app.js"></script>
+<noscript>This page runs a simulator in the browser and needs JavaScript and WebAssembly.</noscript>
+</body>
+</html>

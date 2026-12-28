@@ -1,0 +1,766 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 754" width="1120" height="754" role="img" aria-labelledby="title desc">
+<title id="title">From 85 routed ports to 676 package positions</title>
+<desc id="desc">A coordinate index of the FPG676A package with A1 at the upper left. Bank 6 carries 44 DDR data signals and bank 7 carries 27 clock, address and control signals. JTAG uses bank 10. Remaining system pins are in banks 3 and 4.</desc>
+<style>text{font-family:Arial,"Liberation Sans",sans-serif}.head{font-size:27px;font-weight:700}.sub{font-size:21px;font-weight:700}.body{font-size:18px}.sm{font-size:16px}.tag,.code{font:700 15px "Liberation Mono",monospace}.tag{letter-spacing:1px}.code{font-size:17px}.num{font-size:30px;font-weight:700}</style>
+<defs>
+<marker id="a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse"><path d="M0 0 6 3 0 6Z" fill="#2150dc"/></marker>
+<marker id="g" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse"><path d="M0 0 6 3 0 6Z" fill="#087667"/></marker>
+</defs>
+<rect x="1" y="1" width="1118" height="752" rx="18" fill="#fcfdff" stroke="#dce3ef" />
+<text x="32" y="45" class="head" fill="#0f172a" text-anchor="start">FPG676A   /   where the signals leave the chip</text>
+<text x="1086" y="43" class="tag" fill="#536078" text-anchor="end">Xlb3   •   PORT REPORT   §7</text>
+<rect x="28" y="76" width="630" height="610" rx="12" fill="white" stroke="#dce3ef" />
+<text x="94" y="105" class="sm" fill="#2150dc" text-anchor="middle">1</text>
+<text x="67" y="135" class="sm" fill="#2150dc" text-anchor="end">A</text>
+<circle cx="94.0" cy="130.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="115.5" cy="130.0" r="8.2" fill="#2150dc"><title>A2 • B6 • ddr_dq[25] • IOL67[B]</title></circle>
+<circle cx="136.9" cy="130.0" r="8.2" fill="#2150dc"><title>A3 • B6 • ddr_dm[3] • IOL67[A]</title></circle>
+<circle cx="158.3" cy="130.0" r="8.2" fill="#2150dc"><title>A4 • B6 • ddr_dq[22] • IOL87[B]</title></circle>
+<circle cx="179.8" cy="130.0" r="8.2" fill="#2150dc"><title>A5 • B6 • ddr_dqs_n[2] • IOL94[B]</title></circle>
+<circle cx="201.3" cy="130.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="222.7" cy="130.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="244.2" cy="130.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="265.6" cy="130.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="287.0" cy="130.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="308.5" cy="130.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="329.9" cy="130.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="351.4" cy="130.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="372.8" cy="130.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="394.3" cy="130.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="415.8" cy="130.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="437.2" cy="130.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="458.6" cy="130.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="480.1" cy="130.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="501.6" cy="130.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="523.0" cy="130.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="544.5" cy="130.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="565.9" cy="130.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="587.3" cy="130.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="608.8" cy="130.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="630.3" cy="130.0" r="4.7" fill="#dce3ef"></circle>
+<text x="115.45" y="105" class="sm" fill="#536078" text-anchor="middle">2</text>
+<text x="67" y="156.45" class="sm" fill="#536078" text-anchor="end">B</text>
+<circle cx="94.0" cy="151.4" r="8.2" fill="#2150dc"><title>B1 • B6 • ddr_dqs_n[3] • IOL65[B]</title></circle>
+<circle cx="115.5" cy="151.4" r="4.7" fill="#dce3ef"></circle>
+<circle cx="136.9" cy="151.4" r="4.7" fill="#dce3ef"></circle>
+<circle cx="158.3" cy="151.4" r="8.2" fill="#2150dc"><title>B4 • B6 • ddr_dq[18] • IOL87[A]</title></circle>
+<circle cx="179.8" cy="151.4" r="8.2" fill="#2150dc"><title>B5 • B6 • ddr_dqs[2] • IOL94[A]</title></circle>
+<circle cx="201.3" cy="151.4" r="4.7" fill="#dce3ef"></circle>
+<circle cx="222.7" cy="151.4" r="4.7" fill="#dce3ef"></circle>
+<circle cx="244.2" cy="151.4" r="4.7" fill="#dce3ef"></circle>
+<circle cx="265.6" cy="151.4" r="4.7" fill="#dce3ef"></circle>
+<circle cx="287.0" cy="151.4" r="4.7" fill="#dce3ef"></circle>
+<circle cx="308.5" cy="151.4" r="4.7" fill="#dce3ef"></circle>
+<circle cx="329.9" cy="151.4" r="4.7" fill="#dce3ef"></circle>
+<circle cx="351.4" cy="151.4" r="4.7" fill="#dce3ef"></circle>
+<circle cx="372.8" cy="151.4" r="4.7" fill="#dce3ef"></circle>
+<circle cx="394.3" cy="151.4" r="4.7" fill="#dce3ef"></circle>
+<circle cx="415.8" cy="151.4" r="4.7" fill="#dce3ef"></circle>
+<circle cx="437.2" cy="151.4" r="4.7" fill="#dce3ef"></circle>
+<circle cx="458.6" cy="151.4" r="4.7" fill="#dce3ef"></circle>
+<circle cx="480.1" cy="151.4" r="4.7" fill="#dce3ef"></circle>
+<circle cx="501.6" cy="151.4" r="4.7" fill="#dce3ef"></circle>
+<circle cx="523.0" cy="151.4" r="4.7" fill="#dce3ef"></circle>
+<circle cx="544.5" cy="151.4" r="4.7" fill="#dce3ef"></circle>
+<circle cx="565.9" cy="151.4" r="4.7" fill="#dce3ef"></circle>
+<circle cx="587.3" cy="151.4" r="4.7" fill="#dce3ef"></circle>
+<circle cx="608.8" cy="151.4" r="4.7" fill="#dce3ef"></circle>
+<circle cx="630.3" cy="151.4" r="4.7" fill="#dce3ef"></circle>
+<text x="136.9" y="105" class="sm" fill="#536078" text-anchor="middle">3</text>
+<text x="67" y="177.9" class="sm" fill="#536078" text-anchor="end">C</text>
+<circle cx="94.0" cy="172.9" r="8.2" fill="#2150dc"><title>C1 • B6 • ddr_dqs[3] • IOL65[A]</title></circle>
+<circle cx="115.5" cy="172.9" r="8.2" fill="#2150dc"><title>C2 • B6 • ddr_dq[27] • IOL60[A]</title></circle>
+<circle cx="136.9" cy="172.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="158.3" cy="172.9" r="8.2" fill="#2150dc"><title>C4 • B6 • ddr_dq[16] • IOL85[B]</title></circle>
+<circle cx="179.8" cy="172.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="201.3" cy="172.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="222.7" cy="172.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="244.2" cy="172.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="265.6" cy="172.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="287.0" cy="172.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="308.5" cy="172.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="329.9" cy="172.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="351.4" cy="172.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="372.8" cy="172.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="394.3" cy="172.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="415.8" cy="172.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="437.2" cy="172.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="458.6" cy="172.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="480.1" cy="172.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="501.6" cy="172.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="523.0" cy="172.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="544.5" cy="172.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="565.9" cy="172.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="587.3" cy="172.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="608.8" cy="172.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="630.3" cy="172.9" r="4.7" fill="#dce3ef"></circle>
+<text x="158.35" y="105" class="sm" fill="#536078" text-anchor="middle">4</text>
+<text x="67" y="199.35" class="sm" fill="#536078" text-anchor="end">D</text>
+<circle cx="94.0" cy="194.3" r="8.2" fill="#2150dc"><title>D1 • B6 • ddr_dq[31] • IOL62[B]</title></circle>
+<circle cx="115.5" cy="194.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="136.9" cy="194.3" r="8.2" fill="#2150dc"><title>D3 • B6 • ddr_dq[20] • IOL92[A]</title></circle>
+<circle cx="158.3" cy="194.3" r="8.2" fill="#2150dc"><title>D4 • B6 • ddr_dq[23] • IOL85[A]</title></circle>
+<circle cx="179.8" cy="194.3" r="8.2" fill="#2150dc"><title>D5 • B6 • ddr_dq[21] • IOL83[B]</title></circle>
+<circle cx="201.3" cy="194.3" r="8.2" fill="#2150dc"><title>D6 • B6 • ddr_dq[12] • IOL101[B]</title></circle>
+<circle cx="222.7" cy="194.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="244.2" cy="194.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="265.6" cy="194.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="287.0" cy="194.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="308.5" cy="194.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="329.9" cy="194.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="351.4" cy="194.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="372.8" cy="194.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="394.3" cy="194.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="415.8" cy="194.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="437.2" cy="194.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="458.6" cy="194.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="480.1" cy="194.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="501.6" cy="194.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="523.0" cy="194.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="544.5" cy="194.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="565.9" cy="194.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="587.3" cy="194.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="608.8" cy="194.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="630.3" cy="194.3" r="4.7" fill="#dce3ef"></circle>
+<text x="179.8" y="105" class="sm" fill="#536078" text-anchor="middle">5</text>
+<text x="67" y="220.8" class="sm" fill="#536078" text-anchor="end">E</text>
+<circle cx="94.0" cy="215.8" r="8.2" fill="#2150dc"><title>E1 • B6 • ddr_dq[24] • IOL62[A]</title></circle>
+<circle cx="115.5" cy="215.8" r="8.2" fill="#2150dc"><title>E2 • B6 • ddr_dq[29] • IOL58[B]</title></circle>
+<circle cx="136.9" cy="215.8" r="8.2" fill="#2150dc"><title>E3 • B6 • ddr_dm[2] • IOL89[B]</title></circle>
+<circle cx="158.3" cy="215.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="179.8" cy="215.8" r="8.2" fill="#2150dc"><title>E5 • B6 • ddr_dq[19] • IOL83[A]</title></circle>
+<circle cx="201.3" cy="215.8" r="8.2" fill="#2150dc"><title>E6 • B6 • ddr_dq[8] • IOL101[A]</title></circle>
+<circle cx="222.7" cy="215.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="244.2" cy="215.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="265.6" cy="215.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="287.0" cy="215.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="308.5" cy="215.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="329.9" cy="215.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="351.4" cy="215.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="372.8" cy="215.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="394.3" cy="215.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="415.8" cy="215.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="437.2" cy="215.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="458.6" cy="215.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="480.1" cy="215.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="501.6" cy="215.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="523.0" cy="215.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="544.5" cy="215.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="565.9" cy="215.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="587.3" cy="215.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="608.8" cy="215.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="630.3" cy="215.8" r="4.7" fill="#dce3ef"></circle>
+<text x="201.25" y="105" class="sm" fill="#536078" text-anchor="middle">6</text>
+<text x="67" y="242.25" class="sm" fill="#536078" text-anchor="end">F</text>
+<circle cx="94.0" cy="237.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="115.5" cy="237.3" r="8.2" fill="#2150dc"><title>F2 • B6 • ddr_dq[28] • IOL58[A]</title></circle>
+<circle cx="136.9" cy="237.3" r="8.2" fill="#2150dc"><title>F3 • B6 • ddr_dq[17] • IOL89[A]</title></circle>
+<circle cx="158.3" cy="237.3" r="8.2" fill="#2150dc"><title>F4 • B6 • ddr_dm[0] • IOL78[B]</title></circle>
+<circle cx="179.8" cy="237.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="201.3" cy="237.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="222.7" cy="237.3" r="8.2" fill="#2150dc"><title>F7 • B6 • ddr_dq[15] • IOL105[B]</title></circle>
+<circle cx="244.2" cy="237.3" r="8.2" fill="#2150dc"><title>F8 • B6 • ddr_dq[13] • IOL105[A]</title></circle>
+<circle cx="265.6" cy="237.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="287.0" cy="237.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="308.5" cy="237.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="329.9" cy="237.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="351.4" cy="237.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="372.8" cy="237.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="394.3" cy="237.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="415.8" cy="237.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="437.2" cy="237.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="458.6" cy="237.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="480.1" cy="237.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="501.6" cy="237.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="523.0" cy="237.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="544.5" cy="237.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="565.9" cy="237.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="587.3" cy="237.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="608.8" cy="237.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="630.3" cy="237.3" r="4.7" fill="#dce3ef"></circle>
+<text x="222.7" y="105" class="sm" fill="#536078" text-anchor="middle">7</text>
+<text x="67" y="263.7" class="sm" fill="#536078" text-anchor="end">G</text>
+<circle cx="94.0" cy="258.7" r="8.2" fill="#2150dc"><title>G1 • B6 • ddr_dq[30] • IOL56[B]</title></circle>
+<circle cx="115.5" cy="258.7" r="8.2" fill="#2150dc"><title>G2 • B6 • ddr_dq[26] • IOL56[A]</title></circle>
+<circle cx="136.9" cy="258.7" r="4.7" fill="#dce3ef"></circle>
+<circle cx="158.3" cy="258.7" r="8.2" fill="#2150dc"><title>G4 • B6 • ddr_dq[0] • IOL78[A]</title></circle>
+<circle cx="179.8" cy="258.7" r="8.2" fill="#2150dc"><title>G5 • B6 • ddr_dq[3] • IOL80[A]</title></circle>
+<circle cx="201.3" cy="258.7" r="8.2" fill="#2150dc"><title>G6 • B6 • ddr_dq[14] • IOL98[B]</title></circle>
+<circle cx="222.7" cy="258.7" r="8.2" fill="#2150dc"><title>G7 • B6 • ddr_dqs_n[1] • IOL96[B]</title></circle>
+<circle cx="244.2" cy="258.7" r="8.2" fill="#2150dc"><title>G8 • B6 • ddr_dq[11] • IOL103[B]</title></circle>
+<circle cx="265.6" cy="258.7" r="4.7" fill="#dce3ef"></circle>
+<circle cx="287.0" cy="258.7" r="4.7" fill="#dce3ef"></circle>
+<circle cx="308.5" cy="258.7" r="4.7" fill="#dce3ef"></circle>
+<circle cx="329.9" cy="258.7" r="4.7" fill="#dce3ef"></circle>
+<circle cx="351.4" cy="258.7" r="4.7" fill="#dce3ef"></circle>
+<circle cx="372.8" cy="258.7" r="4.7" fill="#dce3ef"></circle>
+<circle cx="394.3" cy="258.7" r="4.7" fill="#dce3ef"></circle>
+<circle cx="415.8" cy="258.7" r="4.7" fill="#dce3ef"></circle>
+<circle cx="437.2" cy="258.7" r="4.7" fill="#dce3ef"></circle>
+<circle cx="458.6" cy="258.7" r="4.7" fill="#dce3ef"></circle>
+<circle cx="480.1" cy="258.7" r="4.7" fill="#dce3ef"></circle>
+<circle cx="501.6" cy="258.7" r="4.7" fill="#dce3ef"></circle>
+<circle cx="523.0" cy="258.7" r="4.7" fill="#dce3ef"></circle>
+<circle cx="544.5" cy="258.7" r="4.7" fill="#dce3ef"></circle>
+<circle cx="565.9" cy="258.7" r="4.7" fill="#dce3ef"></circle>
+<circle cx="587.3" cy="258.7" r="4.7" fill="#dce3ef"></circle>
+<circle cx="608.8" cy="258.7" r="4.7" fill="#dce3ef"></circle>
+<circle cx="630.3" cy="258.7" r="4.7" fill="#dce3ef"></circle>
+<text x="244.15" y="105" class="sm" fill="#536078" text-anchor="middle">8</text>
+<text x="67" y="285.15" class="sm" fill="#536078" text-anchor="end">H</text>
+<circle cx="94.0" cy="280.1" r="8.2" fill="#4131a3"><title>H1 • B7 • ddr_cas • IOL40[B]</title></circle>
+<circle cx="115.5" cy="280.1" r="8.2" fill="#4131a3"><title>H2 • B7 • ddr_ras • IOL40[A]</title></circle>
+<circle cx="136.9" cy="280.1" r="4.7" fill="#dce3ef"></circle>
+<circle cx="158.3" cy="280.1" r="8.2" fill="#2150dc"><title>H4 • B6 • ddr_dqs_n[0] • IOL69[B]</title></circle>
+<circle cx="179.8" cy="280.1" r="4.7" fill="#dce3ef"></circle>
+<circle cx="201.3" cy="280.1" r="8.2" fill="#2150dc"><title>H6 • B6 • ddr_dq[10] • IOL98[A]</title></circle>
+<circle cx="222.7" cy="280.1" r="8.2" fill="#2150dc"><title>H7 • B6 • ddr_dqs[1] • IOL96[A]</title></circle>
+<circle cx="244.2" cy="280.1" r="8.2" fill="#2150dc"><title>H8 • B6 • ddr_dq[9] • IOL103[A]</title></circle>
+<circle cx="265.6" cy="280.1" r="8.2" fill="#2150dc"><title>H9 • B6 • ddr_dm[1] • IOL107[A]</title></circle>
+<circle cx="287.0" cy="280.1" r="8.2" fill="#087667"><title>H10 • B10 • tdi_pad_i • IOB173[B]</title></circle>
+<circle cx="308.5" cy="280.1" r="8.2" fill="#087667"><title>H11 • B10 • tms_pad_i • IOB169[B]</title></circle>
+<circle cx="329.9" cy="280.1" r="8.2" fill="#087667"><title>H12 • B10 • tck_pad_i • IOB173[A]</title></circle>
+<circle cx="351.4" cy="280.1" r="4.7" fill="#dce3ef"></circle>
+<circle cx="372.8" cy="280.1" r="4.7" fill="#dce3ef"></circle>
+<circle cx="394.3" cy="280.1" r="4.7" fill="#dce3ef"></circle>
+<circle cx="415.8" cy="280.1" r="4.7" fill="#dce3ef"></circle>
+<circle cx="437.2" cy="280.1" r="4.7" fill="#dce3ef"></circle>
+<circle cx="458.6" cy="280.1" r="4.7" fill="#dce3ef"></circle>
+<circle cx="480.1" cy="280.1" r="4.7" fill="#dce3ef"></circle>
+<circle cx="501.6" cy="280.1" r="4.7" fill="#dce3ef"></circle>
+<circle cx="523.0" cy="280.1" r="4.7" fill="#dce3ef"></circle>
+<circle cx="544.5" cy="280.1" r="4.7" fill="#dce3ef"></circle>
+<circle cx="565.9" cy="280.1" r="4.7" fill="#dce3ef"></circle>
+<circle cx="587.3" cy="280.1" r="4.7" fill="#dce3ef"></circle>
+<circle cx="608.8" cy="280.1" r="4.7" fill="#dce3ef"></circle>
+<circle cx="630.3" cy="280.1" r="4.7" fill="#dce3ef"></circle>
+<text x="265.6" y="105" class="sm" fill="#536078" text-anchor="middle">9</text>
+<text x="67" y="306.6" class="sm" fill="#536078" text-anchor="end">J</text>
+<circle cx="94.0" cy="301.6" r="8.2" fill="#4131a3"><title>J1 • B7 • ddr_odt • IOL33[B]</title></circle>
+<circle cx="115.5" cy="301.6" r="4.7" fill="#dce3ef"></circle>
+<circle cx="136.9" cy="301.6" r="8.2" fill="#4131a3"><title>J3 • B7 • ddr_we • IOL51[B]</title></circle>
+<circle cx="158.3" cy="301.6" r="8.2" fill="#2150dc"><title>J4 • B6 • ddr_dqs[0] • IOL69[A]</title></circle>
+<circle cx="179.8" cy="301.6" r="8.2" fill="#2150dc"><title>J5 • B6 • ddr_dq[5] • IOL74[B]</title></circle>
+<circle cx="201.3" cy="301.6" r="8.2" fill="#2150dc"><title>J6 • B6 • ddr_dq[1] • IOL74[A]</title></circle>
+<circle cx="222.7" cy="301.6" r="4.7" fill="#dce3ef"></circle>
+<circle cx="244.2" cy="301.6" r="4.7" fill="#dce3ef"></circle>
+<circle cx="265.6" cy="301.6" r="4.7" fill="#dce3ef"></circle>
+<circle cx="287.0" cy="301.6" r="8.2" fill="#087667"><title>J10 • B10 • tdo_pad_o • IOB169[A]</title></circle>
+<circle cx="308.5" cy="301.6" r="4.7" fill="#dce3ef"></circle>
+<circle cx="329.9" cy="301.6" r="4.7" fill="#dce3ef"></circle>
+<circle cx="351.4" cy="301.6" r="4.7" fill="#dce3ef"></circle>
+<circle cx="372.8" cy="301.6" r="8.2" fill="#bf5913"><title>J14 • B4 • led[0] • IOB97[A]</title></circle>
+<circle cx="394.3" cy="301.6" r="4.7" fill="#dce3ef"></circle>
+<circle cx="415.8" cy="301.6" r="4.7" fill="#dce3ef"></circle>
+<circle cx="437.2" cy="301.6" r="4.7" fill="#dce3ef"></circle>
+<circle cx="458.6" cy="301.6" r="4.7" fill="#dce3ef"></circle>
+<circle cx="480.1" cy="301.6" r="4.7" fill="#dce3ef"></circle>
+<circle cx="501.6" cy="301.6" r="4.7" fill="#dce3ef"></circle>
+<circle cx="523.0" cy="301.6" r="4.7" fill="#dce3ef"></circle>
+<circle cx="544.5" cy="301.6" r="4.7" fill="#dce3ef"></circle>
+<circle cx="565.9" cy="301.6" r="4.7" fill="#dce3ef"></circle>
+<circle cx="587.3" cy="301.6" r="4.7" fill="#dce3ef"></circle>
+<circle cx="608.8" cy="301.6" r="4.7" fill="#dce3ef"></circle>
+<circle cx="630.3" cy="301.6" r="4.7" fill="#dce3ef"></circle>
+<text x="287.04999999999995" y="105" class="sm" fill="#536078" text-anchor="middle">10</text>
+<text x="67" y="328.04999999999995" class="sm" fill="#536078" text-anchor="end">K</text>
+<circle cx="94.0" cy="323.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="115.5" cy="323.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="136.9" cy="323.0" r="8.2" fill="#4131a3"><title>K3 • B7 • ddr_bank[2] • IOL51[A]</title></circle>
+<circle cx="158.3" cy="323.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="179.8" cy="323.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="201.3" cy="323.0" r="8.2" fill="#2150dc"><title>K6 • B6 • ddr_dq[7] • IOL71[B]</title></circle>
+<circle cx="222.7" cy="323.0" r="8.2" fill="#2150dc"><title>K7 • B6 • ddr_dq[4] • IOL71[A]</title></circle>
+<circle cx="244.2" cy="323.0" r="8.2" fill="#2150dc"><title>K8 • B6 • ddr_dq[6] • IOL76[B]</title></circle>
+<circle cx="265.6" cy="323.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="287.0" cy="323.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="308.5" cy="323.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="329.9" cy="323.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="351.4" cy="323.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="372.8" cy="323.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="394.3" cy="323.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="415.8" cy="323.0" r="8.2" fill="#bf5913"><title>K16 • B4 • rst_n • IOB104[A]</title></circle>
+<circle cx="437.2" cy="323.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="458.6" cy="323.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="480.1" cy="323.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="501.6" cy="323.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="523.0" cy="323.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="544.5" cy="323.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="565.9" cy="323.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="587.3" cy="323.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="608.8" cy="323.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="630.3" cy="323.0" r="4.7" fill="#dce3ef"></circle>
+<text x="308.5" y="105" class="sm" fill="#536078" text-anchor="middle">11</text>
+<text x="67" y="349.5" class="sm" fill="#536078" text-anchor="end">L</text>
+<circle cx="94.0" cy="344.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="115.5" cy="344.5" r="8.2" fill="#4131a3"><title>L2 • B7 • ddr_ck_n • IOL31[B]</title></circle>
+<circle cx="136.9" cy="344.5" r="8.2" fill="#4131a3"><title>L3 • B7 • ddr_cke • IOL38[A]</title></circle>
+<circle cx="158.3" cy="344.5" r="8.2" fill="#4131a3"><title>L4 • B7 • ddr_cs • IOL49[B]</title></circle>
+<circle cx="179.8" cy="344.5" r="8.2" fill="#4131a3"><title>L5 • B7 • ddr_bank[1] • IOL47[A]</title></circle>
+<circle cx="201.3" cy="344.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="222.7" cy="344.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="244.2" cy="344.5" r="8.2" fill="#2150dc"><title>L8 • B6 • ddr_dq[2] • IOL76[A]</title></circle>
+<circle cx="265.6" cy="344.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="287.0" cy="344.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="308.5" cy="344.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="329.9" cy="344.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="351.4" cy="344.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="372.8" cy="344.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="394.3" cy="344.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="415.8" cy="344.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="437.2" cy="344.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="458.6" cy="344.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="480.1" cy="344.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="501.6" cy="344.5" r="8.2" fill="#bf5913"><title>L20 • B3 • led[2] • IOR92[B]</title></circle>
+<circle cx="523.0" cy="344.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="544.5" cy="344.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="565.9" cy="344.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="587.3" cy="344.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="608.8" cy="344.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="630.3" cy="344.5" r="4.7" fill="#dce3ef"></circle>
+<text x="329.95" y="105" class="sm" fill="#536078" text-anchor="middle">12</text>
+<text x="67" y="370.95" class="sm" fill="#536078" text-anchor="end">M</text>
+<circle cx="94.0" cy="365.9" r="8.2" fill="#4131a3"><title>M1 • B7 • ddr_addr[10] • IOL35[B]</title></circle>
+<circle cx="115.5" cy="365.9" r="8.2" fill="#4131a3"><title>M2 • B7 • ddr_ck • IOL31[A]</title></circle>
+<circle cx="136.9" cy="365.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="158.3" cy="365.9" r="8.2" fill="#4131a3"><title>M4 • B7 • ddr_bank[0] • IOL49[A]</title></circle>
+<circle cx="179.8" cy="365.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="201.3" cy="365.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="222.7" cy="365.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="244.2" cy="365.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="265.6" cy="365.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="287.0" cy="365.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="308.5" cy="365.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="329.9" cy="365.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="351.4" cy="365.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="372.8" cy="365.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="394.3" cy="365.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="415.8" cy="365.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="437.2" cy="365.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="458.6" cy="365.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="480.1" cy="365.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="501.6" cy="365.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="523.0" cy="365.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="544.5" cy="365.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="565.9" cy="365.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="587.3" cy="365.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="608.8" cy="365.9" r="8.2" fill="#bf5913"><title>M25 • B3 • led[3] • IOR87[B]</title></circle>
+<circle cx="630.3" cy="365.9" r="4.7" fill="#dce3ef"></circle>
+<text x="351.4" y="105" class="sm" fill="#536078" text-anchor="middle">13</text>
+<text x="67" y="392.4" class="sm" fill="#536078" text-anchor="end">N</text>
+<circle cx="94.0" cy="387.4" r="8.2" fill="#4131a3"><title>N1 • B7 • ddr_addr[0] • IOL35[A]</title></circle>
+<circle cx="115.5" cy="387.4" r="8.2" fill="#4131a3"><title>N2 • B7 • ddr_addr[3] • IOL29[B]</title></circle>
+<circle cx="136.9" cy="387.4" r="8.2" fill="#4131a3"><title>N3 • B7 • ddr_addr[12] • IOL29[A]</title></circle>
+<circle cx="158.3" cy="387.4" r="8.2" fill="#4131a3"><title>N4 • B7 • ddr_addr[6] • IOL26[B]</title></circle>
+<circle cx="179.8" cy="387.4" r="4.7" fill="#dce3ef"></circle>
+<circle cx="201.3" cy="387.4" r="4.7" fill="#dce3ef"></circle>
+<circle cx="222.7" cy="387.4" r="4.7" fill="#dce3ef"></circle>
+<circle cx="244.2" cy="387.4" r="8.2" fill="#4131a3"><title>N8 • B7 • ddr_reset_n • IOL55[A]</title></circle>
+<circle cx="265.6" cy="387.4" r="4.7" fill="#dce3ef"></circle>
+<circle cx="287.0" cy="387.4" r="4.7" fill="#dce3ef"></circle>
+<circle cx="308.5" cy="387.4" r="4.7" fill="#dce3ef"></circle>
+<circle cx="329.9" cy="387.4" r="4.7" fill="#dce3ef"></circle>
+<circle cx="351.4" cy="387.4" r="4.7" fill="#dce3ef"></circle>
+<circle cx="372.8" cy="387.4" r="4.7" fill="#dce3ef"></circle>
+<circle cx="394.3" cy="387.4" r="4.7" fill="#dce3ef"></circle>
+<circle cx="415.8" cy="387.4" r="8.2" fill="#bf5913"><title>N16 • B3 • uart_rx • IOR101[A]</title></circle>
+<circle cx="437.2" cy="387.4" r="4.7" fill="#dce3ef"></circle>
+<circle cx="458.6" cy="387.4" r="4.7" fill="#dce3ef"></circle>
+<circle cx="480.1" cy="387.4" r="4.7" fill="#dce3ef"></circle>
+<circle cx="501.6" cy="387.4" r="4.7" fill="#dce3ef"></circle>
+<circle cx="523.0" cy="387.4" r="8.2" fill="#bf5913"><title>N21 • B3 • led[4] • IOR80[A]</title></circle>
+<circle cx="544.5" cy="387.4" r="4.7" fill="#dce3ef"></circle>
+<circle cx="565.9" cy="387.4" r="8.2" fill="#bf5913"><title>N23 • B3 • led[5] • IOR76[A]</title></circle>
+<circle cx="587.3" cy="387.4" r="4.7" fill="#dce3ef"></circle>
+<circle cx="608.8" cy="387.4" r="4.7" fill="#dce3ef"></circle>
+<circle cx="630.3" cy="387.4" r="4.7" fill="#dce3ef"></circle>
+<text x="372.84999999999997" y="105" class="sm" fill="#536078" text-anchor="middle">14</text>
+<text x="67" y="413.84999999999997" class="sm" fill="#536078" text-anchor="end">P</text>
+<circle cx="94.0" cy="408.8" r="8.2" fill="#4131a3"><title>P1 • B7 • ddr_addr[4] • IOL22[B]</title></circle>
+<circle cx="115.5" cy="408.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="136.9" cy="408.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="158.3" cy="408.8" r="8.2" fill="#4131a3"><title>P4 • B7 • ddr_addr[11] • IOL26[A]</title></circle>
+<circle cx="179.8" cy="408.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="201.3" cy="408.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="222.7" cy="408.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="244.2" cy="408.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="265.6" cy="408.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="287.0" cy="408.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="308.5" cy="408.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="329.9" cy="408.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="351.4" cy="408.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="372.8" cy="408.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="394.3" cy="408.8" r="8.2" fill="#bf5913"><title>P15 • B3 • uart_tx • IOR103[A]</title></circle>
+<circle cx="415.8" cy="408.8" r="8.2" fill="#bf5913"><title>P16 • B3 • sys_clk • IOR103[B]</title></circle>
+<circle cx="437.2" cy="408.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="458.6" cy="408.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="480.1" cy="408.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="501.6" cy="408.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="523.0" cy="408.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="544.5" cy="408.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="565.9" cy="408.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="587.3" cy="408.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="608.8" cy="408.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="630.3" cy="408.8" r="4.7" fill="#dce3ef"></circle>
+<text x="394.3" y="105" class="sm" fill="#536078" text-anchor="middle">15</text>
+<text x="67" y="435.3" class="sm" fill="#536078" text-anchor="end">R</text>
+<circle cx="94.0" cy="430.3" r="8.2" fill="#4131a3"><title>R1 • B7 • ddr_addr[1] • IOL22[A]</title></circle>
+<circle cx="115.5" cy="430.3" r="8.2" fill="#4131a3"><title>R2 • B7 • ddr_addr[2] • IOL17[B]</title></circle>
+<circle cx="136.9" cy="430.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="158.3" cy="430.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="179.8" cy="430.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="201.3" cy="430.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="222.7" cy="430.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="244.2" cy="430.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="265.6" cy="430.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="287.0" cy="430.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="308.5" cy="430.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="329.9" cy="430.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="351.4" cy="430.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="372.8" cy="430.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="394.3" cy="430.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="415.8" cy="430.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="437.2" cy="430.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="458.6" cy="430.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="480.1" cy="430.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="501.6" cy="430.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="523.0" cy="430.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="544.5" cy="430.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="565.9" cy="430.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="587.3" cy="430.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="608.8" cy="430.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="630.3" cy="430.3" r="8.2" fill="#bf5913"><title>R26 • B3 • led[1] • IOR65[A]</title></circle>
+<text x="415.75" y="105" class="sm" fill="#536078" text-anchor="middle">16</text>
+<text x="67" y="456.75" class="sm" fill="#536078" text-anchor="end">T</text>
+<circle cx="94.0" cy="451.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="115.5" cy="451.8" r="8.2" fill="#4131a3"><title>T2 • B7 • ddr_addr[5] • IOL17[A]</title></circle>
+<circle cx="136.9" cy="451.8" r="8.2" fill="#4131a3"><title>T3 • B7 • ddr_addr[9] • IOL20[B]</title></circle>
+<circle cx="158.3" cy="451.8" r="8.2" fill="#4131a3"><title>T4 • B7 • ddr_addr[8] • IOL20[A]</title></circle>
+<circle cx="179.8" cy="451.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="201.3" cy="451.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="222.7" cy="451.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="244.2" cy="451.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="265.6" cy="451.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="287.0" cy="451.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="308.5" cy="451.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="329.9" cy="451.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="351.4" cy="451.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="372.8" cy="451.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="394.3" cy="451.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="415.8" cy="451.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="437.2" cy="451.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="458.6" cy="451.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="480.1" cy="451.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="501.6" cy="451.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="523.0" cy="451.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="544.5" cy="451.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="565.9" cy="451.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="587.3" cy="451.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="608.8" cy="451.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="630.3" cy="451.8" r="4.7" fill="#dce3ef"></circle>
+<text x="437.2" y="105" class="sm" fill="#536078" text-anchor="middle">17</text>
+<text x="67" y="478.2" class="sm" fill="#536078" text-anchor="end">U</text>
+<circle cx="94.0" cy="473.2" r="8.2" fill="#4131a3"><title>U1 • B7 • ddr_addr[7] • IOL15[B]</title></circle>
+<circle cx="115.5" cy="473.2" r="8.2" fill="#4131a3"><title>U2 • B7 • ddr_addr[13] • IOL15[A]</title></circle>
+<circle cx="136.9" cy="473.2" r="4.7" fill="#dce3ef"></circle>
+<circle cx="158.3" cy="473.2" r="4.7" fill="#dce3ef"></circle>
+<circle cx="179.8" cy="473.2" r="8.2" fill="#4131a3"><title>U5 • B7 • ddr_addr[14] • IOL4[B]</title></circle>
+<circle cx="201.3" cy="473.2" r="4.7" fill="#dce3ef"></circle>
+<circle cx="222.7" cy="473.2" r="4.7" fill="#dce3ef"></circle>
+<circle cx="244.2" cy="473.2" r="4.7" fill="#dce3ef"></circle>
+<circle cx="265.6" cy="473.2" r="4.7" fill="#dce3ef"></circle>
+<circle cx="287.0" cy="473.2" r="4.7" fill="#dce3ef"></circle>
+<circle cx="308.5" cy="473.2" r="4.7" fill="#dce3ef"></circle>
+<circle cx="329.9" cy="473.2" r="4.7" fill="#dce3ef"></circle>
+<circle cx="351.4" cy="473.2" r="4.7" fill="#dce3ef"></circle>
+<circle cx="372.8" cy="473.2" r="4.7" fill="#dce3ef"></circle>
+<circle cx="394.3" cy="473.2" r="4.7" fill="#dce3ef"></circle>
+<circle cx="415.8" cy="473.2" r="4.7" fill="#dce3ef"></circle>
+<circle cx="437.2" cy="473.2" r="4.7" fill="#dce3ef"></circle>
+<circle cx="458.6" cy="473.2" r="4.7" fill="#dce3ef"></circle>
+<circle cx="480.1" cy="473.2" r="4.7" fill="#dce3ef"></circle>
+<circle cx="501.6" cy="473.2" r="4.7" fill="#dce3ef"></circle>
+<circle cx="523.0" cy="473.2" r="4.7" fill="#dce3ef"></circle>
+<circle cx="544.5" cy="473.2" r="4.7" fill="#dce3ef"></circle>
+<circle cx="565.9" cy="473.2" r="4.7" fill="#dce3ef"></circle>
+<circle cx="587.3" cy="473.2" r="4.7" fill="#dce3ef"></circle>
+<circle cx="608.8" cy="473.2" r="4.7" fill="#dce3ef"></circle>
+<circle cx="630.3" cy="473.2" r="4.7" fill="#dce3ef"></circle>
+<text x="458.65" y="105" class="sm" fill="#536078" text-anchor="middle">18</text>
+<text x="67" y="499.65" class="sm" fill="#536078" text-anchor="end">V</text>
+<circle cx="94.0" cy="494.6" r="4.7" fill="#dce3ef"></circle>
+<circle cx="115.5" cy="494.6" r="4.7" fill="#dce3ef"></circle>
+<circle cx="136.9" cy="494.6" r="4.7" fill="#dce3ef"></circle>
+<circle cx="158.3" cy="494.6" r="4.7" fill="#dce3ef"></circle>
+<circle cx="179.8" cy="494.6" r="4.7" fill="#dce3ef"></circle>
+<circle cx="201.3" cy="494.6" r="4.7" fill="#dce3ef"></circle>
+<circle cx="222.7" cy="494.6" r="4.7" fill="#dce3ef"></circle>
+<circle cx="244.2" cy="494.6" r="4.7" fill="#dce3ef"></circle>
+<circle cx="265.6" cy="494.6" r="4.7" fill="#dce3ef"></circle>
+<circle cx="287.0" cy="494.6" r="4.7" fill="#dce3ef"></circle>
+<circle cx="308.5" cy="494.6" r="4.7" fill="#dce3ef"></circle>
+<circle cx="329.9" cy="494.6" r="4.7" fill="#dce3ef"></circle>
+<circle cx="351.4" cy="494.6" r="4.7" fill="#dce3ef"></circle>
+<circle cx="372.8" cy="494.6" r="4.7" fill="#dce3ef"></circle>
+<circle cx="394.3" cy="494.6" r="4.7" fill="#dce3ef"></circle>
+<circle cx="415.8" cy="494.6" r="4.7" fill="#dce3ef"></circle>
+<circle cx="437.2" cy="494.6" r="4.7" fill="#dce3ef"></circle>
+<circle cx="458.6" cy="494.6" r="4.7" fill="#dce3ef"></circle>
+<circle cx="480.1" cy="494.6" r="4.7" fill="#dce3ef"></circle>
+<circle cx="501.6" cy="494.6" r="4.7" fill="#dce3ef"></circle>
+<circle cx="523.0" cy="494.6" r="4.7" fill="#dce3ef"></circle>
+<circle cx="544.5" cy="494.6" r="4.7" fill="#dce3ef"></circle>
+<circle cx="565.9" cy="494.6" r="4.7" fill="#dce3ef"></circle>
+<circle cx="587.3" cy="494.6" r="4.7" fill="#dce3ef"></circle>
+<circle cx="608.8" cy="494.6" r="4.7" fill="#dce3ef"></circle>
+<circle cx="630.3" cy="494.6" r="4.7" fill="#dce3ef"></circle>
+<text x="480.09999999999997" y="105" class="sm" fill="#536078" text-anchor="middle">19</text>
+<text x="67" y="521.0999999999999" class="sm" fill="#536078" text-anchor="end">W</text>
+<circle cx="94.0" cy="516.1" r="4.7" fill="#dce3ef"></circle>
+<circle cx="115.5" cy="516.1" r="4.7" fill="#dce3ef"></circle>
+<circle cx="136.9" cy="516.1" r="4.7" fill="#dce3ef"></circle>
+<circle cx="158.3" cy="516.1" r="4.7" fill="#dce3ef"></circle>
+<circle cx="179.8" cy="516.1" r="4.7" fill="#dce3ef"></circle>
+<circle cx="201.3" cy="516.1" r="4.7" fill="#dce3ef"></circle>
+<circle cx="222.7" cy="516.1" r="4.7" fill="#dce3ef"></circle>
+<circle cx="244.2" cy="516.1" r="4.7" fill="#dce3ef"></circle>
+<circle cx="265.6" cy="516.1" r="4.7" fill="#dce3ef"></circle>
+<circle cx="287.0" cy="516.1" r="4.7" fill="#dce3ef"></circle>
+<circle cx="308.5" cy="516.1" r="4.7" fill="#dce3ef"></circle>
+<circle cx="329.9" cy="516.1" r="4.7" fill="#dce3ef"></circle>
+<circle cx="351.4" cy="516.1" r="4.7" fill="#dce3ef"></circle>
+<circle cx="372.8" cy="516.1" r="4.7" fill="#dce3ef"></circle>
+<circle cx="394.3" cy="516.1" r="4.7" fill="#dce3ef"></circle>
+<circle cx="415.8" cy="516.1" r="4.7" fill="#dce3ef"></circle>
+<circle cx="437.2" cy="516.1" r="4.7" fill="#dce3ef"></circle>
+<circle cx="458.6" cy="516.1" r="4.7" fill="#dce3ef"></circle>
+<circle cx="480.1" cy="516.1" r="4.7" fill="#dce3ef"></circle>
+<circle cx="501.6" cy="516.1" r="4.7" fill="#dce3ef"></circle>
+<circle cx="523.0" cy="516.1" r="4.7" fill="#dce3ef"></circle>
+<circle cx="544.5" cy="516.1" r="4.7" fill="#dce3ef"></circle>
+<circle cx="565.9" cy="516.1" r="4.7" fill="#dce3ef"></circle>
+<circle cx="587.3" cy="516.1" r="4.7" fill="#dce3ef"></circle>
+<circle cx="608.8" cy="516.1" r="4.7" fill="#dce3ef"></circle>
+<circle cx="630.3" cy="516.1" r="4.7" fill="#dce3ef"></circle>
+<text x="501.55" y="105" class="sm" fill="#536078" text-anchor="middle">20</text>
+<text x="67" y="542.55" class="sm" fill="#536078" text-anchor="end">Y</text>
+<circle cx="94.0" cy="537.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="115.5" cy="537.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="136.9" cy="537.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="158.3" cy="537.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="179.8" cy="537.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="201.3" cy="537.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="222.7" cy="537.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="244.2" cy="537.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="265.6" cy="537.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="287.0" cy="537.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="308.5" cy="537.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="329.9" cy="537.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="351.4" cy="537.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="372.8" cy="537.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="394.3" cy="537.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="415.8" cy="537.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="437.2" cy="537.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="458.6" cy="537.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="480.1" cy="537.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="501.6" cy="537.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="523.0" cy="537.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="544.5" cy="537.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="565.9" cy="537.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="587.3" cy="537.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="608.8" cy="537.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="630.3" cy="537.5" r="4.7" fill="#dce3ef"></circle>
+<text x="523" y="105" class="sm" fill="#536078" text-anchor="middle">21</text>
+<text x="67" y="564" class="sm" fill="#536078" text-anchor="end">AA</text>
+<circle cx="94.0" cy="559.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="115.5" cy="559.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="136.9" cy="559.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="158.3" cy="559.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="179.8" cy="559.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="201.3" cy="559.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="222.7" cy="559.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="244.2" cy="559.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="265.6" cy="559.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="287.0" cy="559.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="308.5" cy="559.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="329.9" cy="559.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="351.4" cy="559.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="372.8" cy="559.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="394.3" cy="559.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="415.8" cy="559.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="437.2" cy="559.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="458.6" cy="559.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="480.1" cy="559.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="501.6" cy="559.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="523.0" cy="559.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="544.5" cy="559.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="565.9" cy="559.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="587.3" cy="559.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="608.8" cy="559.0" r="4.7" fill="#dce3ef"></circle>
+<circle cx="630.3" cy="559.0" r="4.7" fill="#dce3ef"></circle>
+<text x="544.45" y="105" class="sm" fill="#536078" text-anchor="middle">22</text>
+<text x="67" y="585.45" class="sm" fill="#536078" text-anchor="end">AB</text>
+<circle cx="94.0" cy="580.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="115.5" cy="580.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="136.9" cy="580.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="158.3" cy="580.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="179.8" cy="580.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="201.3" cy="580.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="222.7" cy="580.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="244.2" cy="580.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="265.6" cy="580.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="287.0" cy="580.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="308.5" cy="580.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="329.9" cy="580.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="351.4" cy="580.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="372.8" cy="580.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="394.3" cy="580.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="415.8" cy="580.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="437.2" cy="580.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="458.6" cy="580.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="480.1" cy="580.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="501.6" cy="580.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="523.0" cy="580.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="544.5" cy="580.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="565.9" cy="580.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="587.3" cy="580.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="608.8" cy="580.5" r="4.7" fill="#dce3ef"></circle>
+<circle cx="630.3" cy="580.5" r="4.7" fill="#dce3ef"></circle>
+<text x="565.9" y="105" class="sm" fill="#536078" text-anchor="middle">23</text>
+<text x="67" y="606.9" class="sm" fill="#536078" text-anchor="end">AC</text>
+<circle cx="94.0" cy="601.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="115.5" cy="601.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="136.9" cy="601.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="158.3" cy="601.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="179.8" cy="601.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="201.3" cy="601.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="222.7" cy="601.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="244.2" cy="601.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="265.6" cy="601.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="287.0" cy="601.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="308.5" cy="601.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="329.9" cy="601.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="351.4" cy="601.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="372.8" cy="601.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="394.3" cy="601.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="415.8" cy="601.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="437.2" cy="601.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="458.6" cy="601.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="480.1" cy="601.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="501.6" cy="601.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="523.0" cy="601.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="544.5" cy="601.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="565.9" cy="601.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="587.3" cy="601.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="608.8" cy="601.9" r="4.7" fill="#dce3ef"></circle>
+<circle cx="630.3" cy="601.9" r="4.7" fill="#dce3ef"></circle>
+<text x="587.3499999999999" y="105" class="sm" fill="#536078" text-anchor="middle">24</text>
+<text x="67" y="628.3499999999999" class="sm" fill="#536078" text-anchor="end">AD</text>
+<circle cx="94.0" cy="623.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="115.5" cy="623.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="136.9" cy="623.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="158.3" cy="623.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="179.8" cy="623.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="201.3" cy="623.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="222.7" cy="623.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="244.2" cy="623.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="265.6" cy="623.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="287.0" cy="623.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="308.5" cy="623.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="329.9" cy="623.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="351.4" cy="623.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="372.8" cy="623.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="394.3" cy="623.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="415.8" cy="623.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="437.2" cy="623.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="458.6" cy="623.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="480.1" cy="623.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="501.6" cy="623.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="523.0" cy="623.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="544.5" cy="623.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="565.9" cy="623.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="587.3" cy="623.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="608.8" cy="623.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="630.3" cy="623.3" r="4.7" fill="#dce3ef"></circle>
+<text x="608.8" y="105" class="sm" fill="#536078" text-anchor="middle">25</text>
+<text x="67" y="649.8" class="sm" fill="#536078" text-anchor="end">AE</text>
+<circle cx="94.0" cy="644.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="115.5" cy="644.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="136.9" cy="644.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="158.3" cy="644.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="179.8" cy="644.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="201.3" cy="644.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="222.7" cy="644.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="244.2" cy="644.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="265.6" cy="644.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="287.0" cy="644.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="308.5" cy="644.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="329.9" cy="644.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="351.4" cy="644.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="372.8" cy="644.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="394.3" cy="644.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="415.8" cy="644.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="437.2" cy="644.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="458.6" cy="644.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="480.1" cy="644.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="501.6" cy="644.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="523.0" cy="644.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="544.5" cy="644.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="565.9" cy="644.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="587.3" cy="644.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="608.8" cy="644.8" r="4.7" fill="#dce3ef"></circle>
+<circle cx="630.3" cy="644.8" r="4.7" fill="#dce3ef"></circle>
+<text x="630.25" y="105" class="sm" fill="#536078" text-anchor="middle">26</text>
+<text x="67" y="671.25" class="sm" fill="#536078" text-anchor="end">AF</text>
+<circle cx="94.0" cy="666.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="115.5" cy="666.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="136.9" cy="666.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="158.3" cy="666.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="179.8" cy="666.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="201.3" cy="666.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="222.7" cy="666.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="244.2" cy="666.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="265.6" cy="666.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="287.0" cy="666.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="308.5" cy="666.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="329.9" cy="666.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="351.4" cy="666.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="372.8" cy="666.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="394.3" cy="666.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="415.8" cy="666.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="437.2" cy="666.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="458.6" cy="666.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="480.1" cy="666.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="501.6" cy="666.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="523.0" cy="666.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="544.5" cy="666.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="565.9" cy="666.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="587.3" cy="666.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="608.8" cy="666.3" r="4.7" fill="#dce3ef"></circle>
+<circle cx="630.3" cy="666.3" r="4.7" fill="#dce3ef"></circle>
+<text x="694" y="111" class="num" fill="#0f172a" text-anchor="start">85</text>
+<text x="745" y="109" class="sub" fill="#536078" text-anchor="start">routed ports  /  312 I/Os</text>
+<rect x="694" y="142" width="45" height="35" rx="7" fill="#2150dc" stroke="none" />
+<text x="716" y="166" class="sub" fill="white" text-anchor="middle">44</text>
+<text x="752" y="166" class="sub" fill="#0f172a" text-anchor="start">B6  ·  DDR3 data</text>
+<text x="694" y="202" class="body" fill="#536078" text-anchor="start">32 DQ, 4 DM, 4 DQS pairs</text>
+<text x="694" y="228" class="body" fill="#536078" text-anchor="start">32 data bits on each transfer</text>
+<rect x="694" y="259" width="45" height="35" rx="7" fill="#4131a3" stroke="none" />
+<text x="716" y="283" class="sub" fill="white" text-anchor="middle">27</text>
+<text x="752" y="283" class="sub" fill="#0f172a" text-anchor="start">B7  ·  DDR3 command</text>
+<text x="694" y="319" class="body" fill="#536078" text-anchor="start">15 address, 3 bank, CK pair</text>
+<text x="694" y="345" class="body" fill="#536078" text-anchor="start">7 control signals including reset</text>
+<rect x="694" y="376" width="45" height="35" rx="7" fill="#087667" stroke="none" />
+<text x="716" y="400" class="sub" fill="white" text-anchor="middle">4</text>
+<text x="752" y="400" class="sub" fill="#0f172a" text-anchor="start">B10  ·  JTAG</text>
+<text x="694" y="436" class="body" fill="#536078" text-anchor="start">TCK H12, TMS H11, TDI H10</text>
+<text x="694" y="462" class="body" fill="#536078" text-anchor="start">TDO J10  →  host readback</text>
+<rect x="694" y="493" width="45" height="35" rx="7" fill="#bf5913" stroke="none" />
+<text x="716" y="517" class="sub" fill="white" text-anchor="middle">10</text>
+<text x="752" y="517" class="sub" fill="#0f172a" text-anchor="start">B3 + B4  ·  system</text>
+<text x="694" y="553" class="body" fill="#536078" text-anchor="start">P16 clock, K16 reset, six LEDs</text>
+<text x="694" y="579" class="body" fill="#536078" text-anchor="start">P15 / N16 UART TX / RX</text>
+<text x="694" y="632" class="sub" fill="#536078" text-anchor="start">Gray positions</text>
+<text x="694" y="659" class="body" fill="#536078" text-anchor="start">Outside the 85 named ports</text>
+<text x="32" y="726" class="body" fill="#536078" text-anchor="start">A1 at top left. The grid indexes package balls. Use the Dock schematic for the PCB orientation.</text>
+</svg>

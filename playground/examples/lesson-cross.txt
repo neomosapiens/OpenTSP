@@ -1,0 +1,3 @@
+; x is 0, 1, 2, ... The word has to arrive in slice 56.
+x = i8 ramp 0 1
+expect 56:0x9 = i8 ramp 0 1

@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 670" width="1120" height="670" role="img" aria-labelledby="title desc">
+<title id="title">Issue, execute and retire on the FPGA</title>
+<desc id="desc">Seven event generators share the issue logic. Functional units read committed streams and fill dated reservations. One 32-lane f16 row uses two beats, each doing eight products from each superlane.</desc>
+<style>text{font-family:Arial,"Liberation Sans",sans-serif}.head{font-size:27px;font-weight:700}.sub{font-size:21px;font-weight:700}.body{font-size:18px}.sm{font-size:16px}.tag,.code{font:700 15px "Liberation Mono",monospace}.tag{letter-spacing:1px}.code{font-size:17px}.num{font-size:30px;font-weight:700}</style>
+<defs>
+<marker id="a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse"><path d="M0 0 6 3 0 6Z" fill="#2150dc"/></marker>
+<marker id="g" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse"><path d="M0 0 6 3 0 6Z" fill="#087667"/></marker>
+</defs>
+<rect x="1" y="1" width="1118" height="668" rx="18" fill="#fcfdff" stroke="#dce3ef" />
+<text x="30" y="44" class="head" fill="#0f172a" text-anchor="start">One logical row, two physical beats</text>
+<text x="1088" y="41" class="code" fill="#536078" text-anchor="end">tang_core   /   50 MHz</text>
+<rect x="32" y="80" width="303" height="112" rx="10" fill="white" stroke="#b7c9ef" />
+<text x="50" y="112" class="sub" fill="#0f172a" text-anchor="start">7 event generators</text>
+<text x="50" y="140" class="body" fill="#536078" text-anchor="start">4 × MEM · VXM · MXM/SXM</text>
+<text x="50" y="164" class="body" fill="#536078" text-anchor="start">Link · queue text and loops</text>
+<rect x="402" y="80" width="277" height="112" rx="10" fill="#101c35" stroke="#101c35" />
+<text x="420" y="112" class="sub" fill="white" text-anchor="start">Issue + interlocks</text>
+<text x="420" y="140" class="body" fill="#d8e3fb" text-anchor="start">Select ready events</text>
+<text x="420" y="164" class="body" fill="#d8e3fb" text-anchor="start">Reserve result slots</text>
+<rect x="746" y="80" width="340" height="112" rx="10" fill="white" stroke="#b7c9ef" />
+<text x="764" y="112" class="sub" fill="#0f172a" text-anchor="start">Execution units</text>
+<text x="764" y="140" class="body" fill="#536078" text-anchor="start">MXM · VXM · SXM</text>
+<text x="764" y="164" class="body" fill="#536078" text-anchor="start">SRAM reads · link receive</text>
+<path d="M337 136H400" fill="none" stroke="#2150dc" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a)" />
+<path d="M681 136H744" fill="none" stroke="#2150dc" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a)" />
+<rect x="32" y="254" width="303" height="112" rx="10" fill="#edf3ff" stroke="#b7c9ef" />
+<text x="50" y="286" class="sub" fill="#2150dc" text-anchor="start">Committed streams</text>
+<text x="50" y="314" class="body" fill="#536078" text-anchor="start">Even / odd banks</text>
+<text x="50" y="338" class="body" fill="#536078" text-anchor="start">48 diagonals per stream</text>
+<rect x="402" y="254" width="277" height="112" rx="10" fill="#e3f6f2" stroke="#9cd6cb" />
+<text x="420" y="286" class="sub" fill="#087667" text-anchor="start">Commit calendar</text>
+<text x="420" y="314" class="body" fill="#536078" text-anchor="start">Release by logical date</text>
+<text x="420" y="338" class="body" fill="#536078" text-anchor="start">Hold on stalls</text>
+<rect x="746" y="254" width="340" height="112" rx="10" fill="white" stroke="#b7c9ef" />
+<text x="764" y="286" class="sub" fill="#0f172a" text-anchor="start">Pending results</text>
+<text x="764" y="314" class="body" fill="#536078" text-anchor="start">256 data + 12 destination bits</text>
+<text x="764" y="338" class="body" fill="#536078" text-anchor="start">5,072 usable entries</text>
+<path d="M916 194V252" fill="none" stroke="#087667" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#g)" />
+<text x="932" y="229" class="sm" fill="#087667" text-anchor="start">Fill data</text>
+<path d="M744 312H681" fill="none" stroke="#087667" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#g)" />
+<path d="M400 312H337" fill="none" stroke="#087667" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#g)" />
+<path d="M184 252V221H425V194" fill="none" stroke="#2150dc" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a)" />
+<text x="198" y="245" class="sm" fill="#2150dc" text-anchor="start">Read operands</text>
+<path d="M620 194V252" fill="none" stroke="#087667" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#g)" stroke-dasharray="5 5"/>
+<text x="632" y="229" class="sm" fill="#087667" text-anchor="start">Book date</text>
+<rect x="30" y="399" width="1058" height="240" rx="12" fill="#101c35" stroke="#101c35" />
+<text x="55" y="436" class="tag" fill="#d8e3fb" text-anchor="start">F16 DOT PRODUCT</text>
+<text x="378" y="436" class="tag" fill="#d8e3fb" text-anchor="middle">SUPERLANE 0</text>
+<text x="701" y="436" class="tag" fill="#d8e3fb" text-anchor="middle">SUPERLANE 1</text>
+<text x="56" y="485" class="sub" fill="white" text-anchor="start">Beat 1</text>
+<rect x="227" y="457" width="16" height="37" rx="3" fill="#759aff" stroke="none" />
+<rect x="246" y="457" width="16" height="37" rx="3" fill="#759aff" stroke="none" />
+<rect x="265" y="457" width="16" height="37" rx="3" fill="#759aff" stroke="none" />
+<rect x="284" y="457" width="16" height="37" rx="3" fill="#759aff" stroke="none" />
+<rect x="303" y="457" width="16" height="37" rx="3" fill="#759aff" stroke="none" />
+<rect x="322" y="457" width="16" height="37" rx="3" fill="#759aff" stroke="none" />
+<rect x="341" y="457" width="16" height="37" rx="3" fill="#759aff" stroke="none" />
+<rect x="360" y="457" width="16" height="37" rx="3" fill="#759aff" stroke="none" />
+<rect x="379" y="457" width="16" height="37" rx="3" fill="#293955" stroke="none" />
+<rect x="398" y="457" width="16" height="37" rx="3" fill="#293955" stroke="none" />
+<rect x="417" y="457" width="16" height="37" rx="3" fill="#293955" stroke="none" />
+<rect x="436" y="457" width="16" height="37" rx="3" fill="#293955" stroke="none" />
+<rect x="455" y="457" width="16" height="37" rx="3" fill="#293955" stroke="none" />
+<rect x="474" y="457" width="16" height="37" rx="3" fill="#293955" stroke="none" />
+<rect x="493" y="457" width="16" height="37" rx="3" fill="#293955" stroke="none" />
+<rect x="512" y="457" width="16" height="37" rx="3" fill="#293955" stroke="none" />
+<rect x="263" y="463" width="76" height="25" rx="4" fill="#101c35" stroke="none" />
+<text x="301" y="482" class="code" fill="white" text-anchor="middle">0–7</text>
+<rect x="550" y="457" width="16" height="37" rx="3" fill="#52d5bc" stroke="none" />
+<rect x="569" y="457" width="16" height="37" rx="3" fill="#52d5bc" stroke="none" />
+<rect x="588" y="457" width="16" height="37" rx="3" fill="#52d5bc" stroke="none" />
+<rect x="607" y="457" width="16" height="37" rx="3" fill="#52d5bc" stroke="none" />
+<rect x="626" y="457" width="16" height="37" rx="3" fill="#52d5bc" stroke="none" />
+<rect x="645" y="457" width="16" height="37" rx="3" fill="#52d5bc" stroke="none" />
+<rect x="664" y="457" width="16" height="37" rx="3" fill="#52d5bc" stroke="none" />
+<rect x="683" y="457" width="16" height="37" rx="3" fill="#52d5bc" stroke="none" />
+<rect x="702" y="457" width="16" height="37" rx="3" fill="#293955" stroke="none" />
+<rect x="721" y="457" width="16" height="37" rx="3" fill="#293955" stroke="none" />
+<rect x="740" y="457" width="16" height="37" rx="3" fill="#293955" stroke="none" />
+<rect x="759" y="457" width="16" height="37" rx="3" fill="#293955" stroke="none" />
+<rect x="778" y="457" width="16" height="37" rx="3" fill="#293955" stroke="none" />
+<rect x="797" y="457" width="16" height="37" rx="3" fill="#293955" stroke="none" />
+<rect x="816" y="457" width="16" height="37" rx="3" fill="#293955" stroke="none" />
+<rect x="835" y="457" width="16" height="37" rx="3" fill="#293955" stroke="none" />
+<rect x="586" y="463" width="76" height="25" rx="4" fill="#101c35" stroke="none" />
+<text x="624" y="482" class="code" fill="white" text-anchor="middle">16–23</text>
+<text x="56" y="547" class="sub" fill="white" text-anchor="start">Beat 2</text>
+<rect x="227" y="519" width="16" height="37" rx="3" fill="#293955" stroke="none" />
+<rect x="246" y="519" width="16" height="37" rx="3" fill="#293955" stroke="none" />
+<rect x="265" y="519" width="16" height="37" rx="3" fill="#293955" stroke="none" />
+<rect x="284" y="519" width="16" height="37" rx="3" fill="#293955" stroke="none" />
+<rect x="303" y="519" width="16" height="37" rx="3" fill="#293955" stroke="none" />
+<rect x="322" y="519" width="16" height="37" rx="3" fill="#293955" stroke="none" />
+<rect x="341" y="519" width="16" height="37" rx="3" fill="#293955" stroke="none" />
+<rect x="360" y="519" width="16" height="37" rx="3" fill="#293955" stroke="none" />
+<rect x="379" y="519" width="16" height="37" rx="3" fill="#759aff" stroke="none" />
+<rect x="398" y="519" width="16" height="37" rx="3" fill="#759aff" stroke="none" />
+<rect x="417" y="519" width="16" height="37" rx="3" fill="#759aff" stroke="none" />
+<rect x="436" y="519" width="16" height="37" rx="3" fill="#759aff" stroke="none" />
+<rect x="455" y="519" width="16" height="37" rx="3" fill="#759aff" stroke="none" />
+<rect x="474" y="519" width="16" height="37" rx="3" fill="#759aff" stroke="none" />
+<rect x="493" y="519" width="16" height="37" rx="3" fill="#759aff" stroke="none" />
+<rect x="512" y="519" width="16" height="37" rx="3" fill="#759aff" stroke="none" />
+<rect x="416" y="525" width="76" height="25" rx="4" fill="#101c35" stroke="none" />
+<text x="454" y="544" class="code" fill="white" text-anchor="middle">8–15</text>
+<rect x="550" y="519" width="16" height="37" rx="3" fill="#293955" stroke="none" />
+<rect x="569" y="519" width="16" height="37" rx="3" fill="#293955" stroke="none" />
+<rect x="588" y="519" width="16" height="37" rx="3" fill="#293955" stroke="none" />
+<rect x="607" y="519" width="16" height="37" rx="3" fill="#293955" stroke="none" />
+<rect x="626" y="519" width="16" height="37" rx="3" fill="#293955" stroke="none" />
+<rect x="645" y="519" width="16" height="37" rx="3" fill="#293955" stroke="none" />
+<rect x="664" y="519" width="16" height="37" rx="3" fill="#293955" stroke="none" />
+<rect x="683" y="519" width="16" height="37" rx="3" fill="#293955" stroke="none" />
+<rect x="702" y="519" width="16" height="37" rx="3" fill="#52d5bc" stroke="none" />
+<rect x="721" y="519" width="16" height="37" rx="3" fill="#52d5bc" stroke="none" />
+<rect x="740" y="519" width="16" height="37" rx="3" fill="#52d5bc" stroke="none" />
+<rect x="759" y="519" width="16" height="37" rx="3" fill="#52d5bc" stroke="none" />
+<rect x="778" y="519" width="16" height="37" rx="3" fill="#52d5bc" stroke="none" />
+<rect x="797" y="519" width="16" height="37" rx="3" fill="#52d5bc" stroke="none" />
+<rect x="816" y="519" width="16" height="37" rx="3" fill="#52d5bc" stroke="none" />
+<rect x="835" y="519" width="16" height="37" rx="3" fill="#52d5bc" stroke="none" />
+<rect x="739" y="525" width="76" height="25" rx="4" fill="#101c35" stroke="none" />
+<text x="777" y="544" class="code" fill="white" text-anchor="middle">24–31</text>
+<text x="886" y="472" class="num" fill="white" text-anchor="start">8 + 8</text>
+<text x="886" y="498" class="sm" fill="#d8e3fb" text-anchor="start">products / beat</text>
+<text x="886" y="541" class="num" fill="white" text-anchor="start">32 → 1</text>
+<text x="886" y="567" class="sm" fill="#d8e3fb" text-anchor="start">f32 result</text>
+<text x="55" y="610" class="body" fill="#d8e3fb" text-anchor="start">Accumulate both beats exactly. Round the dot product once, then update the f32 accumulator.</text>
+</svg>

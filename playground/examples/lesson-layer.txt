@@ -1,0 +1,20 @@
+; Row j of W is j - 8 in every lane and x is 1, so the sums are
+; 16 * (j - 8): -128, -112, ... 112. The negative ones have to become 0.
+0:0x10 = i8 ramp -8 0
+1:0x10 = i8 ramp -7 0
+2:0x10 = i8 ramp -6 0
+3:0x10 = i8 ramp -5 0
+4:0x10 = i8 ramp -4 0
+5:0x10 = i8 ramp -3 0
+6:0x10 = i8 ramp -2 0
+7:0x10 = i8 ramp -1 0
+8:0x10 = i8 ramp 0 0
+9:0x10 = i8 ramp 1 0
+10:0x10 = i8 ramp 2 0
+11:0x10 = i8 ramp 3 0
+12:0x10 = i8 ramp 4 0
+13:0x10 = i8 ramp 5 0
+14:0x10 = i8 ramp 6 0
+15:0x10 = i8 ramp 7 0
+16:0x10 = i8 ramp 1 0
+expect 44:0x9 45:0x9 46:0x9 47:0x9 = i32 0 0 0 0 0 0 0 0 0 16 32 48 64 80 96 112

@@ -1,0 +1,13 @@
+; Lesson 1, solved: slice 56 is three stops after slice 44.
+.arch opentsp-tsa
+.profile mini
+.extern x, slice=4, addr=0x10, size=0x1
+.section text
+bundle @cycle=0 {
+  ; Slice 4 puts x on stream E:0, which runs east.
+  MEM[4]: read x, E:0, 0x0
+}
+bundle @cycle=15 {
+  ; Slice 56 takes it from there, into address 0x9.
+  MEM[56]: write 0x9, E:0, 0x0
+}

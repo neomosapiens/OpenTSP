@@ -1,0 +1,19 @@
+; Lesson 4: do it four times.
+.arch opentsp-tsa
+.profile mini
+.extern x, slice=4, addr=0x10, size=0x4
+.extern y, slice=8, addr=0x10, size=0x4
+.section text
+bundle @cycle=0 {
+  MEM[8]: read y, E:4, 0x0
+}
+bundle @cycle=1 {
+  MEM[4]: read x, E:0, 0x0
+}
+bundle @cycle=8 {
+  ; the first word of x + the first word of y
+  VXM[0]: add.i8 E:8, E:0, E:4
+}
+bundle @cycle=16 {
+  MEM[44]: write 0x9, E:8, 0x0
+}

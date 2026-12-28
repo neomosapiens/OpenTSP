@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 717" width="1120" height="717" role="img" aria-labelledby="title desc">
+<title id="title">A 50,257-class first-index reduction in bounded memory</title>
+<desc id="desc">A 32 by 32 f16 tile uses 64 32-byte vectors. Eight tiles make a group of 32 logits. Twelve chunks of 127 groups and a tail of 47 are processed with interleaved index tracking. 810,445 ISS cycles cover the projection and rank steps.</desc>
+<style>text{font-family:Arial,"Liberation Sans",sans-serif}.head{font-size:27px;font-weight:700}.sub{font-size:21px;font-weight:700}.body{font-size:18px}.sm{font-size:16px}.tag,.code{font:700 15px "Liberation Mono",monospace}.tag{letter-spacing:1px}.code{font-size:17px}.num{font-size:30px;font-weight:700}</style>
+<defs>
+<marker id="a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse"><path d="M0 0 6 3 0 6Z" fill="#2150dc"/></marker>
+<marker id="g" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse"><path d="M0 0 6 3 0 6Z" fill="#087667"/></marker>
+</defs>
+<rect x="1" y="1" width="1118" height="715" rx="18" fill="#fcfdff" stroke="#dce3ef" />
+<text x="32" y="45" class="head" fill="#0f172a" text-anchor="start">Inside the LM head</text>
+<text x="1088" y="44" class="tag" fill="#536078" text-anchor="end">IR-3  →  IR-4  →  SEQUENCER</text>
+<text x="33" y="91" class="tag" fill="#2150dc" text-anchor="start">01  /  TILE THE WEIGHTS</text>
+<text x="33" y="132" class="sub" fill="#0f172a" text-anchor="start">256 columns   →   8 tiles</text>
+<rect x="34" y="157" width="41" height="39" rx="3" fill="#2150dc" stroke="#b7c9ef" />
+<text x="54" y="182" class="code" fill="white" text-anchor="middle">1</text>
+<rect x="34" y="201" width="41" height="39" rx="3" fill="#edf3ff" stroke="#b7c9ef" />
+<text x="55" y="269" class="sub" fill="#536078" text-anchor="middle">⋮</text>
+<rect x="34" y="289" width="41" height="39" rx="3" fill="#e3f6f2" stroke="#a8ddd2" />
+<rect x="35" y="310" width="39" height="17" rx="2" fill="#bed1db" stroke="none" />
+<rect x="80" y="157" width="41" height="39" rx="3" fill="#edf3ff" stroke="#b7c9ef" />
+<text x="100" y="182" class="code" fill="#2150dc" text-anchor="middle">2</text>
+<rect x="80" y="201" width="41" height="39" rx="3" fill="#edf3ff" stroke="#b7c9ef" />
+<text x="101" y="269" class="sub" fill="#536078" text-anchor="middle">⋮</text>
+<rect x="80" y="289" width="41" height="39" rx="3" fill="#e3f6f2" stroke="#a8ddd2" />
+<rect x="81" y="310" width="39" height="17" rx="2" fill="#bed1db" stroke="none" />
+<rect x="126" y="157" width="41" height="39" rx="3" fill="#edf3ff" stroke="#b7c9ef" />
+<text x="146" y="182" class="code" fill="#2150dc" text-anchor="middle">3</text>
+<rect x="126" y="201" width="41" height="39" rx="3" fill="#edf3ff" stroke="#b7c9ef" />
+<text x="147" y="269" class="sub" fill="#536078" text-anchor="middle">⋮</text>
+<rect x="126" y="289" width="41" height="39" rx="3" fill="#e3f6f2" stroke="#a8ddd2" />
+<rect x="127" y="310" width="39" height="17" rx="2" fill="#bed1db" stroke="none" />
+<rect x="172" y="157" width="41" height="39" rx="3" fill="#edf3ff" stroke="#b7c9ef" />
+<text x="192" y="182" class="code" fill="#2150dc" text-anchor="middle">4</text>
+<rect x="172" y="201" width="41" height="39" rx="3" fill="#edf3ff" stroke="#b7c9ef" />
+<text x="193" y="269" class="sub" fill="#536078" text-anchor="middle">⋮</text>
+<rect x="172" y="289" width="41" height="39" rx="3" fill="#e3f6f2" stroke="#a8ddd2" />
+<rect x="173" y="310" width="39" height="17" rx="2" fill="#bed1db" stroke="none" />
+<rect x="218" y="157" width="41" height="39" rx="3" fill="#edf3ff" stroke="#b7c9ef" />
+<text x="238" y="182" class="code" fill="#2150dc" text-anchor="middle">5</text>
+<rect x="218" y="201" width="41" height="39" rx="3" fill="#edf3ff" stroke="#b7c9ef" />
+<text x="239" y="269" class="sub" fill="#536078" text-anchor="middle">⋮</text>
+<rect x="218" y="289" width="41" height="39" rx="3" fill="#e3f6f2" stroke="#a8ddd2" />
+<rect x="219" y="310" width="39" height="17" rx="2" fill="#bed1db" stroke="none" />
+<rect x="264" y="157" width="41" height="39" rx="3" fill="#edf3ff" stroke="#b7c9ef" />
+<text x="284" y="182" class="code" fill="#2150dc" text-anchor="middle">6</text>
+<rect x="264" y="201" width="41" height="39" rx="3" fill="#edf3ff" stroke="#b7c9ef" />
+<text x="285" y="269" class="sub" fill="#536078" text-anchor="middle">⋮</text>
+<rect x="264" y="289" width="41" height="39" rx="3" fill="#e3f6f2" stroke="#a8ddd2" />
+<rect x="265" y="310" width="39" height="17" rx="2" fill="#bed1db" stroke="none" />
+<rect x="310" y="157" width="41" height="39" rx="3" fill="#edf3ff" stroke="#b7c9ef" />
+<text x="330" y="182" class="code" fill="#2150dc" text-anchor="middle">7</text>
+<rect x="310" y="201" width="41" height="39" rx="3" fill="#edf3ff" stroke="#b7c9ef" />
+<text x="331" y="269" class="sub" fill="#536078" text-anchor="middle">⋮</text>
+<rect x="310" y="289" width="41" height="39" rx="3" fill="#e3f6f2" stroke="#a8ddd2" />
+<rect x="311" y="310" width="39" height="17" rx="2" fill="#bed1db" stroke="none" />
+<rect x="356" y="157" width="41" height="39" rx="3" fill="#edf3ff" stroke="#b7c9ef" />
+<text x="376" y="182" class="code" fill="#2150dc" text-anchor="middle">8</text>
+<rect x="356" y="201" width="41" height="39" rx="3" fill="#edf3ff" stroke="#b7c9ef" />
+<text x="377" y="269" class="sub" fill="#536078" text-anchor="middle">⋮</text>
+<rect x="356" y="289" width="41" height="39" rx="3" fill="#e3f6f2" stroke="#a8ddd2" />
+<rect x="357" y="310" width="39" height="17" rx="2" fill="#bed1db" stroke="none" />
+<text x="423" y="181" class="body" fill="#0f172a" text-anchor="start">32 rows</text>
+<text x="423" y="225" class="body" fill="#0f172a" text-anchor="start">32 more</text>
+<text x="423" y="301" class="body" fill="#087667" text-anchor="start">17 valid</text>
+<text x="423" y="322" class="sm" fill="#536078" text-anchor="start">15 copies</text>
+<text x="34" y="363" class="body" fill="#536078" text-anchor="start">1,571 groups × 32 rows = 50,272 slots</text>
+<rect x="574" y="82" width="514" height="303" rx="13" fill="#101c35" stroke="none" />
+<text x="598" y="118" class="tag" fill="#d8e3fb" text-anchor="start">02  /  SIZE ONE TRANSFER</text>
+<text x="598" y="166" class="num" fill="white" text-anchor="start">32 × 32 × 2 bytes</text>
+<text x="598" y="197" class="body" fill="#d8e3fb" text-anchor="start">2,048 bytes  /  32  =  64 vectors per tile</text>
+<text x="598" y="236" class="body" fill="white" text-anchor="start">8 tiles × 64  =  512 vectors per group</text>
+<text x="598" y="272" class="body" fill="white" text-anchor="start">127 groups × 512  =  65,024 vectors</text>
+<text x="598" y="308" class="body" fill="white" text-anchor="start">47 groups × 512  =  24,064 vectors</text>
+<text x="598" y="349" class="body" fill="#d8e3fb" text-anchor="start">Padding repeats the last row. First ties win.</text>
+<text x="32" y="422" class="tag" fill="#087667" text-anchor="start">03  /  PRESERVE THE WINNER BETWEEN CHUNKS</text>
+<rect x="32" y="447" width="1056" height="84" rx="10" fill="white" stroke="#b7c9ef" />
+<rect x="48" y="468" width="6" height="42" rx="2" fill="#087667" stroke="none" />
+<rect x="55" y="468" width="71" height="42" rx="3" fill="#2150dc" stroke="none" />
+<text x="90.5" y="496" class="code" fill="white" text-anchor="middle">127</text>
+<rect x="127" y="468" width="6" height="42" rx="2" fill="#087667" stroke="none" />
+<rect x="134" y="468" width="71" height="42" rx="3" fill="#2150dc" stroke="none" />
+<text x="169.5" y="496" class="code" fill="white" text-anchor="middle">127</text>
+<rect x="206" y="468" width="6" height="42" rx="2" fill="#087667" stroke="none" />
+<rect x="213" y="468" width="71" height="42" rx="3" fill="#2150dc" stroke="none" />
+<text x="248.5" y="496" class="code" fill="white" text-anchor="middle">127</text>
+<rect x="285" y="468" width="6" height="42" rx="2" fill="#087667" stroke="none" />
+<rect x="292" y="468" width="71" height="42" rx="3" fill="#2150dc" stroke="none" />
+<text x="327.5" y="496" class="code" fill="white" text-anchor="middle">127</text>
+<rect x="364" y="468" width="6" height="42" rx="2" fill="#087667" stroke="none" />
+<rect x="371" y="468" width="71" height="42" rx="3" fill="#2150dc" stroke="none" />
+<text x="406.5" y="496" class="code" fill="white" text-anchor="middle">127</text>
+<rect x="443" y="468" width="6" height="42" rx="2" fill="#087667" stroke="none" />
+<rect x="450" y="468" width="71" height="42" rx="3" fill="#2150dc" stroke="none" />
+<text x="485.5" y="496" class="code" fill="white" text-anchor="middle">127</text>
+<rect x="522" y="468" width="6" height="42" rx="2" fill="#087667" stroke="none" />
+<rect x="529" y="468" width="71" height="42" rx="3" fill="#2150dc" stroke="none" />
+<text x="564.5" y="496" class="code" fill="white" text-anchor="middle">127</text>
+<rect x="601" y="468" width="6" height="42" rx="2" fill="#087667" stroke="none" />
+<rect x="608" y="468" width="71" height="42" rx="3" fill="#2150dc" stroke="none" />
+<text x="643.5" y="496" class="code" fill="white" text-anchor="middle">127</text>
+<rect x="680" y="468" width="6" height="42" rx="2" fill="#087667" stroke="none" />
+<rect x="687" y="468" width="71" height="42" rx="3" fill="#2150dc" stroke="none" />
+<text x="722.5" y="496" class="code" fill="white" text-anchor="middle">127</text>
+<rect x="759" y="468" width="6" height="42" rx="2" fill="#087667" stroke="none" />
+<rect x="766" y="468" width="71" height="42" rx="3" fill="#2150dc" stroke="none" />
+<text x="801.5" y="496" class="code" fill="white" text-anchor="middle">127</text>
+<rect x="838" y="468" width="6" height="42" rx="2" fill="#087667" stroke="none" />
+<rect x="845" y="468" width="71" height="42" rx="3" fill="#2150dc" stroke="none" />
+<text x="880.5" y="496" class="code" fill="white" text-anchor="middle">127</text>
+<rect x="917" y="468" width="6" height="42" rx="2" fill="#087667" stroke="none" />
+<rect x="924" y="468" width="71" height="42" rx="3" fill="#2150dc" stroke="none" />
+<text x="959.5" y="496" class="code" fill="white" text-anchor="middle">127</text>
+<rect x="996" y="468" width="6" height="42" rx="2" fill="#087667" stroke="none" />
+<rect x="1003" y="468" width="26" height="42" rx="3" fill="#2150dc" stroke="none" />
+<rect x="1030" y="468" width="6" height="42" rx="2" fill="#087667" stroke="none" />
+<text x="1067" y="496" class="code" fill="#087667" text-anchor="end">47</text>
+<rect x="32" y="558" width="11" height="49" rx="3" fill="#2150dc" stroke="none" />
+<text x="54" y="576" class="sub" fill="#2150dc" text-anchor="start">13 contract stages</text>
+<text x="54" y="604" class="body" fill="#536078" text-anchor="start">807,472 cycles</text>
+<rect x="419" y="558" width="11" height="49" rx="3" fill="#087667" stroke="none" />
+<text x="441" y="576" class="sub" fill="#087667" text-anchor="start">14 rank stages</text>
+<text x="441" y="604" class="body" fill="#536078" text-anchor="start">2,973 cycles</text>
+<rect x="782" y="558" width="11" height="49" rx="3" fill="#101c35" stroke="none" />
+<text x="804" y="576" class="sub" fill="#101c35" text-anchor="start">Then index157</text>
+<text x="804" y="604" class="body" fill="#536078" text-anchor="start">543 cycles separately</text>
+<rect x="32" y="630" width="1056" height="60" rx="8" fill="#edf3ff" stroke="none" />
+<text x="53" y="668" class="sub" fill="#2150dc" text-anchor="start">Head timing</text>
+<text x="278" y="668" class="body" fill="#0f172a" text-anchor="start">rank130 … rank156   ·   810,445 ISS cycles   ·   72.536 ms on the FPGA</text>
+</svg>

@@ -1,0 +1,2 @@
+x = i8 ramp 100 -7
+expect 56:0x9 = i8 ramp 100 -7

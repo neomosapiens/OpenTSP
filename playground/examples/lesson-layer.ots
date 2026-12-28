@@ -1,0 +1,56 @@
+; Lesson 5: one layer of a neural network, y = W x.
+.arch opentsp-tsa
+.profile mini
+; Slice j holds row j of W, and slice 16 holds x.
+.section text
+bundle @cycle=0 {
+  ; Slices 0 to 15 send the weights west.
+  MEM[0]: read 0x10, W:0, 0x0
+  MEM[1]: read 0x10, W:1, 0x0
+  MEM[2]: read 0x10, W:2, 0x0
+  MEM[3]: read 0x10, W:3, 0x0
+}
+bundle @cycle=1 {
+  MEM[4]: read 0x10, W:4, 0x0
+  MEM[5]: read 0x10, W:5, 0x0
+  MEM[6]: read 0x10, W:6, 0x0
+  MEM[7]: read 0x10, W:7, 0x0
+}
+bundle @cycle=2 {
+  MEM[8]: read 0x10, W:8, 0x0
+  MEM[9]: read 0x10, W:9, 0x0
+  MEM[10]: read 0x10, W:10, 0x0
+  MEM[11]: read 0x10, W:11, 0x0
+}
+bundle @cycle=3 {
+  MEM[12]: read 0x10, W:12, 0x0
+  MEM[13]: read 0x10, W:13, 0x0
+  MEM[14]: read 0x10, W:14, 0x0
+  MEM[15]: read 0x10, W:15, 0x0
+}
+bundle @cycle=24 {
+  ; The matrix unit loads them, then installs them.
+  MXM[0].LW: lw.i8 W:0
+}
+bundle @cycle=25 {
+  MEM[16]: read 0x10, W:16, 0x0
+}
+bundle @cycle=44 {
+  MXM[0].LW: iw.i8
+}
+bundle @cycle=45 {
+  ; It multiplies: every row of W with x.
+  MXM[0].ABC: abc.i8 W:16
+}
+bundle @cycle=65 {
+  ; The 16 sums leave as i32 on E:8 to E:11, one byte
+  ; on each stream.
+  MXM[0].ACC: acc.i32 E:8, replace, 0
+}
+bundle @cycle=107 {
+  ; The sums pass slices 44 to 47.
+  MEM[44]: write 0x9, E:8, 0x0
+  MEM[45]: write 0x9, E:9, 0x0
+  MEM[46]: write 0x9, E:10, 0x0
+  MEM[47]: write 0x9, E:11, 0x0
+}

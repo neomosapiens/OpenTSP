@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 688" width="1120" height="688" role="img" aria-labelledby="title desc">
+<title id="title">One constrained launch to capture path on GW5AST-138B</title>
+<desc id="desc">Routed Xlb3 STA, setup path 1 of report 3. Named locations from memory queue 1 at R43C93 to the tail enable at R56C93. A 3.352 ns net crosses 15 columns in the select logic. Straight lines show the sequence of timing sites only.</desc>
+<style>text{font-family:Arial,"Liberation Sans",sans-serif}.head{font-size:27px;font-weight:700}.sub{font-size:21px;font-weight:700}.body{font-size:18px}.sm{font-size:16px}.tag,.code{font:700 15px "Liberation Mono",monospace}.tag{letter-spacing:1px}.code{font-size:17px}.num{font-size:30px;font-weight:700}</style>
+<defs>
+<marker id="a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse"><path d="M0 0 6 3 0 6Z" fill="#2150dc"/></marker>
+<marker id="g" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse"><path d="M0 0 6 3 0 6Z" fill="#087667"/></marker>
+</defs>
+<rect x="1" y="1" width="1118" height="686" rx="18" fill="#fcfdff" stroke="#dce3ef" />
+<text x="32" y="45" class="head" fill="#0f172a" text-anchor="start">Inside a 20 ns core period</text>
+<text x="1084" y="42" class="tag" fill="#536078" text-anchor="end">Xlb3  /  sys_clk   •   SETUP 3, PATH 1</text>
+<rect x="30" y="76" width="621" height="484" rx="10" fill="white" stroke="#dce3ef" />
+<path d="M94 134V522" fill="none" stroke="#e3eaf7" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M114 134V522" fill="none" stroke="#e3eaf7" stroke-width="2.5" stroke-linejoin="round" />
+<text x="114" y="116" class="sm" fill="#536078" text-anchor="middle">C87</text>
+<path d="M134 134V522" fill="none" stroke="#e3eaf7" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M154 134V522" fill="none" stroke="#e3eaf7" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M174 134V522" fill="none" stroke="#e3eaf7" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M194 134V522" fill="none" stroke="#e3eaf7" stroke-width="2.5" stroke-linejoin="round" />
+<text x="194" y="116" class="sm" fill="#536078" text-anchor="middle">C91</text>
+<path d="M214 134V522" fill="none" stroke="#e3eaf7" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M234 134V522" fill="none" stroke="#e3eaf7" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M254 134V522" fill="none" stroke="#e3eaf7" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M274 134V522" fill="none" stroke="#e3eaf7" stroke-width="2.5" stroke-linejoin="round" />
+<text x="274" y="116" class="sm" fill="#536078" text-anchor="middle">C95</text>
+<path d="M294 134V522" fill="none" stroke="#e3eaf7" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M314 134V522" fill="none" stroke="#e3eaf7" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M334 134V522" fill="none" stroke="#e3eaf7" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M354 134V522" fill="none" stroke="#e3eaf7" stroke-width="2.5" stroke-linejoin="round" />
+<text x="354" y="116" class="sm" fill="#536078" text-anchor="middle">C99</text>
+<path d="M374 134V522" fill="none" stroke="#e3eaf7" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M394 134V522" fill="none" stroke="#e3eaf7" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M414 134V522" fill="none" stroke="#e3eaf7" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M434 134V522" fill="none" stroke="#e3eaf7" stroke-width="2.5" stroke-linejoin="round" />
+<text x="434" y="116" class="sm" fill="#536078" text-anchor="middle">C103</text>
+<path d="M454 134V522" fill="none" stroke="#e3eaf7" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M474 134V522" fill="none" stroke="#e3eaf7" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M494 134V522" fill="none" stroke="#e3eaf7" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M514 134V522" fill="none" stroke="#e3eaf7" stroke-width="2.5" stroke-linejoin="round" />
+<text x="514" y="116" class="sm" fill="#536078" text-anchor="middle">C107</text>
+<path d="M534 134V522" fill="none" stroke="#e3eaf7" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M554 134V522" fill="none" stroke="#e3eaf7" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M574 134V522" fill="none" stroke="#e3eaf7" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M594 134V522" fill="none" stroke="#e3eaf7" stroke-width="2.5" stroke-linejoin="round" />
+<text x="594" y="116" class="sm" fill="#536078" text-anchor="middle">C111</text>
+<path d="M614 134V522" fill="none" stroke="#e3eaf7" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M80 148H628" fill="none" stroke="#e3eaf7" stroke-width="2.5" stroke-linejoin="round" />
+<text x="68" y="153" class="sm" fill="#536078" text-anchor="end">R42</text>
+<path d="M80 168H628" fill="none" stroke="#e3eaf7" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M80 188H628" fill="none" stroke="#e3eaf7" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M80 208H628" fill="none" stroke="#e3eaf7" stroke-width="2.5" stroke-linejoin="round" />
+<text x="68" y="213" class="sm" fill="#536078" text-anchor="end">R45</text>
+<path d="M80 228H628" fill="none" stroke="#e3eaf7" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M80 248H628" fill="none" stroke="#e3eaf7" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M80 268H628" fill="none" stroke="#e3eaf7" stroke-width="2.5" stroke-linejoin="round" />
+<text x="68" y="273" class="sm" fill="#536078" text-anchor="end">R48</text>
+<path d="M80 288H628" fill="none" stroke="#e3eaf7" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M80 308H628" fill="none" stroke="#e3eaf7" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M80 328H628" fill="none" stroke="#e3eaf7" stroke-width="2.5" stroke-linejoin="round" />
+<text x="68" y="333" class="sm" fill="#536078" text-anchor="end">R51</text>
+<path d="M80 348H628" fill="none" stroke="#e3eaf7" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M80 368H628" fill="none" stroke="#e3eaf7" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M80 388H628" fill="none" stroke="#e3eaf7" stroke-width="2.5" stroke-linejoin="round" />
+<text x="68" y="393" class="sm" fill="#536078" text-anchor="end">R54</text>
+<path d="M80 408H628" fill="none" stroke="#e3eaf7" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M80 428H628" fill="none" stroke="#e3eaf7" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M80 448H628" fill="none" stroke="#e3eaf7" stroke-width="2.5" stroke-linejoin="round" />
+<text x="68" y="453" class="sm" fill="#536078" text-anchor="end">R57</text>
+<path d="M80 468H628" fill="none" stroke="#e3eaf7" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M80 488H628" fill="none" stroke="#e3eaf7" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M80 508H628" fill="none" stroke="#e3eaf7" stroke-width="2.5" stroke-linejoin="round" />
+<text x="68" y="513" class="sm" fill="#536078" text-anchor="end">R60</text>
+<path d="M234 168L414 168" fill="none" stroke="#2150dc" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M414 168 Q264 89 114 168" fill="none" stroke="#c85615" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M114 168L214 268" fill="none" stroke="#2150dc" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M214 268L234 268" fill="none" stroke="#2150dc" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M234 268L174 248" fill="none" stroke="#2150dc" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M174 248L174 208" fill="none" stroke="#2150dc" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M174 208L154 268" fill="none" stroke="#2150dc" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M154 268L274 368" fill="none" stroke="#2150dc" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M274 368L494 468" fill="none" stroke="#2150dc" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M494 468L594 508" fill="none" stroke="#2150dc" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M594 508L454 488" fill="none" stroke="#2150dc" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M454 488L274 388" fill="none" stroke="#2150dc" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M274 388L214 388" fill="none" stroke="#2150dc" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M214 388L234 428" fill="none" stroke="#2150dc" stroke-width="2.5" stroke-linejoin="round" />
+<circle cx="214" cy="268" r="5" fill="#2150dc" stroke="white"><title>R48C92[1][A] n12466_s0/I1 • 1.208 ns</title></circle>
+<circle cx="214" cy="268" r="5" fill="#2150dc" stroke="white"><title>R48C92[1][B] n12467_s0/CIN • 0.000 ns</title></circle>
+<circle cx="214" cy="268" r="5" fill="#2150dc" stroke="white"><title>R48C92[2][A] n12468_s0/CIN • 0.000 ns</title></circle>
+<circle cx="214" cy="268" r="5" fill="#2150dc" stroke="white"><title>R48C92[2][B] n12469_s0/CIN • 0.000 ns</title></circle>
+<circle cx="234" cy="268" r="5" fill="#2150dc" stroke="white"><title>R48C93[0][A] n12470_s0/CIN • 0.000 ns</title></circle>
+<circle cx="234" cy="268" r="5" fill="#2150dc" stroke="white"><title>R48C93[0][B] n12471_s0/CIN • 0.000 ns</title></circle>
+<circle cx="234" cy="268" r="5" fill="#2150dc" stroke="white"><title>R48C93[1][A] n12472_s0/CIN • 0.000 ns</title></circle>
+<circle cx="234" cy="268" r="5" fill="#2150dc" stroke="white"><title>R48C93[1][B] n12473_s0/CIN • 0.000 ns</title></circle>
+<circle cx="234" cy="268" r="5" fill="#2150dc" stroke="white"><title>R48C93[2][A] n12474_s0/CIN • 0.000 ns</title></circle>
+<circle cx="174" cy="248" r="5" fill="#2150dc" stroke="white"><title>R47C90[3][B] g_mem_queues[0].u_head/pull_s6/I2 • 0.836 ns</title></circle>
+<circle cx="174" cy="208" r="5" fill="#2150dc" stroke="white"><title>R45C90[3][A] g_mem_queues[0].u_head/pull_s3/I1 • 0.558 ns</title></circle>
+<circle cx="154" cy="268" r="5" fill="#2150dc" stroke="white"><title>R48C89[3][B] u_store/get_s3/I0 • 0.570 ns</title></circle>
+<circle cx="494" cy="468" r="5" fill="#2150dc" stroke="white"><title>R58C106[2][B] source_1_s4/I0 • 1.120 ns</title></circle>
+<circle cx="454" cy="488" r="5" fill="#2150dc" stroke="white"><title>R59C104[3][B] n12307_s4/I2 • 0.647 ns</title></circle>
+<circle cx="274" cy="388" r="5" fill="#2150dc" stroke="white"><title>R54C95[0][B] n12305_s4/I1 • 1.063 ns</title></circle>
+<circle cx="214" cy="388" r="5" fill="#2150dc" stroke="white"><title>R54C92[0][A] n12305_s1/I1 • 0.378 ns</title></circle>
+<circle cx="214" cy="388" r="5" fill="#2150dc" stroke="white"><title>R54C92[3][A] n12306_s3/I2 • 0.005 ns</title></circle>
+<circle cx="214" cy="388" r="5" fill="#2150dc" stroke="white"><title>R54C92[3][B] tail_5_s3/I3 • 0.014 ns</title></circle>
+<circle cx="234" cy="168" r="15" fill="#101c35" stroke="white" stroke-width="2"><title>R43C93[2][B] g_mem_queues[1].u_head/due_0_s0/Q</title></circle>
+<text x="234" y="174" class="code" fill="white" text-anchor="middle">1</text>
+<circle cx="414" cy="168" r="15" fill="#101c35" stroke="white" stroke-width="2"><title>R43C102[2][B] mg_0_s3/I1</title></circle>
+<text x="414" y="174" class="code" fill="white" text-anchor="middle">2</text>
+<circle cx="114" cy="168" r="15" fill="#b95014" stroke="white" stroke-width="2"><title>R43C87[3][B] me_16_s7/I2</title></circle>
+<text x="114" y="174" class="code" fill="white" text-anchor="middle">3</text>
+<circle cx="274" cy="368" r="15" fill="#087667" stroke="white" stroke-width="2"><title>R53C95[0][A] u_store/get_s1/I1</title></circle>
+<text x="274" y="374" class="code" fill="white" text-anchor="middle">4</text>
+<circle cx="594" cy="508" r="15" fill="#087667" stroke="white" stroke-width="2"><title>R60C111[3][B] u_store/u_dates/reserve_at_12_s4/I3</title></circle>
+<text x="594" y="514" class="code" fill="white" text-anchor="middle">5</text>
+<circle cx="234" cy="428" r="15" fill="#087667" stroke="white" stroke-width="2"><title>R56C93[1][A] tail_1_s1/CE</title></circle>
+<text x="234" y="434" class="code" fill="white" text-anchor="middle">6</text>
+<text x="380" y="213" class="body" fill="#a6450f" text-anchor="start">3.352 ns on one net</text>
+<path d="M394 193L361 136" fill="none" stroke="#c85615" stroke-width="2.5" stroke-linejoin="round" />
+<text x="671" y="110" class="sub" fill="#0f172a" text-anchor="start">Six landmarks  /  17 logic levels</text>
+<text x="671" y="153" class="code" fill="#101c35" text-anchor="start">01</text>
+<text x="711" y="153" class="body" fill="#0f172a" text-anchor="start">MEM 1 head due register, Q</text>
+<text x="711" y="175" class="sm" fill="#536078" text-anchor="start">R43C93[2][B]   6.284 ns arrival</text>
+<text x="671" y="210" class="code" fill="#101c35" text-anchor="start">02</text>
+<text x="711" y="210" class="body" fill="#0f172a" text-anchor="start">Read priority select, mg</text>
+<text x="711" y="232" class="sm" fill="#536078" text-anchor="start">R43C102[2][B]   6.887 ns arrival</text>
+<text x="671" y="267" class="code" fill="#b95014" text-anchor="start">03</text>
+<text x="711" y="267" class="body" fill="#0f172a" text-anchor="start">Selected event, me</text>
+<text x="711" y="289" class="sm" fill="#536078" text-anchor="start">R43C87[3][B]   10.759 ns arrival</text>
+<text x="671" y="324" class="code" fill="#087667" text-anchor="start">04</text>
+<text x="711" y="324" class="body" fill="#0f172a" text-anchor="start">Stream store, get</text>
+<text x="711" y="346" class="sm" fill="#536078" text-anchor="start">R53C95[0][A]   17.484 ns arrival</text>
+<text x="671" y="381" class="code" fill="#087667" text-anchor="start">05</text>
+<text x="711" y="381" class="body" fill="#0f172a" text-anchor="start">Calendar, reserve_at_12</text>
+<text x="711" y="403" class="sm" fill="#536078" text-anchor="start">R60C111[3][B]   20.341 ns arrival</text>
+<text x="671" y="438" class="code" fill="#087667" text-anchor="start">06</text>
+<text x="711" y="438" class="body" fill="#0f172a" text-anchor="start">Tail counter, CE</text>
+<text x="711" y="460" class="sm" fill="#536078" text-anchor="start">R56C93[1][A]   25.479 ns arrival</text>
+<rect x="670" y="483" width="418" height="77" rx="9" fill="#101c35" stroke="none" />
+<text x="688" y="514" class="sub" fill="white" text-anchor="start">25.671 − 25.479 = +0.192 ns</text>
+<text x="688" y="541" class="sm" fill="#d8e3fb" text-anchor="start">Required − arrival = setup slack</text>
+<rect x="32" y="591" width="668" height="16" rx="0" fill="#2150dc" stroke="none" />
+<rect x="700" y="591" width="369" height="16" rx="0" fill="#087667" stroke="none" />
+<rect x="1069" y="591" width="19" height="16" rx="0" fill="#101c35" stroke="none" />
+<text x="32" y="638" class="sub" fill="#2150dc" text-anchor="start">12.358 ns route  /  63.24%</text>
+<text x="453" y="638" class="sub" fill="#087667" text-anchor="start">6.838 ns cell  /  34.99%</text>
+<text x="1088" y="638" class="body" fill="#101c35" text-anchor="end">0.344 ns clock-to-Q</text>
+<text x="32" y="670" class="sm" fill="#536078" text-anchor="start">Sites in timing order. Segments show connectivity only. The bar excludes launch clock insertion.</text>
+</svg>
