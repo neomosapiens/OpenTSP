@@ -1,6 +1,7 @@
 // The page: it holds a program and its data sheet, asks the simulator to check and run them, shows any cycle of the run on
 // the chip, and lists results, problems and the schedule.
 import { Chip } from './chip.js';
+import { bindCheckpoint } from './checkpoint.js';
 import { ComparePanel } from './compare.js';
 import { Editor } from './editor.js';
 import { Causes, Forms, general, mistake, spoken } from './explain.js';
@@ -75,6 +76,8 @@ let kept = { source: '', data: '', weights: null };
 let weights = null;
 /** The story of the whole-model example, or null, and whether it goes on by itself. */
 let story = null;
+// Reuse the verified package across restarts, never the reader's KV cache.
+let checkpoint = null;
 let telling = false;
 /** Counts the times the story was set going, so that an earlier one knows that it is over. */
 let tellings = 0;
@@ -869,7 +872,17 @@ async function open(kind, ...parts) {
   return summary;
 }
 
-async function loadExample(id, still = false) {
+function modelNotice(message, retry = false) {
+  const open = local => act(() => arrive(loadExample('tinystories', false, local)))();
+  const input = el('input', { type: 'file', multiple: true, accept: '.safetensors,.json', hidden: true });
+  input.onchange = () => input.files.length && open(input.files);
+  const card = el('a', { href: 'https://huggingface.co/calum/tinystories-gpt2-3M', target: '_blank', rel: 'noreferrer' }, 'research use only');
+  notify(message + ' ', card, '. ',
+    ...(retry ? [el('button', { class: 'link', onclick: () => open() }, 'Retry'), ' · '] : []),
+    el('button', { class: 'link', onclick: () => input.click() }, 'Use local model.safetensors and vocab.json'), input);
+}
+
+async function loadExample(id, still = false, local = null) {
   const mine = ++arrival;
   const x = catalogue.find(e => e.id === id);
   if (!x) throw new Error('There is no such example.');
@@ -879,6 +892,24 @@ async function loadExample(id, still = false) {
     const [bytes, host] = await Promise.all([x.weights, x.story].map(async f => gunzip(await files.bytes(`examples/${f}`))));
     project.weights = { name: x.weights.replace(/\.gz$/, ''), bytes };
     project.story = new Story(JSON.parse(new TextDecoder().decode(host)), project.data);
+  } else if (x.story) {
+    if (mine !== arrival) return;
+    if (!checkpoint) {
+      $('example').value = id;
+      modelNotice(local ? 'Checking local TinyStories files ·' : 'Loading TinyStories from Hugging Face (15.5 MB) ·');
+      try {
+        const loaded = await bindCheckpoint(await gunzip(await files.bytes('examples/' + x.story)), local);
+        if (mine !== arrival) return;
+        checkpoint = loaded;
+      } catch (e) {
+        if (mine !== arrival) return;
+        $('example').value = example?.id ?? '';
+        modelNotice('TinyStories could not load. ' + e.message + ' ·', true);
+        throw new Stopped('model not loaded');
+      }
+    }
+    project.weights = { name: 'tinystories.safetensors', bytes: checkpoint.bytes };
+    project.story = new Story(checkpoint.host, project.data);
   }
   if (x.lesson) {
     const [solved, check] = await Promise.all([x.solution, x.check].map(f => text(`examples/${f}`)));
@@ -1014,6 +1045,7 @@ async function openAddress() {
 
 /** The text so far, and the likeliest tokens the last word was chosen from. */
 function showStory() {
+  $('try-story').hidden = !!story || !catalogue.some(x => x.story);
   $('story').hidden = $('open-story').hidden = $('tell').hidden = !story;
   document.body.classList.toggle('told', story !== null);
   if (!story && panels.current === 'story') panels.open(null);
@@ -1307,13 +1339,18 @@ try {
     ),
   );
   const go = act(id => (clearAddress(), arrive(loadExample(id))));
+  $('try-story').onclick = () => go('tinystories');
   const taught = catalogue.filter(x => x.lesson).map(x => Object.assign(x.lesson, { id: x.id }));
   lessons = new Lessons(taught, { go, read: () => editors.program.value, write: rewrite });
   $('learn').hidden = !taught.length;
   $('module').textContent = `a ${(wasm.byteLength / 1e6).toFixed(1)} MB simulator`;
   sim = ready;
   try {
-    if (!(await openAddress())) await loadExample(catalogue[0].id);
+    if (location.hash === '#example=tinystories' && catalogue.some(x => x.story && !x.weights)) {
+      // Keep the editor and other examples usable while the optional download is in flight.
+      await loadExample(catalogue[0].id);
+      act(() => arrive(openAddress()))();
+    } else if (!(await openAddress())) await loadExample(catalogue[0].id);
   } catch (e) {
     await loadExample(catalogue[0].id);
     notify(`${e.message} The first example is shown instead.`);

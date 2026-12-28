@@ -80,6 +80,9 @@ header [aria-expanded=true] { background: #fff; color: #000; }
 .logo { display: block; width: auto; height: 26px; }
 .pick { margin-inline-end: auto; }
 .pick select { field-sizing: content; max-width: 100%; font-weight: 500; }
+#try-story { color: var(--east-text); font-weight: 600; background-color: #0071e32b; }
+#try-story:hover { background-color: #0071e348; }
+#notice a { color: var(--east-text); }
 .actions { display: flex; gap: 8px; }
 #run, #run:hover { box-shadow: none; min-width: 76px; }
 #save { position: relative; }
@@ -401,6 +404,7 @@ main {
   header > * { flex: none; }
   .pick { flex: none; width: 184px; margin: 0; }
   #run { order: -1; }
+  #try-story, #open-story { order: -1; }
   .brand { order: -2; }
   main { grid-template: "notice" auto "scene" minmax(0, 1fr) "foot" auto "book" 30vh "dock" auto / minmax(0, 1fr); }
   #book { gap: 8px; margin-bottom: 10px; }
