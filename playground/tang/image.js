@@ -154,3 +154,13 @@ export async function matchesBoard(reference, ids, total, kv) {
   const outputs = await sha256(new TextEncoder().encode(JSON.stringify(ids)));
   return { digest, match: digest === reference.kv_sha256 && total === reference.cycles && outputs === reference.ids_sha256 };
 }
+
+// Both views accept the same prompts. With a bare linked image there is no BPE.
+export function inputsFor(tokenizer, text) {
+  const ids = tokenizer ? tokenizer.encode(text) : text.trim().split(/[\s,]+/).map(s => /^\d+$/.test(s) ? Number(s) : NaN);
+  if (!ids.length || ids.some(n => !Number.isInteger(n) || n < 0 || n >= 50257)) {
+    throw new Error('Enter at least one valid input. Token IDs range from 0 to 50256.');
+  }
+  if (ids.length > 256) throw new Error('The opening has ' + ids.length + ' tokens. The image accepts up to 256.');
+  return ids;
+}

@@ -120,7 +120,7 @@ pre { background: #090b10; padding: 12px; color: #bcceef; font: 12px/1.7 var(--m
   .brand img { width: 98px; }
   .top, .notes { grid-template-columns: minmax(0,1fr); }
   .top { gap: 12px; }
-  nav { gap: 5px; }
+  nav { gap: 5px; flex-wrap: wrap; justify-content: flex-end; padding: 5px 0; }
   nav a { font-size: 12px; padding: 8px 10px; }
   section { border-radius: 19px; }
   h1 { font-size: 30px; }

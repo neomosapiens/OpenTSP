@@ -76,6 +76,7 @@ let kept = { source: '', data: '', weights: null };
 let weights = null;
 /** The story of the whole-model example, or null, and whether it goes on by itself. */
 let story = null;
+let tang = null; // linked TSPC program, sharing this chip and its cycle controls
 // Reuse the verified package across restarts, never the reader's KV cache.
 let checkpoint = null;
 let telling = false;
@@ -316,6 +317,7 @@ function showTrouble() {
 
 async function run() {
   if (!sim) return;
+  const writing = telling ? story : null;
   // what was chosen just before is meant, so wait until it is here
   while (loading) {
     try {
@@ -324,6 +326,10 @@ async function run() {
       return; // the choice has reported it
     }
   }
+  // The previous story may have queued its next word during a switch.
+  // Its request belongs to that story, never to a new binary or editor.
+  if (writing && writing !== story) return;
+  if (tang) return tang.start();
   clearTimeout(typing);
   // while the story goes on, the last run stays in view until the next one is there
   if (!telling) {
@@ -355,10 +361,10 @@ async function run() {
 }
 
 /** Add a run to what this tab has simulated. */
-function count({ summary, ms }) {
+function count({ summary, ms }, runs = 1) {
   const cycles = (summary.last_cycle ?? -1) + 1;
   done.cycles += cycles;
-  done.runs++;
+  done.runs += runs;
   // a run of less than a millisecond is too short to time
   if (ms >= 1) done.fastest = Math.max(done.fastest, cycles / ms);
   $('total').textContent = plural(done.cycles, 'cycle');
@@ -427,7 +433,9 @@ function outdated() {
 function showProfile(machine) {
   const c = JSON.parse(machine.config);
   const { vlanes, superlanes, registers, queues } = machine;
-  const { slices, words_per_slice: words } = c.sram;
+  const { words_per_slice: words } = c.sram;
+  // Slice IDs are sparse on a reduced profile. Count the implemented MEM queues.
+  const slices = queues.filter(q => q.unit.startsWith('MEM')).length;
   const bytes = slices * words * vlanes;
   const memory = bytes < 1 << 20 ? `${n(bytes >> 10)} KiB` : `${n(Math.round(bytes / (1 << 20)))} MiB`;
   const planes = 2 * c.mxm.planes_per_hemisphere;
@@ -444,7 +452,7 @@ function showProfile(machine) {
     'Matrix unit': `${planes} planes of ${c.mxm.rows} rows of i8, or ${c.mxm.f16_rows} rows of f16 on a pair of planes`,
     'Vector unit': `${alus} ALUs, each on all lanes`,
     'Instruction queues': `${queues.length}, each ${n(c.icu.iq_depth)} deep`,
-    'Chip-to-chip links': `${c.c2c.links}, looped back here`,
+    'Chip-to-chip links': machine.profile === 'tang138k' ? 'Disconnected on this prototype' : `${c.c2c.links}, looped back here`,
     Latency: `memory ${cycles('mem')}, vector ALU ${cycles('vxm')}, matrix product ${cycles('mxm_abc')}, switch ${cycles('sxm')}`,
   };
   $('profile').querySelector('table').replaceChildren(...Object.entries(rows).map(([k, v]) => el('tr', {}, el('td', {}, k), el('td', {}, v))));
@@ -480,7 +488,7 @@ function forget() {
 }
 const CONTROLS = ['back', 'play', 'next', 'cycle', 'scrub', 'speed', 'values'];
 
-function showRun(summary, tables, named) {
+function showRun(summary, tables, named, at) {
   recording = new Recording(summary, tables);
   recording.stages = named.length ? new Stages(named, recording.last, recording.exec.cycle) : null;
   picked = chip.picked = null;
@@ -499,9 +507,10 @@ function showRun(summary, tables, named) {
   showStages();
   usage.show(recording);
   memory.show(recording);
-  comparison.show(recording, { title: called(), file: title, example, ...request() });
+  if (!tang) comparison.show(recording, { title: called(), file: title, example, ...request() });
   $('scrub').max = $('cycle').max = recording.last;
   $('of').textContent = `of ${n(recording.last)}`;
+  if (tang) return goto(tang.attach(recording, colors, at));
   // a problem is shown where it happens; a run without one plays
   const [first] = summary.recording.diagnostics;
   goto(first ? first.cycle : 0);
@@ -604,6 +613,7 @@ function showStage() {
 
 /** To the cycle a reader asks for. A story that is being written stops, its word in progress too: it would take the run away. */
 const jump = t => {
+  if (tang) tang.hold();
   if (telling || (story && running)) stop();
   pause();
   follow(true);
@@ -645,7 +655,10 @@ function play() {
   if (!recording) return;
   // the run before this one may still play
   cancelAnimationFrame(playing);
-  if (cycle >= recording.last) goto(0);
+  if (cycle >= recording.last) {
+    if (tang?.hasNext) return tang.move(1, 0, true);
+    goto(0);
+  }
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let at = cycle;
   let then = performance.now();
@@ -657,7 +670,9 @@ function play() {
     then = time;
     if (at >= recording.last) {
       pause();
-      return goto(recording.last);
+      goto(recording.last);
+      if (tang?.hasNext) tang.move(1, 0, true);
+      return;
     }
     playing = requestAnimationFrame(step);
     const whole = Math.floor(at);
@@ -689,7 +704,7 @@ const quick = () => playing && (telling || (Number($('speed').value) || recordin
 
 /** Light up the lines of the program that execute, and keep them in view. */
 function showRunning() {
-  if (!fresh || !recording) return;
+  if (!fresh || !recording || tang) return;
   const { exec } = recording;
   const linesOf = list => new Map(list.filter(i => exec.line[i] !== NONE).map(i => [exec.line[i], colors.get(exec.queue[i])]));
   const now = linesOf(recording.executing(cycle));
@@ -701,8 +716,9 @@ function showRunning() {
 function showNow() {
   // a fast run is shown as samples that can be read, not as a blur, and rather in a cycle in which something executes
   const since = performance.now() - lit;
-  if (quick() && (since < 320 || (since < 900 && !recording.executing(cycle).length))) return;
+  if (!tang && quick() && (since < 320 || (since < 900 && !recording.executing(cycle).length))) return;
   lit = performance.now();
+  const activity = tang?.frame(cycle) ?? [];
   const { exec, texts, queueName } = recording;
   const list = recording.executing(cycle);
   const busy = new Set(list.map(i => exec.queue[i]));
@@ -717,11 +733,12 @@ function showNow() {
         'li',
         { style: `--unit: ${colors.get(exec.queue[i]) ?? 'inherit'}` },
         linked ? el('button', { class: 'link', title: `line ${line}`, onclick: () => showLine('program', line) }, ...words) : words,
-        line === NONE && colors.has(exec.queue[i]) ? el('small', { title: 'A queue fetched this instruction from memory during the run. The text of the program does not have it.' }, ' fetched from memory') : null,
+        !tang && line === NONE && colors.has(exec.queue[i]) ? el('small', { title: 'A queue fetched this instruction from memory during the run. The text of the program does not have it.' }, ' fetched from memory') : null,
       );
     }),
     ...waits.map(([q, why]) => el('li', { class: 'quiet' }, el('b', {}, queueName.get(q)), `waits (${why})`)),
-    ...(list.length + waits.length ? [] : [el('li', { class: 'quiet' }, 'No instruction executes.')]),
+    ...activity.map(text => el('li', { class: 'quiet' }, text)),
+    ...(list.length + waits.length + activity.length ? [] : [el('li', { class: 'quiet' }, 'No instruction executes.')]),
   );
 }
 
@@ -731,7 +748,7 @@ const nameOf = v => `${'EW'[v.row]}:${v.stream}`;
 function showValues() {
   const here = [...recording.flowing(cycle), ...recording.written(cycle)];
   // while the run plays the list would change under the pointer, and nobody can read it
-  if (playing) $('values').replaceChildren(el('option', { value: '' }, 'pause to choose'));
+  if (playing || tang?.live) $('values').replaceChildren(el('option', { value: '' }, 'pause to choose'));
   else {
     here.sort((a, b) => a.row - b.row || a.stream - b.stream || b.gap - a.gap);
     $('values').replaceChildren(
@@ -821,6 +838,10 @@ function load(project, name) {
   project = { ...project, source: unix(project.source), data: unix(project.data) };
   if (project.source.length + project.data.length > TEXT_LARGEST) throw new Error('This is too large for the editors.');
   const before = { ...request(), example, title, story, lesson: lessons.current };
+  if (tang) {
+    tang.dispose();
+    tang = null;
+  }
   // a lesson keeps the program that was made of it
   const lost = !same(kept, lessons.current ? { ...before, source: kept.source } : before);
   clearTimeout(typing);
@@ -843,7 +864,10 @@ function load(project, name) {
   showProblems([]);
   $('pane-results').replaceChildren(el('p', { class: 'quiet' }, 'Run the program to see its results.'));
   status(...READY);
-  check();
+  if (project.tang) {
+    tang = project.tang;
+    tang.open();
+  } else check();
   $('notice').hidden = true;
   if (!lost) return;
   const back = () => {
@@ -884,6 +908,27 @@ function modelNotice(message, retry = false) {
 
 async function loadExample(id, still = false, local = null) {
   const mine = ++arrival;
+  if (id === 'tinystories-8m' && !globalThis.OPENTSP_FILES) {
+    const { TangPlayground } = await import('../tang/playground.js');
+    if (mine !== arrival) return;
+    const board = await TangPlayground.load({
+      files, sim, status, pause, play, goto, jump,
+      clear(machine) {
+        forget();
+        showMachine(machine);
+        select($('tab-results'));
+      },
+      present: (s, tables, at) => showRun(s, tables, [], at),
+      count: (cycles, launches) => count({ summary: { last_cycle: cycles - 1 } }, launches),
+    });
+    if (mine !== arrival) return;
+    panels.open(null);
+    load({ source: '', data: '', tang: board }, id);
+    example = { id, ...kept };
+    $('example').value = id;
+    history.replaceState(null, '', '#example=' + id);
+    return;
+  }
   const x = catalogue.find(e => e.id === id);
   if (!x) throw new Error('There is no such example.');
   const [source, other] = await Promise.all([text(`examples/${x.source}`), files.bytes(`examples/${x.data ?? x.case}`)]);
@@ -1177,12 +1222,13 @@ editors.data.online = line => editors.data.reveal(line, true);
 
 for (const list of document.querySelectorAll('[role=tablist]')) {
   const tabs = [...list.querySelectorAll('[role=tab]')];
-  tabs.forEach((t, k) => {
+  tabs.forEach(t => {
     t.addEventListener('click', () => select(t));
     t.addEventListener('keydown', e => {
       const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
       if (!step) return;
-      const other = tabs[(k + step + tabs.length) % tabs.length];
+      const visible = tabs.filter(tab => !tab.hidden);
+      const other = visible[(visible.indexOf(t) + step + visible.length) % visible.length];
       other.focus();
       select(other);
     });
@@ -1197,7 +1243,7 @@ $('opening').onsubmit = act(e => {
 });
 $('tell').onclick = act(tell);
 $('play').onclick = () => {
-  if (playing) return jump(cycle);
+  if (playing || tang?.live) return jump(cycle);
   follow(true);
   play();
 };
@@ -1206,8 +1252,13 @@ $('follow').onclick = () => {
   showRunning();
 };
 editors.program.onscroll = () => follow(false);
-$('back').onclick = () => jump(cycle - 1);
-$('next').onclick = () => jump(cycle + 1);
+function stepCycle(delta) {
+  if (tang && cycle + delta < 0) return tang.move(-1, 'end');
+  if (tang && cycle + delta > recording.last) return tang.move(1, 0);
+  jump(cycle + delta);
+}
+$('back').onclick = () => stepCycle(-1);
+$('next').onclick = () => stepCycle(1);
 $('scrub').oninput = e => jump(Number(e.target.value));
 $('scrub').onpointermove = e => {
   if (!recording) return;
@@ -1219,7 +1270,7 @@ $('scrub').onpointermove = e => {
 $('scrub').onpointerleave = () => tip(null);
 $('cycle').onchange = e => jump(Math.round(Number(e.target.value)) || 0);
 $('cycle').onblur = () => ($('cycle').value = cycle);
-$('values').onfocus = () => playing && jump(cycle);
+$('values').onfocus = () => (playing || tang?.live) && jump(cycle);
 $('values').onchange = e => {
   const id = Number(e.target.value);
   pick(e.target.value === '' ? null : [...recording.flowing(cycle), ...recording.written(cycle)].find(v => v.value === id));
@@ -1238,7 +1289,7 @@ $('timeline').addEventListener('keydown', e => {
   const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
   if (!step) return;
   e.preventDefault();
-  jump(cycle + step);
+  stepCycle(step);
 });
 timeline.oncycle = jump;
 timeline.onhover = (h, e) => {
@@ -1272,17 +1323,13 @@ chip.onpick = h => {
 
 /** What the Run button does: the story writes on by itself, any other program runs once. */
 function start() {
+  if (tang) return loading ? run() : tang.start();
   if (running || telling) return stop();
   const writes = story && editors.data.value === story.sheet && !story.ended && !story.full;
   return writes ? tell() : run();
 }
 $('run').onclick = start;
 $('example').onchange = act(e => {
-  if (e.target.value === 'tinystories-8m') {
-    e.target.value = example?.id ?? '';
-    location.assign('tang/');
-    return;
-  }
   clearAddress();
   return arrive(loadExample(e.target.value));
 });
@@ -1321,6 +1368,9 @@ document.addEventListener(
     $('drop').hidden = true;
     if (!carriesFiles(e)) return;
     e.preventDefault();
+    if (tang && [...e.dataTransfer.files].some(f => /^(image.bin|tokenizer.json|pytorch_model.bin)$/.test(f.name))) {
+      return tang.choose(e.dataTransfer.files);
+    }
     return arrive(openFiles(e.dataTransfer.files));
   }),
 );
@@ -1347,10 +1397,9 @@ try {
   $('try-story').onclick = () => go('tinystories');
   if (!globalThis.OPENTSP_FILES) {
     $('try-tang').hidden = false;
-    $('try-tang').onclick = () => location.assign('tang/');
+    $('try-tang').onclick = () => go('tinystories-8m');
     $('example').append(el('optgroup', { label: 'FPGA binary' },
       el('option', { value: 'tinystories-8m' }, 'TinyStories-8M · TSPC on Tang')));
-    if (location.hash === '#example=tinystories-8m') location.replace('tang/');
   }
   const taught = catalogue.filter(x => x.lesson).map(x => Object.assign(x.lesson, { id: x.id }));
   lessons = new Lessons(taught, { go, read: () => editors.program.value, write: rewrite });

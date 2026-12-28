@@ -6,16 +6,16 @@ const groups = [
   ['MXM W', 104, 6], ['SXM W', 116, 14], ['MEM W', 0, 12], ['VXM', 88, 16],
   ['MEM E', 44, 12], ['SXM E', 130, 14], ['MXM E', 110, 6],
 ];
-const boundaries = [0, 19, 35, 51, 67, 83, 99, 115, 130, 158];
-const labels = ['Layer 1', 'Layer 2', 'Layer 3', 'Layer 4', 'Layer 5', 'Layer 6', 'Layer 7', 'Layer 8', 'LM head + ID'];
-const role = { matvec: 'Matrix projection', update: 'Cache update', dotrows: 'Attention scores', dotcols: 'Weighted values',
+export const boundaries = [0, 19, 35, 51, 67, 83, 99, 115, 130, 158];
+export const labels = ['Layer 1', 'Layer 2', 'Layer 3', 'Layer 4', 'Layer 5', 'Layer 6', 'Layer 7', 'Layer 8', 'LM head + ID'];
+export const role = { matvec: 'Matrix projection', update: 'Cache update', dotrows: 'Attention scores', dotcols: 'Weighted values',
   vector: 'Vector operations', rank: 'Running maximum', contract: 'Vocabulary projection', index: 'Return token ID' };
 
-export function directory(spec, code) {
+export function directory(spec, code, boot = false) {
   const base = spec.bytes - code.length;
   const data = new DataView(code.buffer, code.byteOffset, code.length);
   const word = at => data.getUint32(at - base, true);
-  const list = 32 * word(spec.bytes - 32 + 8);
+  const list = 32 * word(spec.bytes - 32 + (boot ? 0 : 8));
   const stages = [];
   for (let at = list; word(at); at += 4) {
     const address = word(at) & 0x1ffffff;
@@ -28,9 +28,9 @@ export function directory(spec, code) {
       queues.set(q, Array.from({ length }, (_, k) => word(p + 4 * k)));
       p += 4 * length;
     }
-    stages.push({ address, queues, name: spec.roles[stages.length] + stages.length });
+    stages.push({ address, queues, name: boot ? 'Boot' : spec.roles[stages.length] + stages.length });
   }
-  if (stages.length !== spec.roles.length) throw new Error('Unexpected launch count.');
+  if (stages.length !== (boot ? 1 : spec.roles.length)) throw new Error('Unexpected launch count.');
   return stages;
 }
 
