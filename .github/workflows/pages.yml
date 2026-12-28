@@ -93,7 +93,10 @@ jobs:
           fi
           gh api "$repo/pages" --jq 'select(.build_type == "legacy" and .source.branch == "gh-pages" and .source.path == "/") | .html_url' | grep -q '^https://'
           test "$(cat site/revision.txt)" = "$GITHUB_SHA"
-          rsync -a --delete --exclude=/.git --exclude=/.github --exclude=/CNAME site/ published/
+          # Checkout and download can assign the same mtime to different files of equal size.
+          # This includes revision.txt on every main push.
+          rsync -a --checksum --delete --exclude=/.git --exclude=/.github --exclude=/CNAME site/ published/
+          cmp site/revision.txt published/revision.txt
           cd published
           touch .nojekyll
           git add -A
