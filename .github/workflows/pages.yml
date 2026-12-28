@@ -17,6 +17,7 @@ jobs:
       RUSTUP_TOOLCHAIN: 1.94.0
       OPENBLAS_NUM_THREADS: '1'
       OPENTSP_WEB: target/site/playground
+      OPENTSP_TANG8M: target/tang8m
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -39,6 +40,7 @@ jobs:
         run: |
           export PYTHONPATH="$PWD/opentsp-sw-toolchain/python:$PWD/opentsp-vllm/src:$PWD/opentsp-arch-spec/reference"
           python opentsp-web/tinystories_online.py --download
+          python opentsp-web/tang8m.py --download
           python opentsp-site/build.py --tinystories-online target/tinystories-online
           cargo build --locked --release -p tsp-iss
           git diff --exit-code -- Cargo.lock
@@ -48,8 +50,10 @@ jobs:
         run: |
           node --test opentsp-site/tests/site.test.mjs
           node --test opentsp-web/tests/story.test.mjs
+          node --test opentsp-web/tests/tang.test.mjs
           node --test --test-name-pattern 'the first example runs|TinyStories|writes a story|begins the story|every example runs|the die is drawn|a file with the line ends' opentsp-web/tests/page.test.mjs
           test -s "$OPENTSP_WEB/examples/tinystories.layout.gz"
+          test -s "$OPENTSP_WEB/tang/tspc.code.gz"
           test -z "$(find target/site \( -name '*.safetensors*' -o -name '*.bin' -o -name 'tinystories.json.gz' -o -type l \) -print -quit)"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

@@ -10,6 +10,9 @@
 //! | [`RUN`] | request JSON, weight packages | summary, output, input, tables |
 //! | [`OPEN`] | `{"kind": "object" \| "weights" \| "case"}`, then the files | summary with `source` and `data` |
 //! | [`OBJECT`] | request JSON | summary, output (the `.elf`) |
+//! | [`TANG_IMAGE`] | KV observation interval in vectors, linked `image.bin` | boot summary and IQ directory |
+//! | [`TANG_TOKEN`] | input ID and prediction flag | next ID, counters per launch |
+//! | [`TANG_CACHE`] | {} | summary, output (raw KV bytes) |
 //!
 //! The request is `{"source", "data", "config"?, "max_cycles"?, "trace"?}`. The module is built to abort on panic: a trap
 //! leaves the message in the [`PANIC`] result, and the page starts a new instance.
@@ -26,6 +29,12 @@ pub const RUN: u32 = 1;
 pub const OPEN: u32 = 2;
 /// Assemble into an object file.
 pub const OBJECT: u32 = 3;
+/// Start a fresh indexed-dma-v1 deployment in this instance.
+pub const TANG_IMAGE: u32 = 4;
+/// Run one prefill or decode step on the resident image.
+pub const TANG_TOKEN: u32 = 5;
+/// Export the current KV interval for comparison with the native simulator.
+pub const TANG_CACHE: u32 = 6;
 
 /// Results 0..5 are the tables of [`Table`]; this one is the summary JSON.
 pub const SUMMARY: u32 = 16;
@@ -131,6 +140,8 @@ fn call(op: u32, args: Vec<Vec<u8>>, s: &mut State) -> Result<Value, Problem> {
             s.output = crate::assemble(&r.source, r.config.as_deref())?.object();
             Ok(json!({"ok": true}))
         }
+        TANG_IMAGE | TANG_TOKEN | TANG_CACHE => crate::tang::call(op, &head, args.next(), &mut s.output, progress)
+            .map_err(|e| Problem::new(PROGRAM, None, e)),
         _ => Err(Problem::new(PROGRAM, None, format!("unknown operation {op}"))),
     }
 }

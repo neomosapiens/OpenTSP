@@ -117,6 +117,8 @@ function checkLinks(html, directory, minimumLinks) {
 test('every link leads to a file, a heading or a part of the page', () => {
   checkLinks(html, '.', 50);
   checkLinks(story, 'ai-native', 20);
+  assert.ok(html.includes('href="playground/tang/"'));
+  assert.ok(story.includes('href="../playground/tang/"'));
   assert.equal(html.includes('href="playground/#example=tinystories"'), existsSync(join(site, 'playground/examples/tinystories.layout.gz')));
 });
 

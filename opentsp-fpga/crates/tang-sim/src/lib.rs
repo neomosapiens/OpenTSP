@@ -4,6 +4,7 @@
 //! engine do on the board: restart the chip (SRAM keeps its contents), load the queue images, stream the stage's vectors from DDR
 //! through the ingress FIFO, and write what the chip sends back to DDR. It never computes on the data it moves.
 #![warn(missing_docs)]
+mod image;
 use ots_isa::Code;
 use ots_profile::Profile;
 use serde_json::Value;
@@ -100,15 +101,22 @@ pub struct Fault {
     pub drop_writes: bool,
 }
 
-#[derive(Default)]
-struct Diagnostics(Vec<String>);
+struct Diagnostics<'a> {
+    problems: Vec<String>,
+    counts: &'a mut [u32],
+}
 
-impl Observer for Diagnostics {
+impl Observer for Diagnostics<'_> {
+    fn dispatch(&mut self, _: u64, queue: u16) {
+        if let Some(n) = self.counts.get_mut(queue as usize) {
+            *n += 1;
+        }
+    }
     fn diag(&mut self, c: u64, queue: u16, code: Code) {
-        self.0.push(format!("cycle {c} queue {queue}: {}", code.as_str()));
+        self.problems.push(format!("cycle {c} queue {queue}: {}", code.as_str()));
     }
     fn lint(&mut self, c: u64, queue: u16, code: &'static str) {
-        self.0.push(format!("cycle {c} queue {queue}: {code}"));
+        self.problems.push(format!("cycle {c} queue {queue}: {code}"));
     }
 }
 
@@ -122,6 +130,7 @@ pub struct Board {
     generate: Vec<(String, u64)>,
     cache: Option<(usize, usize)>,
     end_token: u64,
+    dispatches: Vec<u32>,
     /// The longest sequence.
     pub positions: u64,
     /// What has run.
@@ -184,7 +193,7 @@ impl Board {
             stages.insert(name.clone(), stage(s).map_err(|e| format!("stage {name}: {e}"))?);
         }
         let profile = Profile::load_file("tang138k", profile).map_err(|e| e.to_string())?;
-        let mut board = Board {
+        let board = Board {
             chip: Machine::new(&profile, 0, Box::new(NoLinks))?,
             ddr: std::fs::read(package.join("ddr.bin")).map_err(|e| format!("ddr.bin: {e}"))?,
             stages,
@@ -202,14 +211,19 @@ impl Board {
                 None => None,
             },
             end_token: v.get("end_token").map(uint).transpose()?.unwrap_or(50256),
+            dispatches: Vec::new(),
             positions: uint(&v["positions"])?,
             totals: Totals::default(),
             fault: Fault::default(),
         };
-        for (name, layer) in board.boot.clone() {
-            board.run(&name, Counters { layer, ..Counters::default() })?;
+        board.boot()
+    }
+
+    fn boot(mut self) -> Result<Self, Error> {
+        for (name, layer) in self.boot.clone() {
+            self.run(&name, Counters { layer, ..Counters::default() })?;
         }
-        Ok(board)
+        Ok(self)
     }
 
     /// Raw cache in the same byte order and half-open interval as the board.
@@ -224,8 +238,11 @@ impl Board {
     }
 
     fn vector(&self, address: u64) -> Result<&[u8], Error> {
+        if address >= (self.ddr.len() / VECTOR) as u64 {
+            return Err(format!("DDR vector {address} does not exist"));
+        }
         let at = address as usize * VECTOR;
-        self.ddr.get(at..at + VECTOR).ok_or_else(|| format!("DDR vector {address} does not exist"))
+        Ok(&self.ddr[at..at + VECTOR])
     }
 
     /// Run one stage. Returns the vectors the chip sent to the host itself. Any diagnostic or lint is an error.
@@ -247,10 +264,11 @@ impl Board {
         let vectors = events.len() as u64;
         let start = vectors.min(PRIMED);
         self.chip.set_host_script(events, start);
-        let mut seen = Diagnostics::default();
+        self.dispatches.fill(0);
+        let mut seen = Diagnostics { problems: Vec::new(), counts: &mut self.dispatches };
         let end = self.chip.run(MAX_CYCLES, &mut seen).map_err(|e| fail(format!("{e:?}")))?;
-        if let Some(first) = seen.0.first() {
-            return Err(fail(format!("{} diagnostics, first: {first}", seen.0.len())));
+        if let Some(first) = seen.problems.first() {
+            return Err(fail(format!("{} diagnostics, first: {first}", seen.problems.len())));
         }
         if self.chip.host().dma_pending() + self.chip.host().ingress_len() > 0 {
             return Err(fail("vectors are left in the ingress FIFO".into()));

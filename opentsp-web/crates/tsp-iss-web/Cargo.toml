@@ -10,6 +10,7 @@ publish = false
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
+tang-sim = { path = "../../../opentsp-fpga/crates/tang-sim" }
 ots-asm = { path = "../../../opentsp-sw-toolchain/crates/ots-asm" }
 ots-format = { path = "../../../opentsp-sw-toolchain/crates/ots-format" }
 ots-isa = { path = "../../../opentsp-sw-toolchain/crates/ots-isa" }

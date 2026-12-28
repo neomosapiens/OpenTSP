@@ -14,7 +14,7 @@ This builds the site into `target/site` and serves it at <http://127.0.0.1:8080>
 
 ## GitHub Pages
 
-The [published site](https://neomosapiens.github.io/OpenTSP/) includes [TinyStories in the playground](https://neomosapiens.github.io/OpenTSP/playground/#example=tinystories). It runs the eight-layer GPT-2 3M on the WebAssembly simulator. The [FPGA case study](https://neomosapiens.github.io/OpenTSP/ai-native/) uses a separate TinyStories-8M board recording.
+The [published site](https://neomosapiens.github.io/OpenTSP/) includes two interactive models. [TinyStories-8M](https://neomosapiens.github.io/OpenTSP/playground/tang/) runs the TSPC binary from the [FPGA case study](https://neomosapiens.github.io/OpenTSP/ai-native/). The case study also has a recorded board replay. [TinyStories 3M](https://neomosapiens.github.io/OpenTSP/playground/#example=tinystories) runs the editor's GPT-2 assembly example. Both use the WebAssembly ISS. See the [file and test guide](../opentsp-web/README.md#tinystories-8m-on-tang).
 
 Every push to `main` starts [Publish OpenTSP site](../.github/workflows/pages.yml). It builds the simulator, checks the website in Chromium, compares TinyStories with the native simulator and tests interactive generation. Only the checked `target/site` directory goes to `gh-pages`, the Pages source at its root. The publishing job requests a Pages build if needed and checks the [live source revision](https://neomosapiens.github.io/OpenTSP/revision.txt). To republish the current commit, choose **Run workflow** on [the workflow page](https://github.com/neomosapiens/OpenTSP/actions/workflows/pages.yml) with `main` selected.
 
@@ -24,16 +24,18 @@ To reproduce the published build with the [shared toolchain](../docs/installatio
 source "${OPENTSP_TOOLCHAIN:-$HOME/.local/opt/opentsp-toolchain}/env.sh"
 export PYTHONPATH="$PWD/opentsp-sw-toolchain/python:$PWD/opentsp-vllm/src:$PWD/opentsp-arch-spec/reference"
 "$PYTHON" opentsp-web/tinystories_online.py --download
+"$PYTHON" opentsp-web/tang8m.py --download
 "$PYTHON" opentsp-site/build.py --tinystories-online target/tinystories-online
 cargo build --locked --release -p tsp-iss
-export OPENTSP_WEB=target/site/playground
+export OPENTSP_WEB=target/site/playground OPENTSP_TANG8M=target/tang8m
 node --test opentsp-site/tests/site.test.mjs
 node --test opentsp-web/tests/story.test.mjs
+node --test opentsp-web/tests/tang.test.mjs
 node --test --test-name-pattern 'TinyStories|writes a story|begins the story' opentsp-web/tests/page.test.mjs
 python3 -m http.server --bind 127.0.0.1 --directory target/site 8080
 ~~~
 
-Keep `target/checkpoint` and `target/tinystories` private. The [on-demand build](../opentsp-web/README.md#whole-model-example) publishes the OpenTSP program, example data and a layout with empty weight slots. The browser obtains the model only when a reader chooses TinyStories.
+Keep `target/checkpoint`, `target/tinystories` and `target/tang8m` private. The [on-demand build](../opentsp-web/README.md#whole-model-example) publishes the OpenTSP program, example data and a layout with empty weight slots. The 8M build includes a weight-free TSPC code fixture. The browser fetches the 8M model only when a reader chooses **Run 8M** without local files.
 
 ## Change
 

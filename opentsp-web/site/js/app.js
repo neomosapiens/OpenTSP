@@ -1278,6 +1278,11 @@ function start() {
 }
 $('run').onclick = start;
 $('example').onchange = act(e => {
+  if (e.target.value === 'tinystories-8m') {
+    e.target.value = example?.id ?? '';
+    location.assign('tang/');
+    return;
+  }
   clearAddress();
   return arrive(loadExample(e.target.value));
 });
@@ -1340,6 +1345,13 @@ try {
   );
   const go = act(id => (clearAddress(), arrive(loadExample(id))));
   $('try-story').onclick = () => go('tinystories');
+  if (!globalThis.OPENTSP_FILES) {
+    $('try-tang').hidden = false;
+    $('try-tang').onclick = () => location.assign('tang/');
+    $('example').append(el('optgroup', { label: 'FPGA binary' },
+      el('option', { value: 'tinystories-8m' }, 'TinyStories-8M · TSPC on Tang')));
+    if (location.hash === '#example=tinystories-8m') location.replace('tang/');
+  }
   const taught = catalogue.filter(x => x.lesson).map(x => Object.assign(x.lesson, { id: x.id }));
   lessons = new Lessons(taught, { go, read: () => editors.program.value, write: rewrite });
   $('learn').hidden = !taught.length;

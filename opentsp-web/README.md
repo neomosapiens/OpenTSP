@@ -1,10 +1,12 @@
 # OpenTSP playground
 
+[Run the TinyStories-8M FPGA binary](https://neomosapiens.github.io/OpenTSP/playground/tang/) · [Try the 3M editor example](https://neomosapiens.github.io/OpenTSP/playground/#example=tinystories)
+
 The playground runs OpenTSP programs in a browser tab. The page assembles `.ots` text and executes it on the Rust [instruction-set simulator](../opentsp-iss/README.md), compiled to WebAssembly: every cycle is worked out on the reader's own machine, and a line under the chip says so and counts the cycles. The program stands on the left and the chip on the right. While the run plays, the lines that execute light up, and so do the units of the chip and the values on its streams. The page then lists the results and the problems, each at its source line. The site is a directory of static files. Programs and data stay in the browser: there is no server part, and the page stores nothing.
 
 ![The playground with the TinyStories example: an opening is typed, the model writes the story on, and the program and the chip light up where it works](../docs/media/tinystories-playground.gif)
 
-The screencast shows the [whole-model example](#whole-model-example) at its original speed. [Run TinyStories in your browser](https://neomosapiens.github.io/OpenTSP/playground/#example=tinystories).
+The screencast shows the [3M editor example](#whole-model-example) at its original speed. [Run TinyStories in your browser](https://neomosapiens.github.io/OpenTSP/playground/#example=tinystories).
 
 ## Build and serve
 
@@ -17,7 +19,7 @@ just web-serve
 
 `just web-serve` builds the site into `target/web` and serves it at <http://127.0.0.1:8080>. The browser must support WebAssembly SIMD, `DecompressionStream` with `deflate-raw`, and `color-mix()` and `:has()` in style sheets.
 
-To host the site, run `python3 opentsp-web/build.py --out DIR` and copy `DIR` to any static web server, at any path. The page asks only for files of that directory. The **Copy link** button needs HTTPS or `localhost` to reach the clipboard; elsewhere the page shows the link to copy. `--single FILE` also writes the site as one HTML file that opens from disk, without a server.
+To host the site, run `python3 opentsp-web/build.py --out DIR` and copy `DIR` to any static web server, at any path. The editor runs entirely from that directory. An online model run also requests the chosen checkpoint from Hugging Face. The **Copy link** button needs HTTPS or `localhost` to reach the clipboard; elsewhere the page shows the link to copy. `--single FILE` also writes the site as one HTML file that opens from disk, without a server. The Tang page is included in directory builds only.
 
 ## Use
 
@@ -60,6 +62,57 @@ The types are `hex`, `i8`, `u8`, `i16`, `u16`, `i32`, `u32`, `f16` and `f32`. A 
 
 `examples/lessons` holds the lessons: `index.json` has their order, texts, goals and hints, and a lesson `NAME` has the program `NAME.ots`, the solution `NAME.solution.ots`, the data sheet `NAME.txt` and the sheet with the other numbers `NAME.check.txt`. The result is what the `expect` lines of both sheets say; `within` adds a limit of cycles. `tests/lessons.test.mjs` checks that every solution meets the goals with both sheets and that no lesson starts solved.
 
+## TinyStories-8M on Tang
+
+[Open the Tang playground](https://neomosapiens.github.io/OpenTSP/playground/tang/) or choose **8M · TSPC** in the editor. The browser runs the [TSPC image used on the Tang Mega 138K Pro](../docs/fpga-prototype.md#a-complete-request) on the Rust ISS with a simulated sequencer and DDR. The program performs both lookups, all eight GPT-Neo blocks, attention and KV updates, the 50,257-way vocabulary projection and greedy first-index selection. The browser handles text, file loading and display. No FPGA connection is required.
+
+### Start a sequence
+
+1. Keep **Once upon a time** and **8** for the board example, or type your own opening. Press **Run 8M**. On the first online run, allow about 114.5 MB for the [original model and tokenizer](https://huggingface.co/roneneldan/TinyStories-8M/tree/8612e3b15c66ffa94eaa6ee0de5c96edd2d630af). A verified image stays in memory for reuse in the tab.
+2. The **Board example** button restores the default inputs. A fresh run includes the 234-cycle boot. The three earlier inputs each take 479,071 cycles. The last input generates the first output. Eight full steps cost 1,342,860 cycles each. The expected total is 12,180,327 architectural cycles. Compare the returned IDs, cycle count and 2 MiB KV digest with the [run record](../docs/tang138k-run.json). A matching run ends in “a little girl named Lily”.
+3. Set **New tokens** and choose **Continue** to use the same state. **Stop** interrupts the worker. **Run 8M** always boots a fresh image. With N input tokens, up to 257 − N outputs fit. A returned ID consumes a position only when fed back. The stop ID is 50256.
+4. Select a generated ID or an input position. One column represents a launch and one row an instruction queue. Before execution, the grid shows the initial text size. After execution, select **ISS dispatches** for counts from the simulator. Repeats and fetched pages can change the work done by the initial text. Choose **LM head** or any column and open **Inspect linked queue words** to see the initial little-endian words at byte offsets within a queue.
+5. Under **Check the program and run**, save the JSON report for the completed sequence. It contains IDs, image and IR-4 identities, the final KV digest, launch counts, DDR vector traffic, dispatch counts and ISS times. The browser reports simulation time. The [board measurement](../docs/fpga-prototype.md#measured-performance) also accounts for stalls, DMA and physical clocks.
+
+The LM head includes the 27 `rank` and `contract` launches from 130 to 156. It consumes 810,445 architectural cycles, about 60.4% of a decode step. Launch 157 sends the selected ID. The 118-launch prefill prefix ends at the last required KV write. It skips the LM head.
+
+### Open the actual binary
+
+Choose **Open local files** or drop files on the Tang page. Local mode makes no model requests. A local web server or HTTPS is required for the simulator and digest checks.
+
+| Files selected together | Behavior |
+|---|---|
+| `image.bin` and `tokenizer.json` | Run the TSPC image directly with text input and output. |
+| `image.bin` | Use decimal token IDs, separated by spaces or commas. The example input is `7454 2402 257 640`. |
+| `pytorch_model.bin` and `tokenizer.json` | Bind the pinned checkpoint to the same linked code without downloading anything. |
+
+Use the [native IR-0 through IR-4 build](../opentsp-compiler/tspc/docs/tang/README.md#reproduce-the-tinystories-8m-example) with `--mxm32 --end-token 50256`. The Tang page accepts the qualified 41,286,816-byte deployment at SHA-256 `dafb69993a458567d7d18238b935984f7d0821c66f2495e21183a86735217192`. A different schedule or weight revision requires its own qualification. The regular editor continues to accept assembly, ELF and separate Safetensors weights.
+
+### How the binary runs
+
+[The linker](../opentsp-compiler/tspc/_indexed_io.py) places the boot, prefix and decode lists and header at the end of the binary. [The image loader](../opentsp-fpga/crates/tang-sim/src/image.rs) reads these lists, initial IQ text, layer fields, DMA loops, indexed addresses and lane masks. [The session](crates/tsp-iss-web/src/tang.rs) retains one `tang_sim::Board` in the simulator worker. The board uses the two-superlane [FPGA profile](../opentsp-fpga/config/tang138k.json) and the same chip restart, ingress and egress logic as the [native package runner](../opentsp-fpga/crates/tang-sim/src/lib.rs). The Rust session feeds the selected ID back on later steps. It does not accept a replacement ID during decode.
+
+The [test fixture](tests/data/tang138k) holds a compressed suffix beginning at byte 40,766,208, the locations of 108 tensor spans, six broadcast constants and the KV interval. The full image, original checkpoint and KV bytes stay outside the repository. The [online loader](site/tang/image.js) verifies both source files before reading fixed float spans. It never executes pickle data. It fills the same byte planes and f16 tiles as the compiler, including the padded last vocabulary row. Both paths must pass the full image digest before boot. The board record supplies comparison digests and display labels only. An ID is returned by the sequencer's output vectors.
+
+### Reproduce the tests
+
+With Node.js, Playwright, the shared toolchain and the WebAssembly target installed, run these commands at the project root. For offline use put the pinned files in `target/tang8m` and omit the download command.
+
+~~~bash
+python3 opentsp-web/tang8m.py --download
+just web-tang-test
+~~~
+
+The tests compare the full statistics digest of 1,618 non-boot launches, IDs, architectural cycles and KV. They also check image corruption and a different story opening. With the original external TSPC package available, set `PKG` to its directory to compare the binary and split-file readers, including initial queue words and state after every token.
+
+~~~bash
+TANG_TEST_PACKAGE="$PKG" cargo test --release -p tang-sim --test image -- --include-ignored
+python3 opentsp-web/tang8m.py --package "$PKG" --out target/tang8m-fixture
+cmp target/tang8m-fixture/layout.json opentsp-web/tests/data/tang138k/layout.json
+gzip -dc target/tang8m-fixture/tspc.code.gz | cmp - <(gzip -dc opentsp-web/tests/data/tang138k/tspc.code.gz)
+~~~
+
+
 ## Whole-model example
 
 The menu can hold a complete language model: a GPT-2 with 8 layers and 3 million parameters, trained on short stories. One run of the program is one decode step on one chip, about 16,000 cycles: all layers, the final normalization and the output head. The model writes as soon as the example is chosen, until the cache of 64 tokens is full or the story ends. **Stop writing** holds it, **Next word** in the panel **Story** runs the model once more, and **Write on** or **Run** lets it go on. Between two runs the page does the work of a host: it takes the likeliest token, adds its embedding to that of the position, and files the new keys and values into the cache. It writes all of that into the data sheet.
@@ -68,7 +121,7 @@ In the panel **Story** a reader types an opening of up to 48 tokens. The page sp
 
 ### Published playground
 
-Select **TinyStories** in the top bar or open [the example directly](https://neomosapiens.github.io/OpenTSP/playground/#example=tinystories). Select **Story** to type an opening. Try “A little dragon wanted a friend. One day” and press **Write this story**. Pause with **Stop writing**, then choose a cycle or inspect the results for any layer.
+Select **TinyStories 3M** in the top bar or open [the example directly](https://neomosapiens.github.io/OpenTSP/playground/#example=tinystories). Select **Story** to type an opening. Try “A little dragon wanted a friend. One day” and press **Write this story**. Pause with **Stop writing**, then choose a cycle or inspect the results for any layer.
 
 The [model card](https://huggingface.co/calum/tinystories-gpt2-3M#intended-uses--limitations) specifies research use only. When you choose the example, your browser requests two files from Hugging Face (15.5 MB total). The input and computation stay in this tab. The browser checks both SHA-256 digests, packs the weights into the simulator's memory layout and verifies the complete package against the reference packer's digest. It reuses this package within the tab.
 
@@ -90,7 +143,7 @@ The program comes from the generator of the [TinyStories demonstration](../docs/
 
 ## Scope
 
-The playground simulates one chip with its links looped back. A run stops at 10,000,000 cycles. The chip and the schedule end earlier when a run has more than 1,000,000 events or 64 MB of values, and the page says in which cycle; results and problems cover the whole run.
+The assembly editor simulates one chip with its links looped back. An editor run stops at 10,000,000 cycles. The separate Tang runner uses a limit per launch. The chip and the schedule end earlier when a run has more than 1,000,000 events or 64 MB of values, and the page says in which cycle; results and problems cover the whole run.
 
 The module drives the machine through the parser and trace writer of the reference-compatible harness, so the native simulator reproduces a run from the same input. With **Simulator input** saved from a program for `mini` as `add.input.txt`, this prints what **Simulator output with trace** holds:
 
@@ -98,7 +151,7 @@ The module drives the machine through the parser and trace writer of the referen
 target/release/tsp-iss opentsp-arch-spec/config/mini.json --trace --lint < add.input.txt
 ~~~
 
-A machine profile other than `ref` and `mini` needs the native tools.
+The editor supports `ref` and `mini`. The Tang binary runner loads the pinned `tang138k` profile.
 
 ## Test
 

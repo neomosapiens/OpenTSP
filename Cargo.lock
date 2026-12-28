@@ -430,6 +430,7 @@ dependencies = [
  "ots-isa",
  "ots-profile",
  "serde_json",
+ "tang-sim",
  "tsp-iss",
  "tsp-numerics",
 ]

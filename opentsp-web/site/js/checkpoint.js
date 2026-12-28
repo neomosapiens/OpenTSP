@@ -2,16 +2,20 @@
 // writes byte offsets so this code does not have to know a chip's SRAM layout or parse arbitrary tensors.
 const decoder = new TextDecoder();
 
-async function verify(data, expected, name) {
+export async function sha256(data) {
   const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', data));
-  if (Array.from(digest, b => b.toString(16).padStart(2, '0')).join('') !== expected) {
+  return Array.from(digest, b => b.toString(16).padStart(2, '0')).join('');
+}
+
+export async function verify(data, expected, name) {
+  if (await sha256(data) !== expected) {
     throw new Error('Unexpected SHA-256 for ' + name + '.');
   }
 }
 
 // The pinned checkpoint has finite f32 weights. Round their bits to binary16, ties to even.
 // A subnormal loses one more bit for each step below the minimum normal exponent (127 - 14).
-function half(bits) {
+export function half(bits) {
   const sign = (bits >>> 16) & 0x8000;
   const exponent = (bits >>> 23) & 255;
   if (exponent < 102) return sign;

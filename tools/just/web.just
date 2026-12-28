@@ -30,6 +30,11 @@ web-story-test:
     node --test opentsp-web/tests/story.test.mjs
     node --test --test-name-pattern "writes a story|begins the story" opentsp-web/tests/page.test.mjs
 
+# Supply the two pinned original files in target/tang8m, or point OPENTSP_TANG8M at their directory.
+web-tang-test: web-build
+    node --test opentsp-web/tests/tang.test.mjs
+    OPENTSP_TANG8M="${OPENTSP_TANG8M:-target/tang8m}" node --test --test-name-pattern "TinyStories-8M" opentsp-web/tests/page.test.mjs
+
 # The website: the homepage (opentsp-site) with the playground in it, into target/site.
 site-build:
     ${PYTHON:-python3} opentsp-site/build.py

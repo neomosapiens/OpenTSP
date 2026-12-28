@@ -14,6 +14,7 @@ pub mod abi;
 pub mod data;
 pub mod open;
 pub mod record;
+mod tang;
 
 use data::{Sheet, Word};
 use ots_asm::Program;

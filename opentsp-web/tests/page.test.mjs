@@ -1309,3 +1309,76 @@ test('a file with the line ends of Windows is not an edited program', async t =>
   await edit(page, 'bundle', ' bundle');
   assert.equal(await asks(), true);
 });
+
+test('TinyStories-8M opens the linked program and rejects a short local image before boot', async t => {
+  const page = await open(t);
+  for (const width of [320, 390, 1001, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const id of ['run', 'try-tang', ...(online ? ['try-story'] : [])]) {
+      const rect = await page.locator('#' + id).boundingBox();
+      assert.ok(rect && rect.x >= 0 && rect.x + rect.width <= width, id + ' at ' + width);
+      assert.ok(await page.locator('#' + id).evaluate(b => b.scrollWidth <= b.clientWidth + 1), id + ' fits at ' + width);
+    }
+  }
+  await page.selectOption('#example', 'tinystories-8m');
+  await page.waitForURL(base + 'tang/');
+  await page.waitForSelector('#run:enabled');
+  assert.equal(await page.locator('#stage option').count(), 158);
+  assert.equal(await page.inputValue('#stage'), '131');
+  assert.match(await page.textContent('#name'), /contract131/);
+  assert.match(await page.textContent('#hex'), /00000000/);
+  await page.setInputFiles('#files', { name: 'image.bin', mimeType: 'application/octet-stream', buffer: Buffer.alloc(64) });
+  assert.equal(await page.inputValue('#prompt'), '7454 2402 257 640');
+  await page.click('#run');
+  await says(page, '41286816-byte image.bin');
+  assert.equal(await page.textContent('#generated'), '');
+  await page.click('#online');
+  assert.equal(await page.inputValue('#prompt'), 'Once upon a time');
+  for (const width of [320, 390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), String(width));
+  }
+});
+
+if (process.env.OPENTSP_TANG8M) test('TinyStories-8M runs a different opening, continues on chip and resets', async t => {
+  const page = await open(t);
+  await page.click('#try-tang');
+  await page.waitForURL(base + 'tang/');
+  await page.waitForSelector('#run:enabled');
+  await page.setInputFiles('#files', ['pytorch_model.bin', 'tokenizer.json'].map(name => join(process.env.OPENTSP_TANG8M, name)));
+  const done = async () => {
+    await page.waitForFunction(() => document.getElementById('stop').hidden, null, { timeout: 120000 });
+    assert.equal(await page.textContent('#phase'), 'Complete', await page.textContent('#status'));
+  };
+  await page.fill('#prompt', 'The cat');
+  await page.fill('#count', '4');
+  await page.click('#run');
+  await done();
+  // Native tang-sim, four outputs from input IDs 464 and 3797 on this board package.
+  assert.deepEqual(await page.locator('#tokens button').allTextContents(), ['373', '523', '3772', '290']);
+  assert.equal(await page.textContent('#generated'), ' was so happy and');
+  assert.equal(await page.textContent('#total'), '5,850,745');
+  assert.equal(await page.textContent('#kv'), 'e52eecb204e7567fdecca94ec825b11e8db602c8b6e80406752a2bdf2d16376e');
+  assert.doesNotMatch(await page.textContent('#comparison'), /matches/);
+  await page.selectOption('#step', '0');
+  assert.match(await page.textContent('#head'), /No LM head/);
+  await page.click('#tokens button:last-child');
+  await page.click('[data-idx="131"]');
+  assert.match(await page.textContent('#head'), /810,445 cycles/);
+  assert.equal(await page.textContent('#cycles'), '65,264');
+  assert.equal(await page.textContent('#reads'), '65,024');
+  await page.fill('#count', '1');
+  await page.click('#continue');
+  await done();
+  assert.equal(await page.textContent('#total'), '7,193,605');
+  assert.equal(await page.textContent('#generated'), ' was so happy and thanked');
+  await page.click('#reset');
+  await page.click('#run');
+  await page.waitForFunction(() => /Prefill|Decode/.test(document.getElementById('phase').textContent));
+  await page.click('#stop');
+  await page.waitForFunction(() => document.getElementById('phase').textContent === 'Stopped');
+  await page.click('#run');
+  await done();
+  assert.match(await page.textContent('#comparison'), /matches/);
+  assert.equal(await page.textContent('#total'), '12,180,327');
+});

@@ -41,9 +41,11 @@ The 2020 paper introduces the functionally sliced processor. The 2022 paper desc
 
 ## Browser playground
 
-[Run TinyStories in the playground](https://neomosapiens.github.io/OpenTSP/playground/#example=tinystories) · [OpenTSP website](https://neomosapiens.github.io/OpenTSP/)
+[Run TinyStories-8M on the Tang simulator](https://neomosapiens.github.io/OpenTSP/playground/tang/) · [Try the TinyStories 3M editor example](https://neomosapiens.github.io/OpenTSP/playground/#example=tinystories) · [OpenTSP website](https://neomosapiens.github.io/OpenTSP/)
 
-Write a program, run it and watch every cycle on the chip, all in a browser tab. The page runs the Rust simulator compiled to WebAssembly. Choosing TinyStories loads the research model from Hugging Face. Your program and prompts stay in the tab. Here an eight-layer TinyStories GPT-2 goes on with a story from an opening typed by the reader, at one simulator run of 16,057 cycles per token.
+The [Tang playground](opentsp-web/README.md#tinystories-8m-on-tang) executes the TSPC binary from the FPGA example on the two-superlane WebAssembly simulator. Load the verified image from disk or bind the original weights on demand. Try your own prompt, inspect queue dispatches and compare the generated IDs, cycles and KV digest with the board example.
+
+The assembly editor lets you write a program, run it and watch every cycle on the chip in a browser tab. The page runs the Rust simulator compiled to WebAssembly. Choosing TinyStories loads the research model from Hugging Face. Your program and prompts stay in the tab. In this recording the eight-layer TinyStories GPT-2 3M goes on with a story from an opening typed by the reader, at one simulator run of 16,057 cycles per token.
 
 ![The playground in a browser: an opening is typed, the model writes the story on, and the program and the chip light up where it works](docs/media/tinystories-playground.gif)
 

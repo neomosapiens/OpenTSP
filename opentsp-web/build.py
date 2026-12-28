@@ -18,6 +18,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import tang8m
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 TARGET = "wasm32-unknown-unknown"
@@ -74,7 +76,7 @@ def reference():
 STORY = {
     "id": "tinystories",
     "group": "Whole model",
-    "title": "TinyStories GPT-2: 8 layers write a story",
+    "title": "TinyStories 3M · GPT-2",
     "source": "tinystories.ots",
     "data": "tinystories.txt",
     "weights": "tinystories.safetensors.gz",
@@ -124,6 +126,10 @@ def site(out, stories=None, online=None):
         sys.exit(f"build.py: {out} is not empty and holds no earlier build")
     shutil.rmtree(out, ignore_errors=True)
     shutil.copytree(HERE / "site", out)
+    tang8m.publish(out / "tang")
+    if stories or online:
+        page = out / "tang/index.html"
+        page.write_text(page.read_text().replace("<!-- GPT2 -->", '<a href="../#example=tinystories">3M</a>'))
     (out / "examples").mkdir()
     for picture in IMAGES.glob("*.svg"):
         shutil.copyfile(picture, out / "images" / picture.name)
@@ -146,7 +152,7 @@ def single(out, page):
         text = re.sub(r"^export ", "", text, flags=re.M)
         # a module keeps its own names to itself, here as in a file of its own
         scripts.append(f"const {{ {exported} }} = (() => {{\n{text}return {{ {exported} }};\n}})();\n" if exported else text)
-    files = {str(p.relative_to(out)): p for p in sorted(out.rglob("*")) if p.is_file() and p.parts[-2] not in ("js", "fonts", "images")}
+    files = {str(p.relative_to(out)): p for p in sorted(out.rglob("*")) if p.is_file() and p.parts[-2] not in ("js", "fonts", "images", "tang")}
     data = {n: base64.b64encode(p.read_bytes()).decode() for n, p in files.items() if n not in ("index.html", "style.css")}
     worker = json.dumps((out / "js/worker.js").read_text())
     loader = f"""globalThis.OPENTSP_FILES = (() => {{

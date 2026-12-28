@@ -51,10 +51,14 @@ def main():
     if args.tinystories_online:
         command.extend(["--tinystories-online", str(args.tinystories_online)])
         index = out / "index.html"
-        link = '<a class="button" href="playground/#example=tinystories">Run TinyStories</a>'
+        link = '<a class="button" href="playground/#example=tinystories" title="Try GPT-2 in the editor">TinyStories 3M</a>'
         index.write_text(index.read_text().replace("<!-- TinyStories -->", link))
     if subprocess.run(command).returncode:
         sys.exit("build.py: the playground was not built")
+    tang = out / "playground/tang/index.html"
+    tang.write_text(tang.read_text().replace(
+        'href="https://github.com/neomosapiens/OpenTSP/blob/main/docs/fpga-prototype.md#measured-performance"',
+        'href="../../ai-native/#results"').replace('<!-- FPGA -->', '<a href="../../ai-native/">FPGA</a>'))
     size = sum(p.stat().st_size for p in out.rglob("*") if p.is_file())
     print(f"{out}: {size / 1e6:.1f} MB with the playground")
 

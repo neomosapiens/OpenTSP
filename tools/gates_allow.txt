@@ -60,4 +60,5 @@ gpt2-programs | manual | needs the external GPT-2 small checkpoint and builds fi
 web-test | manual | the WebAssembly simulator against the native tools on every program case; needs Node.js and the target wasm32-unknown-unknown
 web-page-test | manual | the built page in a browser; needs Node.js, Playwright and Chromium
 web-story-test | manual | the whole-model example of the playground; needs Node.js, Playwright and Chromium, and for real text the TinyStories checkpoint
+web-tang-test | manual | the Tang binary needs the pinned TinyStories-8M files and Chromium. The Pages workflow runs the same Node tests on the published build.
 site-test | manual | the homepage: its recorded run, links and numbers, and the page in a browser; needs Node.js, Playwright and Chromium, and the target wasm32-unknown-unknown
