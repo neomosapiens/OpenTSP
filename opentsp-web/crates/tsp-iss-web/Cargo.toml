@@ -1,0 +1,19 @@
+[package]
+name = "tsp-iss-web"
+version = "0.1.0"
+edition = "2021"
+description = "The opentsp assembler and instruction-set simulator behind one in-memory call, built for WebAssembly"
+license = "Apache-2.0"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+ots-asm = { path = "../../../opentsp-sw-toolchain/crates/ots-asm" }
+ots-format = { path = "../../../opentsp-sw-toolchain/crates/ots-format" }
+ots-isa = { path = "../../../opentsp-sw-toolchain/crates/ots-isa" }
+ots-profile = { path = "../../../opentsp-sw-toolchain/crates/ots-profile" }
+tsp-iss = { path = "../../../opentsp-iss/crates/tsp-iss" }
+tsp-numerics = { path = "../../../opentsp-iss/crates/tsp-numerics" }
+serde_json = { version = "1", features = ["arbitrary_precision"] }

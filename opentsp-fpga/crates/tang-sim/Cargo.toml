@@ -1,0 +1,14 @@
+[package]
+name = "tang-sim"
+version = "0.1.0"
+edition = "2021"
+description = "The tang138k prototype on the ISS: the stage sequencer, the DDR memory and the DMA engine around one simulated chip"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+ots-isa = { path = "../../../opentsp-sw-toolchain/crates/ots-isa" }
+ots-profile = { path = "../../../opentsp-sw-toolchain/crates/ots-profile" }
+serde_json = { version = "1", features = ["arbitrary_precision"] }
+tsp-iss = { path = "../../../opentsp-iss/crates/tsp-iss" }
+tsp-numerics = { path = "../../../opentsp-iss/crates/tsp-numerics" }

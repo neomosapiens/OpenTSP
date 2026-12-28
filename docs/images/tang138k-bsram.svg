@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 417" width="1120" height="417" role="img" aria-labelledby="title desc">
+<title id="title">Allocation of all 340 block RAMs in the routed build</title>
+<desc id="desc">Of 340 blocks, 208 implement the SRAM, pending file and committed streams. The rest go to other core functions, the board, clock bridge and DDR3 controller.</desc>
+<style>text{font-family:Arial,"Liberation Sans",sans-serif}.head{font-size:27px;font-weight:700}.sub{font-size:21px;font-weight:700}.body{font-size:18px}.sm{font-size:16px}.tag,.code{font:700 15px "Liberation Mono",monospace}.tag{letter-spacing:1px}.code{font-size:17px}.num{font-size:30px;font-weight:700}</style>
+<defs>
+<marker id="a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse"><path d="M0 0 6 3 0 6Z" fill="#2150dc"/></marker>
+<marker id="g" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse"><path d="M0 0 6 3 0 6Z" fill="#087667"/></marker>
+</defs>
+<rect x="1" y="1" width="1118" height="415" rx="18" fill="#fcfdff" stroke="#dce3ef" />
+<text x="30" y="44" class="head" fill="#0f172a" text-anchor="start">Where the 340 block RAMs went</text>
+<text x="1090" y="43" class="tag" fill="#536078" text-anchor="end">GOWIN   /   Xlb3</text>
+<rect x="32" y="89" width="267.7" height="70" rx="3" fill="#2150dc" stroke="none" />
+<text x="166.85" y="132" class="num" fill="white" text-anchor="middle">87</text>
+<rect x="35" y="208" width="15" height="15" rx="3" fill="#2150dc" stroke="none" />
+<text x="64" y="222" class="body" fill="#0f172a" text-anchor="start">Architectural SRAM</text>
+<text x="306" y="222" class="sm" fill="#536078" text-anchor="start">3 banks × 29</text>
+<rect x="301.7" y="89" width="230.5" height="70" rx="3" fill="#4878e6" stroke="none" />
+<text x="417.95" y="132" class="num" fill="white" text-anchor="middle">75</text>
+<rect x="35" y="256" width="15" height="15" rx="3" fill="#4878e6" stroke="none" />
+<text x="64" y="270" class="body" fill="#0f172a" text-anchor="start">Pending results</text>
+<text x="306" y="270" class="sm" fill="#536078" text-anchor="start">30 + 30 + 15</text>
+<rect x="534.2" y="89" width="140.6" height="70" rx="3" fill="#99b9fc" stroke="none" />
+<text x="605.5" y="132" class="num" fill="#0f172a" text-anchor="middle">46</text>
+<rect x="35" y="304" width="15" height="15" rx="3" fill="#99b9fc" stroke="none" />
+<text x="64" y="318" class="body" fill="#0f172a" text-anchor="start">Committed streams</text>
+<text x="306" y="318" class="sm" fill="#536078" text-anchor="start">2 banks × (15 + 8)</text>
+<rect x="676.8000000000001" y="89" width="242.9" height="70" rx="3" fill="#172d54" stroke="none" />
+<text x="799.2500000000001" y="132" class="num" fill="white" text-anchor="middle">79</text>
+<rect x="582" y="208" width="15" height="15" rx="3" fill="#172d54" stroke="none" />
+<text x="611" y="222" class="body" fill="#0f172a" text-anchor="start">Rest of core</text>
+<text x="817" y="222" class="sm" fill="#536078" text-anchor="start">Queues, datapaths, buffers</text>
+<rect x="921.7" y="89" width="35.2" height="70" rx="3" fill="#a2e4d9" stroke="none" />
+<text x="940.3000000000001" y="132" class="sub" fill="#0f172a" text-anchor="middle">12</text>
+<rect x="582" y="256" width="15" height="15" rx="3" fill="#a2e4d9" stroke="none" />
+<text x="611" y="270" class="body" fill="#0f172a" text-anchor="start">Board logic</text>
+<text x="817" y="270" class="sm" fill="#536078" text-anchor="start">10 + 2 link</text>
+<rect x="958.9000000000001" y="89" width="50.7" height="70" rx="3" fill="#39b9a7" stroke="none" />
+<text x="985.2500000000001" y="132" class="sub" fill="#0f172a" text-anchor="middle">17</text>
+<rect x="582" y="304" width="15" height="15" rx="3" fill="#39b9a7" stroke="none" />
+<text x="611" y="318" class="body" fill="#0f172a" text-anchor="start">Clock bridge</text>
+<text x="817" y="318" class="sm" fill="#536078" text-anchor="start">9 command + 8 reply</text>
+<rect x="1011.6000000000001" y="89" width="72.4" height="70" rx="3" fill="#087667" stroke="none" />
+<text x="1048.8000000000002" y="132" class="sub" fill="white" text-anchor="middle">24</text>
+<rect x="582" y="352" width="15" height="15" rx="3" fill="#087667" stroke="none" />
+<text x="611" y="366" class="body" fill="#0f172a" text-anchor="start">DDR3 controller</text>
+<text x="817" y="366" class="sm" fill="#536078" text-anchor="start">Vendor IP</text>
+<path d="M33 167V176H675V167" fill="none" stroke="#2150dc" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M680 167V176H920V167" fill="none" stroke="#101c35" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M925 167V176H1084V167" fill="none" stroke="#087667" stroke-width="2.5" stroke-linejoin="round" />
+<text x="35" y="371" class="sub" fill="#2150dc" text-anchor="start">208 in the store · 287 in the full core</text>
+</svg>

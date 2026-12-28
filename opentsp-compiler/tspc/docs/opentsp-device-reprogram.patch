@@ -1,0 +1,47 @@
+--- a/opentsp-vllm/native/tsp_iss_py/src/system.rs
++++ b/opentsp-vllm/native/tsp_iss_py/src/system.rs
+@@ -287,6 +287,29 @@
+         Ok(())
+     }
+
++    /// Replace the complete program set on this allocation, preserving SRAM.
++    /// Validate every object before changing queues or replacing any program.
++    pub fn replace_objects(&mut self, objects: &[Vec<u8>]) -> Result<()> {
++        if objects.len() != self.nodes.len() {
++            return Err(Error::Value(format!("replace_objects: expected {} objects, got {}", self.nodes.len(), objects.len())));
++        }
++        let profile = self.profile.name().to_string();
++        for (chip, object) in objects.iter().enumerate() {
++            read_object(object, Some(&profile), None)
++                .map_err(|e| Error::Value(format!("chip {chip}: {}", e.render("").trim_start_matches(": "))))?;
++        }
++        for node in &mut self.nodes {
++            node.object = None;
++        }
++        // restart_with_links clears every queue, including queues absent from
++        // the new objects. It also drains links and retains the SRAM allocation.
++        self.restart()?;
++        for (chip, object) in objects.iter().enumerate() {
++            self.load_object(chip, object)?;
++        }
++        Ok(())
++    }
++
+     /// The restart of `platform.md` §1.1 on every chip at once: the state of a system just built and loaded (cycle 0, empty instruction queues, MXM and SXM state,
+     /// stream registers, links, host interface with its ingress FIFO, egress, doorbells and interrupts, no diagnostics) with the SRAM of every chip kept, and
+     /// the objects loaded again. A restarted system and a new system whose SRAM was written back word for word run the same: the weights and the pools
+--- a/opentsp-vllm/native/tsp_iss_py/src/lib.rs
++++ b/opentsp-vllm/native/tsp_iss_py/src/lib.rs
+@@ -569,6 +569,12 @@
+         guard(|| self.inner.load_object(chip, &elf.read()?)).map_err(|e| to_pyerr(py, e))
+     }
+
++    /// Replace all chip programs together, retaining the allocation and SRAM.
++    /// Object count, profile and bytes are validated before changing the system.
++    fn replace_objects(&mut self, py: Python<'_>, objects: Vec<Vec<u8>>) -> PyResult<()> {
++        guard(|| self.inner.replace_objects(&objects)).map_err(|e| to_pyerr(py, e))
++    }
++
+     /// The restart of every chip (`platform.md` section 1.1) with the SRAM kept: cycle 0, no diagnostics, an empty host interface, the objects loaded again. The next
+     /// `run` is the run of a new system whose SRAM holds what it held now; the host writes the words that change and the vectors of the next run.
+     fn restart(&mut self, py: Python<'_>) -> PyResult<()> {

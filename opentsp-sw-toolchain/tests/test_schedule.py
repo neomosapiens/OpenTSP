@@ -1,4 +1,5 @@
 """Static scheduling reports and standalone HTML for exact assembled text."""
+import base64
 import json
 from pathlib import Path
 import subprocess
@@ -46,6 +47,16 @@ bundle @cycle=17 {
             q, = json.loads(report.read_text())["routes"][0]["stages"][0]["queues"]
             self.assertEqual((q["issue_cycles"], q["span_cycles"], q["gap_cycles"]), (3, 15, 12))
             self.assertEqual([(g["start"], g["end"], g["cycles"]) for g in q["largest"]], [(4, 12, 9), (14, 16, 3)])
+
+    def test_viewer_and_example_carry_the_icon_of_the_repository(self):
+        root = Path(__file__).parents[2]
+        icon = base64.b64encode((root / "docs/images/opentsp-icon-dark.svg").read_bytes()).decode()
+        template = (root / "opentsp-sw-toolchain/python/opentsp_tools/schedule_viewer.html").read_text()
+        example = (root / "opentsp-sw-toolchain/tools/schedule-example.html").read_text()
+        self.assertEqual(template.count(f'"data:image/svg+xml;base64,{icon}"'), 2)
+        # the example is the template with its data
+        before, after = template.split("/*__SCHEDULE_DATA__*/")
+        self.assertTrue(example.startswith(before) and example.endswith(after))
 
     def test_pinned_timing_and_claimed_panel_geometry(self):
         receipt = {"source_sha256": "a" * 64, "period": 19, "cycles": 59, "rows": 4, "boot": 1}

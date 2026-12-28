@@ -125,6 +125,25 @@ pub fn assemble(
     config: Option<&str>,
     warn: &mut dyn FnMut(Warning),
 ) -> Result<(Isa, Program), AsmError> {
+    let isa_of = |name: &str| {
+        let prof = load_profile(name, config)?;
+        let label = match config {
+            Some(path) => format!("file {path}"),
+            None => format!("profile {}", prof.name()),
+        };
+        Ok(Isa::with_where(&prof, label))
+    };
+    assemble_with(src, path, &isa_of, warn)
+}
+
+/// [`assemble`] with the instruction set of the `.profile` name supplied by the caller, for a host that holds profiles in
+/// memory (the browser simulator).
+pub fn assemble_with(
+    src: &[u8],
+    path: &str,
+    isa_of: &dyn Fn(&str) -> Result<Isa, AsmError>,
+    warn: &mut dyn FnMut(Warning),
+) -> Result<(Isa, Program), AsmError> {
     let r = res();
     let mut prog = Program::default();
     let mut isa: Option<Isa> = None;
@@ -214,14 +233,7 @@ pub fn assemble(
             if state != State::Arch {
                 return Err(a(Code::Asm001, ".profile must follow .arch, once"));
             }
-            let prof = load_profile(&m[1], config).map_err(at)?;
-            isa = Some(Isa::with_where(
-                &prof,
-                match config {
-                    Some(path) => format!("file {path}"),
-                    None => format!("profile {}", prof.name()),
-                },
-            ));
+            isa = Some(isa_of(&m[1]).map_err(at)?);
             prog.profile = m[1].to_string();
             state = State::Profile;
             continue;

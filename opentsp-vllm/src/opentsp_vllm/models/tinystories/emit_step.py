@@ -5,7 +5,7 @@ and the output head as `matvec_f16` stages whose logits are stored for the host 
 Position and cache length enter the program as data only: the host binds x0, the mask, every layer's K and V
 slots and the head rows; the text is the same for every position below the cache length (`slots` - 1 cached positions
 and the fixed current slot). What would change the text: the cache length (`slots`: the scores install, one softmax per
-head, the expansion and the context loops), the number of head chunks, and the layer count.
+five heads, the expansion and the context loops), the number of head chunks, and the layer count.
 
 The output head runs on the chip over a window of `head_chunks` * 160 vocabulary rows (the rows are data: the host binds
 the window it wants, the case binds the chunk holding bit-exact reference's token). The full vocabulary is 315 chunks.
@@ -35,7 +35,7 @@ NLW = CHUNK // 8                 # LW cycles of one chunk's install
 pad = eb.pad
 
 # sha256 of the expected words of each position (test_step.py: `digest`), pinned from bit-exact reference
-PINNED_TEXT = "a13d2b014b8219214c62fefc349cc1856dec191c17d428600ec1e35931202956"   # text without its comment
+PINNED_TEXT = "185ad3f8c357b51ffa80a4b1db9fc9dd031f8fafabce1f253b8cd7baba82f1e9"   # text without its comment
 PINNED = {
     0: "75b8749939cf43d576ca8d50ff307e1f83ab27357ccd973fcfd474395ada4165",
     5: "f74b0313ef1271d0eba67699cc132747e1a2579a2a1fab93c9d5babb3591a0c2",

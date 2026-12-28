@@ -1,0 +1,439 @@
+{
+  "commit": "c49ec31438004a5b44fb733261729307c8d20a90",
+  "build": "Xlb3",
+  "model": "TinyStories-8M",
+  "hardware": {
+    "part": "GW5AST-LV138FPG676AC1/I0",
+    "target_version": "B",
+    "tool": "V1.9.12.04-1",
+    "fpga_hz": 50000000,
+    "idcode": "0x1081b",
+    "user_code": "0xa971",
+    "rtl_sha256": "1296e7dcfbbadd241cc1c00fa1ef2ee90271caa7165b85bcfa340df7ecad35b8",
+    "bitstream_sha256": "1efba2bf864570643a35c8798369f9ff3811a99e6f17144c9194e5bcdba50d0a",
+    "reports_sha256": {
+      "tang138k_syn_rsc.xml": "db39a60733a3a681b862bd005b4e2666fa600ff48033fe09fb2dd7029277c99b",
+      "tang138k.rpt.txt": "e6878ed25fab2ef0705a637d2ac3890670c6b04485de40396b21563f615e2884",
+      "tang138k.tr": "b465f350fcfe89215624ef0403ce349644b83683d7cda2fb03008195b1a7a9be"
+    },
+    "power_up": "volatile SRAM",
+    "pnr_used_available": {
+      "Logic": [
+        63576.0,
+        138240
+      ],
+      "Register": [
+        68930.0,
+        139140
+      ],
+      "CLS": [
+        60440.0,
+        69120
+      ],
+      "I/O Port": [
+        85.0,
+        312
+      ],
+      "BSRAM": [
+        340.0,
+        340
+      ],
+      "DSP": [
+        144.5,
+        298
+      ]
+    },
+    "constraint_reported_mhz": {
+      "sys_clk": [
+        50.0,
+        50.484
+      ],
+      "tck_pad_i": [
+        25.0,
+        201.095
+      ],
+      "memory_clk": [
+        400.0,
+        2240.145
+      ],
+      "clk": [
+        100.0,
+        113.112
+      ],
+      "clk100": [
+        100.0,
+        294.237
+      ]
+    },
+    "minimum_slack_ns": {
+      "Setup": 0.192,
+      "Hold": 0.181,
+      "Recovery": 0.792,
+      "Removal": 1.206,
+      "Pulse width": 2.278
+    },
+    "setup_violations": 0,
+    "hold_violations": 0
+  },
+  "compiler": {
+    "profile": "tang138k",
+    "profile_sha256": "3669f913d7b71fb1c5a7acb03afbe8722d2f7f57c1d6e0081e715b4194e78d67",
+    "machine_sha256": "00b36706c438a7b731031cdc3375f7faebfb590dde9e35179dd22abfc9dba9a9",
+    "source_sha256": "923e24e37f5ef5bbbd63897a50db053f73624ce0abbad15165b0d8882dcaede2",
+    "route": "indexed-dma-v1",
+    "ir4_sha256": "39c182020d7b146bc9d05951c8e2b96f29a5c6dc90fe8a5c83e0c3f4d51d3044",
+    "image_sha256": "dafb69993a458567d7d18238b935984f7d0821c66f2495e21183a86735217192",
+    "image_bytes": 41286816,
+    "ddr_bytes": 40808576,
+    "prefix_stages": 118,
+    "generation_stages": 158,
+    "pages": 98,
+    "schedule_span": 1382366,
+    "checkpoints": [
+      {
+        "name": "ir0",
+        "level": 0,
+        "revision": 0,
+        "sha256": "2d363327fd7727584e38021b6730e67a242b636d7c170b333df241e63bcc1c9f"
+      },
+      {
+        "name": "ir1",
+        "level": 1,
+        "revision": 1,
+        "sha256": "48bcab5cc6b7984e168afe3df8f4ca4de74ab61fddd03f71e6edef3dee835136"
+      },
+      {
+        "name": "ir1.opt",
+        "level": 1,
+        "revision": 9,
+        "sha256": "076f4c8d59092f4dab6d706c3cf0c3aaa7cad6fbe5cae74d3756fcc26745be2b"
+      },
+      {
+        "name": "ir2",
+        "level": 2,
+        "revision": 10,
+        "sha256": "4b627168adf6c141d4b4632cbe6993982dbbf333edd910a46f8a742e72b065f0"
+      },
+      {
+        "name": "ir3",
+        "level": 3,
+        "revision": 11,
+        "sha256": "a602df8c5709b7231e4aaffc732738cf8114573b68b4b73c2e5ec002be9c8d5a"
+      },
+      {
+        "name": "ir4",
+        "level": 4,
+        "revision": 12,
+        "sha256": "39c182020d7b146bc9d05951c8e2b96f29a5c6dc90fe8a5c83e0c3f4d51d3044"
+      }
+    ]
+  },
+  "example": {
+    "input_ids": [
+      7454,
+      2402,
+      257,
+      640
+    ],
+    "prompt": "Once upon a time",
+    "output_ids": [
+      11,
+      612,
+      373,
+      257,
+      1310,
+      2576,
+      3706,
+      20037
+    ],
+    "pieces": [
+      ",",
+      " there",
+      " was",
+      " a",
+      " little",
+      " girl",
+      " named",
+      " Lily"
+    ],
+    "boot_cycles": 234,
+    "architectural_cycles": 12180327,
+    "fpga_clocks": 62537573,
+    "kv_bytes": 2097152,
+    "kv_sha256": "2e707886c254a12861a99473375a9358841d79d3d19503783a9a4055da518d7f"
+  },
+  "measurements": {
+    "prefill_cycles": 479071,
+    "decode_cycles": 1342860,
+    "head_cycles": 810445,
+    "head_stages": 27,
+    "prefill_clocks_1_2_inputs": [
+      [
+        6762062,
+        9575510
+      ],
+      [
+        6762062,
+        9575493
+      ],
+      [
+        6762061,
+        9575491
+      ]
+    ],
+    "decode_clocks_1_36_outputs": [
+      [
+        26456078,
+        263127361
+      ],
+      [
+        26456085,
+        263127426
+      ],
+      [
+        26456099,
+        263127393
+      ]
+    ],
+    "head_clocks_1_9_repeats": [
+      [
+        6762074,
+        35776412
+      ],
+      [
+        35776441,
+        6762061
+      ],
+      [
+        6762071,
+        35776434
+      ],
+      [
+        35776419,
+        6762062
+      ]
+    ],
+    "prefill_tokens_s": 17.77186119607706,
+    "decode_tokens_s": 7.394221249617814,
+    "head_ms": 72.53589875
+  },
+  "placement_export": {
+    "source": "Mac repeat with -gen_posp 1, no new board run",
+    "bitstream_sha256": "9e46c52594cb2ed592ac36a9fec4d80350d7771b6a7c37d7f50aaee01e6bf476",
+    "differing_line": 24,
+    "differing_prefix": "//Created Time:",
+    "both_without_created_time_sha256": "ec03ccfdff50183c6d8485f8a8268d35315a5d2d2617b3b8067b5d42ec4b583c",
+    "reports_sha256": {
+      "tang138k_syn_rsc.xml": "db39a60733a3a681b862bd005b4e2666fa600ff48033fe09fb2dd7029277c99b",
+      "tang138k.posp": "a0703c00072064c1083f665be69e25b7af25449c34f8950b595c109ad3268895",
+      "tang138k.rpt.txt": "201be36d3fcb4514a8c6d557045bfd428d0cdb6ba76683999b664cba53e1845f",
+      "tang138k.tr": "de45627ad7cf3f2cd96224f71e6bb94c56d400511202ddf0f13fdee96ff7ad87"
+    },
+    "csv_sha256": "a53588e1edf182b11f7c371e7095bb49d892c6b29c84b59752c134ca108e7ab7",
+    "bsram_instances": 340,
+    "dsp_instances": 75
+  },
+  "stage_profile": {
+    "source": "tang-sim --stats, one full step shared by all eight, prefill uses rows 0 through 117",
+    "statistics_sha256": "8aa7384c17edcd410171f4d7de5fbf9250811e9fadc2b8829d4eeb5d7851cfc9",
+    "columns": ["role", "architectural_cycles", "read_vectors", "written_vectors"],
+    "layer_tag": 0,
+    "rows": [
+      ["vector", 1300, 60, 0],
+      ["vector", 221, 64, 0],
+      ["matvec", 12478, 12288, 0],
+      ["update", 814, 0, 512],
+      ["update", 165, 36, 16],
+      ["vector", 106, 0, 0],
+      ["dotrows", 4287, 4096, 0],
+      ["vector", 2279, 4, 0],
+      ["vector", 339, 0, 0],
+      ["dotcols", 4287, 4096, 0],
+      ["vector", 120, 0, 0],
+      ["matvec", 4286, 4096, 0],
+      ["vector", 1385, 104, 0],
+      ["vector", 102, 0, 0],
+      ["matvec", 16574, 16384, 0],
+      ["vector", 1016, 144, 0],
+      ["matvec", 16574, 16384, 0],
+      ["vector", 1386, 72, 0],
+      ["vector", 185, 32, 0],
+      ["matvec", 12478, 12288, 0],
+      ["update", 831, 0, 512],
+      ["update", 88, 0, 16],
+      ["vector", 110, 0, 0],
+      ["dotrows", 4287, 4096, 0],
+      ["vector", 2257, 0, 0],
+      ["vector", 339, 0, 0],
+      ["dotcols", 4287, 4096, 0],
+      ["vector", 120, 0, 0],
+      ["matvec", 4286, 4096, 0],
+      ["vector", 1477, 104, 0],
+      ["matvec", 16574, 16384, 0],
+      ["vector", 1016, 128, 0],
+      ["matvec", 16574, 16384, 0],
+      ["vector", 1386, 72, 0],
+      ["vector", 185, 32, 0],
+      ["matvec", 12478, 12288, 0],
+      ["update", 831, 0, 512],
+      ["update", 88, 0, 16],
+      ["vector", 110, 0, 0],
+      ["dotrows", 4287, 4096, 0],
+      ["vector", 2257, 0, 0],
+      ["vector", 339, 0, 0],
+      ["dotcols", 4287, 4096, 0],
+      ["vector", 120, 0, 0],
+      ["matvec", 4286, 4096, 0],
+      ["vector", 1477, 104, 0],
+      ["matvec", 16574, 16384, 0],
+      ["vector", 1016, 128, 0],
+      ["matvec", 16574, 16384, 0],
+      ["vector", 1386, 72, 0],
+      ["vector", 185, 32, 0],
+      ["matvec", 12478, 12288, 0],
+      ["update", 831, 0, 512],
+      ["update", 88, 0, 16],
+      ["vector", 110, 0, 0],
+      ["dotrows", 4287, 4096, 0],
+      ["vector", 2257, 0, 0],
+      ["vector", 339, 0, 0],
+      ["dotcols", 4287, 4096, 0],
+      ["vector", 120, 0, 0],
+      ["matvec", 4286, 4096, 0],
+      ["vector", 1477, 104, 0],
+      ["matvec", 16574, 16384, 0],
+      ["vector", 1016, 128, 0],
+      ["matvec", 16574, 16384, 0],
+      ["vector", 1386, 72, 0],
+      ["vector", 185, 32, 0],
+      ["matvec", 12478, 12288, 0],
+      ["update", 831, 0, 512],
+      ["update", 88, 0, 16],
+      ["vector", 110, 0, 0],
+      ["dotrows", 4287, 4096, 0],
+      ["vector", 2257, 0, 0],
+      ["vector", 339, 0, 0],
+      ["dotcols", 4287, 4096, 0],
+      ["vector", 120, 0, 0],
+      ["matvec", 4286, 4096, 0],
+      ["vector", 1477, 104, 0],
+      ["matvec", 16574, 16384, 0],
+      ["vector", 1016, 128, 0],
+      ["matvec", 16574, 16384, 0],
+      ["vector", 1386, 72, 0],
+      ["vector", 185, 32, 0],
+      ["matvec", 12478, 12288, 0],
+      ["update", 831, 0, 512],
+      ["update", 88, 0, 16],
+      ["vector", 110, 0, 0],
+      ["dotrows", 4287, 4096, 0],
+      ["vector", 2257, 0, 0],
+      ["vector", 339, 0, 0],
+      ["dotcols", 4287, 4096, 0],
+      ["vector", 120, 0, 0],
+      ["matvec", 4286, 4096, 0],
+      ["vector", 1477, 104, 0],
+      ["matvec", 16574, 16384, 0],
+      ["vector", 1016, 128, 0],
+      ["matvec", 16574, 16384, 0],
+      ["vector", 1386, 72, 0],
+      ["vector", 185, 32, 0],
+      ["matvec", 12478, 12288, 0],
+      ["update", 831, 0, 512],
+      ["update", 88, 0, 16],
+      ["vector", 110, 0, 0],
+      ["dotrows", 4287, 4096, 0],
+      ["vector", 2257, 0, 0],
+      ["vector", 339, 0, 0],
+      ["dotcols", 4287, 4096, 0],
+      ["vector", 120, 0, 0],
+      ["matvec", 4286, 4096, 0],
+      ["vector", 1477, 104, 0],
+      ["matvec", 16574, 16384, 0],
+      ["vector", 1016, 128, 0],
+      ["matvec", 16574, 16384, 0],
+      ["vector", 1386, 72, 0],
+      ["vector", 185, 32, 0],
+      ["matvec", 12478, 12288, 0],
+      ["update", 831, 0, 512],
+      ["update", 88, 0, 16],
+      ["vector", 110, 0, 0],
+      ["dotrows", 4287, 4096, 0],
+      ["vector", 2124, 0, 0],
+      ["vector", 488, 0, 0],
+      ["dotcols", 4287, 4096, 0],
+      ["vector", 120, 0, 0],
+      ["matvec", 4286, 4096, 0],
+      ["vector", 1465, 104, 0],
+      ["matvec", 16574, 16384, 0],
+      ["vector", 995, 128, 0],
+      ["matvec", 16574, 16384, 0],
+      ["vector", 1491, 104, 0],
+      ["rank", 26, 9, 0],
+      ["contract", 65264, 65024, 0],
+      ["rank", 175, 5, 0],
+      ["contract", 65264, 65024, 0],
+      ["rank", 230, 5, 0],
+      ["contract", 65264, 65024, 0],
+      ["rank", 232, 5, 0],
+      ["contract", 65264, 65024, 0],
+      ["rank", 230, 5, 0],
+      ["contract", 65264, 65024, 0],
+      ["rank", 232, 5, 0],
+      ["contract", 65264, 65024, 0],
+      ["rank", 230, 5, 0],
+      ["contract", 65264, 65024, 0],
+      ["rank", 232, 5, 0],
+      ["contract", 65264, 65024, 0],
+      ["rank", 230, 5, 0],
+      ["contract", 65264, 65024, 0],
+      ["rank", 232, 5, 0],
+      ["contract", 65264, 65024, 0],
+      ["rank", 230, 5, 0],
+      ["contract", 65264, 65024, 0],
+      ["rank", 232, 5, 0],
+      ["contract", 65264, 65024, 0],
+      ["rank", 230, 5, 0],
+      ["contract", 24304, 24064, 0],
+      ["rank", 232, 4, 0],
+      ["index", 543, 4, 0]
+    ]
+  },
+  "verification": {
+    "cases": 8,
+    "generated": 61,
+    "rtl_sram_snapshots": 1618,
+    "rtl_gap_seed": 1109,
+    "rtl_clocks": 61377626,
+    "boundary_kv_sha256": "fc18533bcc886f88f86b53f1270e244999f3573417b44656a3046e77e0aa9b08"
+  },
+  "paired_runs": {
+    "a5": {
+      "image": "fa2c7a1eb6da4df74686967117aacee958376688022e44f13b09000c1bb38a75",
+      "pre_tps": 17.48113406876076,
+      "dec_tps": 7.262570107525933,
+      "lm_ms": 73.975025625,
+      "lm_arch": 810454,
+      "pre_arch": 477925,
+      "gen_arch": 1341729
+    },
+    "g2319": {
+      "image": "2a763c8523ff2f764d84e1f2e57c4e9d474f0188c53ef60010e5f2d30fb586c0",
+      "pre_tps": 16.232673514834822,
+      "dec_tps": 7.463407966280454,
+      "lm_ms": 72.332380625,
+      "lm_arch": 804576,
+      "pre_arch": 520635,
+      "gen_arch": 1325656
+    },
+    "final": {
+      "image": "dafb69993a458567d7d18238b935984f7d0821c66f2495e21183a86735217192",
+      "pre_tps": 17.771901202446834,
+      "dec_tps": 7.394220843464349,
+      "lm_ms": 72.535890625,
+      "lm_arch": 810445,
+      "pre_arch": 479071,
+      "gen_arch": 1342860
+    }
+  }
+}

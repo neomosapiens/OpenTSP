@@ -1,0 +1,2292 @@
+{
+  "domain": "ai.onnx",
+  "operators": {
+    "Abs": {
+      "attributes": [],
+      "data_examples": [
+        "f32",
+        "f16",
+        "i32"
+      ],
+      "fixed_inputs": [],
+      "inputs": [
+        {
+          "name": "X",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Y",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "route": "primitive",
+      "since": 13
+    },
+    "Add": {
+      "attributes": [],
+      "data_examples": [
+        "f32",
+        "f16",
+        "i32"
+      ],
+      "fixed_inputs": [],
+      "inputs": [
+        {
+          "name": "A",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        },
+        {
+          "name": "B",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "C",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "route": "primitive",
+      "since": 14
+    },
+    "ArgMax": {
+      "attributes": [
+        "axis",
+        "keepdims",
+        "select_last_index"
+      ],
+      "data_examples": [
+        "f32"
+      ],
+      "fixed_inputs": [],
+      "inputs": [
+        {
+          "name": "data",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "outputs": [
+        {
+          "name": "reduced",
+          "presence": "Single",
+          "schema_type": "tensor(int64)",
+          "slot": 0
+        }
+      ],
+      "route": "decomposition",
+      "since": 13
+    },
+    "AveragePool": {
+      "attributes": [
+        "auto_pad",
+        "ceil_mode",
+        "count_include_pad",
+        "kernel_shape",
+        "pads",
+        "strides"
+      ],
+      "data_examples": [
+        "f32"
+      ],
+      "fixed_inputs": [],
+      "inputs": [
+        {
+          "name": "X",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Y",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "route": "primitive",
+      "since": 11
+    },
+    "BatchNormalization": {
+      "attributes": [
+        "epsilon",
+        "momentum",
+        "training_mode"
+      ],
+      "data_examples": [
+        "f32"
+      ],
+      "fixed_inputs": [],
+      "inputs": [
+        {
+          "name": "X",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        },
+        {
+          "name": "scale",
+          "presence": "Single",
+          "schema_type": "T1",
+          "slot": 1
+        },
+        {
+          "name": "B",
+          "presence": "Single",
+          "schema_type": "T1",
+          "slot": 2
+        },
+        {
+          "name": "input_mean",
+          "presence": "Single",
+          "schema_type": "T2",
+          "slot": 3
+        },
+        {
+          "name": "input_var",
+          "presence": "Single",
+          "schema_type": "T2",
+          "slot": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Y",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        },
+        {
+          "name": "running_mean",
+          "presence": "Optional",
+          "schema_type": "T2",
+          "slot": 1
+        },
+        {
+          "name": "running_var",
+          "presence": "Optional",
+          "schema_type": "T2",
+          "slot": 2
+        }
+      ],
+      "route": "decomposition",
+      "since": 15
+    },
+    "Cast": {
+      "attributes": [
+        "to"
+      ],
+      "data_examples": [
+        "f32",
+        "f16",
+        "i32",
+        "i8",
+        "i1"
+      ],
+      "fixed_inputs": [],
+      "inputs": [
+        {
+          "name": "input",
+          "presence": "Single",
+          "schema_type": "T1",
+          "slot": 0
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "presence": "Single",
+          "schema_type": "T2",
+          "slot": 0
+        }
+      ],
+      "route": "primitive",
+      "since": 13
+    },
+    "CastLike": {
+      "attributes": [],
+      "data_examples": [
+        "f32",
+        "f16",
+        "i32",
+        "i8",
+        "i1"
+      ],
+      "fixed_inputs": [],
+      "inputs": [
+        {
+          "name": "input",
+          "presence": "Single",
+          "schema_type": "T1",
+          "slot": 0
+        },
+        {
+          "name": "target_type",
+          "presence": "Single",
+          "schema_type": "T2",
+          "slot": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "presence": "Single",
+          "schema_type": "T2",
+          "slot": 0
+        }
+      ],
+      "route": "primitive",
+      "since": 15
+    },
+    "Ceil": {
+      "attributes": [],
+      "data_examples": [
+        "f32"
+      ],
+      "fixed_inputs": [
+        0
+      ],
+      "inputs": [
+        {
+          "name": "X",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Y",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "route": "primitive",
+      "since": 13
+    },
+    "Concat": {
+      "attributes": [
+        "axis"
+      ],
+      "data_examples": [
+        "f32",
+        "f16",
+        "i32"
+      ],
+      "fixed_inputs": [],
+      "inputs": [
+        {
+          "name": "inputs",
+          "presence": "Variadic",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "outputs": [
+        {
+          "name": "concat_result",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "route": "primitive",
+      "since": 13
+    },
+    "Constant": {
+      "attributes": [
+        "value",
+        "value_float",
+        "value_floats",
+        "value_int",
+        "value_ints"
+      ],
+      "data_examples": [
+        "f32"
+      ],
+      "fixed_inputs": [],
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "output",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "route": "primitive",
+      "since": 13
+    },
+    "ConstantOfShape": {
+      "attributes": [
+        "value"
+      ],
+      "data_examples": [
+        "f32"
+      ],
+      "fixed_inputs": [
+        0
+      ],
+      "inputs": [
+        {
+          "name": "input",
+          "presence": "Single",
+          "schema_type": "T1",
+          "slot": 0
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "presence": "Single",
+          "schema_type": "T2",
+          "slot": 0
+        }
+      ],
+      "route": "primitive",
+      "since": 9
+    },
+    "Conv": {
+      "attributes": [
+        "auto_pad",
+        "dilations",
+        "group",
+        "kernel_shape",
+        "pads",
+        "strides"
+      ],
+      "data_examples": [
+        "f32"
+      ],
+      "fixed_inputs": [],
+      "inputs": [
+        {
+          "name": "X",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        },
+        {
+          "name": "W",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 1
+        },
+        {
+          "name": "B",
+          "presence": "Optional",
+          "schema_type": "T",
+          "slot": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Y",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "route": "primitive",
+      "since": 11
+    },
+    "ConvTranspose": {
+      "attributes": [
+        "dilations",
+        "group",
+        "pads",
+        "strides"
+      ],
+      "data_examples": [
+        "f32"
+      ],
+      "fixed_inputs": [],
+      "inputs": [
+        {
+          "name": "X",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        },
+        {
+          "name": "W",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 1
+        },
+        {
+          "name": "B",
+          "presence": "Optional",
+          "schema_type": "T",
+          "slot": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Y",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "route": "decomposition",
+      "since": 11
+    },
+    "Cos": {
+      "attributes": [],
+      "data_examples": [
+        "f32"
+      ],
+      "fixed_inputs": [],
+      "inputs": [
+        {
+          "name": "input",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "route": "decomposition",
+      "since": 7
+    },
+    "CumSum": {
+      "attributes": [
+        "exclusive",
+        "reverse"
+      ],
+      "data_examples": [
+        "f32"
+      ],
+      "fixed_inputs": [
+        1
+      ],
+      "inputs": [
+        {
+          "name": "x",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        },
+        {
+          "name": "axis",
+          "presence": "Single",
+          "schema_type": "T2",
+          "slot": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "y",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "route": "decomposition",
+      "since": 14
+    },
+    "DequantizeLinear": {
+      "attributes": [
+        "axis"
+      ],
+      "data_examples": [
+        "i8"
+      ],
+      "fixed_inputs": [
+        1,
+        2
+      ],
+      "inputs": [
+        {
+          "name": "x",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        },
+        {
+          "name": "x_scale",
+          "presence": "Single",
+          "schema_type": "tensor(float)",
+          "slot": 1
+        },
+        {
+          "name": "x_zero_point",
+          "presence": "Optional",
+          "schema_type": "T",
+          "slot": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "y",
+          "presence": "Single",
+          "schema_type": "tensor(float)",
+          "slot": 0
+        }
+      ],
+      "route": "decomposition",
+      "since": 13
+    },
+    "Div": {
+      "attributes": [],
+      "data_examples": [
+        "f32",
+        "f16",
+        "i32"
+      ],
+      "fixed_inputs": [],
+      "inputs": [
+        {
+          "name": "A",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        },
+        {
+          "name": "B",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "C",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "route": "primitive",
+      "since": 14
+    },
+    "Einsum": {
+      "attributes": [
+        "equation"
+      ],
+      "data_examples": [
+        "f32"
+      ],
+      "fixed_inputs": [],
+      "inputs": [
+        {
+          "name": "Inputs",
+          "presence": "Variadic",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Output",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "route": "decomposition",
+      "since": 12
+    },
+    "Equal": {
+      "attributes": [],
+      "data_examples": [
+        "f32",
+        "f16",
+        "i32"
+      ],
+      "fixed_inputs": [],
+      "inputs": [
+        {
+          "name": "A",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        },
+        {
+          "name": "B",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "C",
+          "presence": "Single",
+          "schema_type": "T1",
+          "slot": 0
+        }
+      ],
+      "route": "primitive",
+      "since": 13
+    },
+    "Erf": {
+      "attributes": [],
+      "data_examples": [
+        "f32"
+      ],
+      "fixed_inputs": [],
+      "inputs": [
+        {
+          "name": "input",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "route": "decomposition",
+      "since": 13
+    },
+    "Exp": {
+      "attributes": [],
+      "data_examples": [
+        "f32",
+        "f16"
+      ],
+      "fixed_inputs": [],
+      "inputs": [
+        {
+          "name": "input",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "route": "primitive",
+      "since": 13
+    },
+    "Expand": {
+      "attributes": [],
+      "data_examples": [
+        "f32",
+        "f16",
+        "i32"
+      ],
+      "fixed_inputs": [
+        1
+      ],
+      "inputs": [
+        {
+          "name": "input",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        },
+        {
+          "name": "shape",
+          "presence": "Single",
+          "schema_type": "tensor(int64)",
+          "slot": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "route": "primitive",
+      "since": 13
+    },
+    "Flatten": {
+      "attributes": [
+        "axis"
+      ],
+      "data_examples": [
+        "f32",
+        "f16",
+        "i32"
+      ],
+      "fixed_inputs": [],
+      "inputs": [
+        {
+          "name": "input",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "route": "primitive",
+      "since": 13
+    },
+    "Gather": {
+      "attributes": [
+        "axis"
+      ],
+      "data_examples": [
+        "f32",
+        "f16",
+        "i32"
+      ],
+      "fixed_inputs": [],
+      "inputs": [
+        {
+          "name": "data",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        },
+        {
+          "name": "indices",
+          "presence": "Single",
+          "schema_type": "Tind",
+          "slot": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "route": "primitive",
+      "since": 13
+    },
+    "GatherElements": {
+      "attributes": [
+        "axis"
+      ],
+      "data_examples": [
+        "f32"
+      ],
+      "fixed_inputs": [
+        1
+      ],
+      "inputs": [
+        {
+          "name": "data",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        },
+        {
+          "name": "indices",
+          "presence": "Single",
+          "schema_type": "Tind",
+          "slot": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "route": "decomposition",
+      "since": 13
+    },
+    "Gemm": {
+      "attributes": [
+        "alpha",
+        "beta",
+        "transA",
+        "transB"
+      ],
+      "data_examples": [
+        "f32",
+        "f16"
+      ],
+      "fixed_inputs": [],
+      "inputs": [
+        {
+          "name": "A",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        },
+        {
+          "name": "B",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 1
+        },
+        {
+          "name": "C",
+          "presence": "Optional",
+          "schema_type": "T",
+          "slot": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Y",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "route": "primitive",
+      "since": 13
+    },
+    "GlobalAveragePool": {
+      "attributes": [],
+      "data_examples": [
+        "f32"
+      ],
+      "fixed_inputs": [],
+      "inputs": [
+        {
+          "name": "X",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Y",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "route": "decomposition",
+      "since": 1
+    },
+    "Greater": {
+      "attributes": [],
+      "data_examples": [
+        "f32",
+        "f16",
+        "i32"
+      ],
+      "fixed_inputs": [],
+      "inputs": [
+        {
+          "name": "A",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        },
+        {
+          "name": "B",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "C",
+          "presence": "Single",
+          "schema_type": "T1",
+          "slot": 0
+        }
+      ],
+      "route": "primitive",
+      "since": 13
+    },
+    "GreaterOrEqual": {
+      "attributes": [],
+      "data_examples": [
+        "f32",
+        "f16",
+        "i32"
+      ],
+      "fixed_inputs": [],
+      "inputs": [
+        {
+          "name": "A",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        },
+        {
+          "name": "B",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "C",
+          "presence": "Single",
+          "schema_type": "T1",
+          "slot": 0
+        }
+      ],
+      "route": "primitive",
+      "since": 16
+    },
+    "Identity": {
+      "attributes": [],
+      "data_examples": [
+        "f32",
+        "f16",
+        "i32"
+      ],
+      "fixed_inputs": [],
+      "inputs": [
+        {
+          "name": "input",
+          "presence": "Single",
+          "schema_type": "V",
+          "slot": 0
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "presence": "Single",
+          "schema_type": "V",
+          "slot": 0
+        }
+      ],
+      "route": "primitive",
+      "since": 16
+    },
+    "Less": {
+      "attributes": [],
+      "data_examples": [
+        "f32",
+        "f16",
+        "i32"
+      ],
+      "fixed_inputs": [],
+      "inputs": [
+        {
+          "name": "A",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        },
+        {
+          "name": "B",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "C",
+          "presence": "Single",
+          "schema_type": "T1",
+          "slot": 0
+        }
+      ],
+      "route": "primitive",
+      "since": 13
+    },
+    "LessOrEqual": {
+      "attributes": [],
+      "data_examples": [
+        "f32",
+        "f16",
+        "i32"
+      ],
+      "fixed_inputs": [],
+      "inputs": [
+        {
+          "name": "A",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        },
+        {
+          "name": "B",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "C",
+          "presence": "Single",
+          "schema_type": "T1",
+          "slot": 0
+        }
+      ],
+      "route": "primitive",
+      "since": 16
+    },
+    "Log": {
+      "attributes": [],
+      "data_examples": [
+        "f32",
+        "f16"
+      ],
+      "fixed_inputs": [],
+      "inputs": [
+        {
+          "name": "input",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "route": "primitive",
+      "since": 13
+    },
+    "MatMul": {
+      "attributes": [],
+      "data_examples": [
+        "f32",
+        "f16",
+        "i32"
+      ],
+      "fixed_inputs": [],
+      "inputs": [
+        {
+          "name": "A",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        },
+        {
+          "name": "B",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Y",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "route": "primitive",
+      "since": 13
+    },
+    "Max": {
+      "attributes": [],
+      "data_examples": [
+        "f32",
+        "f16",
+        "i32"
+      ],
+      "fixed_inputs": [],
+      "inputs": [
+        {
+          "name": "data_0",
+          "presence": "Variadic",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "outputs": [
+        {
+          "name": "max",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "route": "primitive",
+      "since": 13
+    },
+    "MaxPool": {
+      "attributes": [
+        "auto_pad",
+        "ceil_mode",
+        "dilations",
+        "kernel_shape",
+        "pads",
+        "storage_order",
+        "strides"
+      ],
+      "data_examples": [
+        "f32"
+      ],
+      "fixed_inputs": [],
+      "inputs": [
+        {
+          "name": "X",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Y",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        },
+        {
+          "name": "Indices",
+          "presence": "Optional",
+          "schema_type": "I",
+          "slot": 1
+        }
+      ],
+      "route": "primitive",
+      "since": 12
+    },
+    "Min": {
+      "attributes": [],
+      "data_examples": [
+        "f32",
+        "f16",
+        "i32"
+      ],
+      "fixed_inputs": [],
+      "inputs": [
+        {
+          "name": "data_0",
+          "presence": "Variadic",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "outputs": [
+        {
+          "name": "min",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "route": "primitive",
+      "since": 13
+    },
+    "Mul": {
+      "attributes": [],
+      "data_examples": [
+        "f32",
+        "f16",
+        "i32"
+      ],
+      "fixed_inputs": [],
+      "inputs": [
+        {
+          "name": "A",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        },
+        {
+          "name": "B",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "C",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "route": "primitive",
+      "since": 14
+    },
+    "Neg": {
+      "attributes": [],
+      "data_examples": [
+        "f32",
+        "f16",
+        "i32"
+      ],
+      "fixed_inputs": [],
+      "inputs": [
+        {
+          "name": "X",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Y",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "route": "primitive",
+      "since": 13
+    },
+    "Pad": {
+      "attributes": [
+        "mode"
+      ],
+      "data_examples": [
+        "f32",
+        "f16",
+        "i32"
+      ],
+      "fixed_inputs": [
+        1,
+        3
+      ],
+      "inputs": [
+        {
+          "name": "data",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        },
+        {
+          "name": "pads",
+          "presence": "Single",
+          "schema_type": "tensor(int64)",
+          "slot": 1
+        },
+        {
+          "name": "constant_value",
+          "presence": "Optional",
+          "schema_type": "T",
+          "slot": 2
+        },
+        {
+          "name": "axes",
+          "presence": "Optional",
+          "schema_type": "Tind",
+          "slot": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "route": "primitive",
+      "since": 18
+    },
+    "Pow": {
+      "attributes": [],
+      "data_examples": [
+        "f32",
+        "f16",
+        "i32"
+      ],
+      "fixed_inputs": [
+        1
+      ],
+      "inputs": [
+        {
+          "name": "X",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        },
+        {
+          "name": "Y",
+          "presence": "Single",
+          "schema_type": "T1",
+          "slot": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Z",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "route": "primitive",
+      "since": 15
+    },
+    "QuantizeLinear": {
+      "attributes": [
+        "axis"
+      ],
+      "data_examples": [
+        "f32"
+      ],
+      "fixed_inputs": [
+        1,
+        2
+      ],
+      "inputs": [
+        {
+          "name": "x",
+          "presence": "Single",
+          "schema_type": "T1",
+          "slot": 0
+        },
+        {
+          "name": "y_scale",
+          "presence": "Single",
+          "schema_type": "tensor(float)",
+          "slot": 1
+        },
+        {
+          "name": "y_zero_point",
+          "presence": "Optional",
+          "schema_type": "T2",
+          "slot": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "y",
+          "presence": "Single",
+          "schema_type": "T2",
+          "slot": 0
+        }
+      ],
+      "route": "decomposition",
+      "since": 13
+    },
+    "Range": {
+      "attributes": [],
+      "data_examples": [
+        "f32"
+      ],
+      "fixed_inputs": [
+        0,
+        1,
+        2
+      ],
+      "inputs": [
+        {
+          "name": "start",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        },
+        {
+          "name": "limit",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 1
+        },
+        {
+          "name": "delta",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "route": "primitive",
+      "since": 11
+    },
+    "Reciprocal": {
+      "attributes": [],
+      "data_examples": [
+        "f32",
+        "f16"
+      ],
+      "fixed_inputs": [],
+      "inputs": [
+        {
+          "name": "X",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Y",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "route": "primitive",
+      "since": 13
+    },
+    "ReduceMax": {
+      "attributes": [
+        "keepdims",
+        "noop_with_empty_axes"
+      ],
+      "data_examples": [
+        "f32",
+        "f16",
+        "i32"
+      ],
+      "fixed_inputs": [
+        1
+      ],
+      "inputs": [
+        {
+          "name": "data",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        },
+        {
+          "name": "axes",
+          "presence": "Optional",
+          "schema_type": "tensor(int64)",
+          "slot": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "reduced",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "route": "primitive",
+      "since": 18
+    },
+    "ReduceMean": {
+      "attributes": [
+        "keepdims",
+        "noop_with_empty_axes"
+      ],
+      "data_examples": [
+        "f32",
+        "f16",
+        "i32"
+      ],
+      "fixed_inputs": [
+        1
+      ],
+      "inputs": [
+        {
+          "name": "data",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        },
+        {
+          "name": "axes",
+          "presence": "Optional",
+          "schema_type": "tensor(int64)",
+          "slot": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "reduced",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "route": "primitive",
+      "since": 18
+    },
+    "ReduceMin": {
+      "attributes": [
+        "keepdims",
+        "noop_with_empty_axes"
+      ],
+      "data_examples": [
+        "f32",
+        "f16",
+        "i32"
+      ],
+      "fixed_inputs": [
+        1
+      ],
+      "inputs": [
+        {
+          "name": "data",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        },
+        {
+          "name": "axes",
+          "presence": "Optional",
+          "schema_type": "tensor(int64)",
+          "slot": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "reduced",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "route": "primitive",
+      "since": 18
+    },
+    "ReduceSum": {
+      "attributes": [
+        "keepdims",
+        "noop_with_empty_axes"
+      ],
+      "data_examples": [
+        "f32",
+        "f16",
+        "i32"
+      ],
+      "fixed_inputs": [
+        1
+      ],
+      "inputs": [
+        {
+          "name": "data",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        },
+        {
+          "name": "axes",
+          "presence": "Optional",
+          "schema_type": "tensor(int64)",
+          "slot": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "reduced",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "route": "primitive",
+      "since": 13
+    },
+    "Relu": {
+      "attributes": [],
+      "data_examples": [
+        "f32",
+        "f16",
+        "i32"
+      ],
+      "fixed_inputs": [],
+      "inputs": [
+        {
+          "name": "X",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Y",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "route": "primitive",
+      "since": 14
+    },
+    "Reshape": {
+      "attributes": [
+        "allowzero"
+      ],
+      "data_examples": [
+        "f32",
+        "f16",
+        "i32"
+      ],
+      "fixed_inputs": [
+        1
+      ],
+      "inputs": [
+        {
+          "name": "data",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        },
+        {
+          "name": "shape",
+          "presence": "Single",
+          "schema_type": "tensor(int64)",
+          "slot": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "reshaped",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "route": "primitive",
+      "since": 14
+    },
+    "Resize": {
+      "attributes": [
+        "coordinate_transformation_mode",
+        "mode",
+        "nearest_mode"
+      ],
+      "data_examples": [
+        "f32"
+      ],
+      "fixed_inputs": [
+        2
+      ],
+      "inputs": [
+        {
+          "name": "X",
+          "presence": "Single",
+          "schema_type": "T1",
+          "slot": 0
+        },
+        {
+          "name": "roi",
+          "presence": "Optional",
+          "schema_type": "T2",
+          "slot": 1
+        },
+        {
+          "name": "scales",
+          "presence": "Optional",
+          "schema_type": "tensor(float)",
+          "slot": 2
+        },
+        {
+          "name": "sizes",
+          "presence": "Optional",
+          "schema_type": "tensor(int64)",
+          "slot": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Y",
+          "presence": "Single",
+          "schema_type": "T1",
+          "slot": 0
+        }
+      ],
+      "route": "decomposition",
+      "since": 18
+    },
+    "ScatterElements": {
+      "attributes": [
+        "axis",
+        "reduction"
+      ],
+      "data_examples": [
+        "f32"
+      ],
+      "fixed_inputs": [
+        1
+      ],
+      "inputs": [
+        {
+          "name": "data",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        },
+        {
+          "name": "indices",
+          "presence": "Single",
+          "schema_type": "Tind",
+          "slot": 1
+        },
+        {
+          "name": "updates",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "route": "decomposition",
+      "since": 18
+    },
+    "Shape": {
+      "attributes": [
+        "end",
+        "start"
+      ],
+      "data_examples": [
+        "f32"
+      ],
+      "fixed_inputs": [],
+      "inputs": [
+        {
+          "name": "data",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "outputs": [
+        {
+          "name": "shape",
+          "presence": "Single",
+          "schema_type": "T1",
+          "slot": 0
+        }
+      ],
+      "route": "primitive",
+      "since": 15
+    },
+    "Sigmoid": {
+      "attributes": [],
+      "data_examples": [
+        "f32",
+        "f16"
+      ],
+      "fixed_inputs": [],
+      "inputs": [
+        {
+          "name": "X",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Y",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "route": "primitive",
+      "since": 13
+    },
+    "Sin": {
+      "attributes": [],
+      "data_examples": [
+        "f32"
+      ],
+      "fixed_inputs": [],
+      "inputs": [
+        {
+          "name": "input",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "route": "decomposition",
+      "since": 7
+    },
+    "Size": {
+      "attributes": [],
+      "data_examples": [
+        "f32"
+      ],
+      "fixed_inputs": [],
+      "inputs": [
+        {
+          "name": "data",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "outputs": [
+        {
+          "name": "size",
+          "presence": "Single",
+          "schema_type": "T1",
+          "slot": 0
+        }
+      ],
+      "route": "primitive",
+      "since": 13
+    },
+    "Slice": {
+      "attributes": [],
+      "data_examples": [
+        "f32",
+        "f16",
+        "i32"
+      ],
+      "fixed_inputs": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "inputs": [
+        {
+          "name": "data",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        },
+        {
+          "name": "starts",
+          "presence": "Single",
+          "schema_type": "Tind",
+          "slot": 1
+        },
+        {
+          "name": "ends",
+          "presence": "Single",
+          "schema_type": "Tind",
+          "slot": 2
+        },
+        {
+          "name": "axes",
+          "presence": "Optional",
+          "schema_type": "Tind",
+          "slot": 3
+        },
+        {
+          "name": "steps",
+          "presence": "Optional",
+          "schema_type": "Tind",
+          "slot": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "route": "primitive",
+      "since": 13
+    },
+    "Softmax": {
+      "attributes": [
+        "axis"
+      ],
+      "data_examples": [
+        "f32",
+        "f16"
+      ],
+      "fixed_inputs": [],
+      "inputs": [
+        {
+          "name": "input",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "route": "primitive",
+      "since": 13
+    },
+    "Split": {
+      "attributes": [
+        "axis",
+        "num_outputs"
+      ],
+      "data_examples": [
+        "f32"
+      ],
+      "fixed_inputs": [
+        1
+      ],
+      "inputs": [
+        {
+          "name": "input",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        },
+        {
+          "name": "split",
+          "presence": "Optional",
+          "schema_type": "tensor(int64)",
+          "slot": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "outputs",
+          "presence": "Variadic",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "route": "decomposition",
+      "since": 18
+    },
+    "Sqrt": {
+      "attributes": [],
+      "data_examples": [
+        "f32",
+        "f16"
+      ],
+      "fixed_inputs": [],
+      "inputs": [
+        {
+          "name": "X",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Y",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "route": "primitive",
+      "since": 13
+    },
+    "Squeeze": {
+      "attributes": [],
+      "data_examples": [
+        "f32",
+        "f16",
+        "i32"
+      ],
+      "fixed_inputs": [
+        1
+      ],
+      "inputs": [
+        {
+          "name": "data",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        },
+        {
+          "name": "axes",
+          "presence": "Optional",
+          "schema_type": "tensor(int64)",
+          "slot": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "squeezed",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "route": "primitive",
+      "since": 13
+    },
+    "Sub": {
+      "attributes": [],
+      "data_examples": [
+        "f32",
+        "f16",
+        "i32"
+      ],
+      "fixed_inputs": [],
+      "inputs": [
+        {
+          "name": "A",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        },
+        {
+          "name": "B",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "C",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "route": "primitive",
+      "since": 14
+    },
+    "Sum": {
+      "attributes": [],
+      "data_examples": [
+        "f32",
+        "f16",
+        "i32"
+      ],
+      "fixed_inputs": [],
+      "inputs": [
+        {
+          "name": "data_0",
+          "presence": "Variadic",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "outputs": [
+        {
+          "name": "sum",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "route": "primitive",
+      "since": 13
+    },
+    "Tanh": {
+      "attributes": [],
+      "data_examples": [
+        "f32",
+        "f16"
+      ],
+      "fixed_inputs": [],
+      "inputs": [
+        {
+          "name": "input",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "route": "primitive",
+      "since": 13
+    },
+    "TopK": {
+      "attributes": [
+        "axis",
+        "largest",
+        "sorted"
+      ],
+      "data_examples": [
+        "f32"
+      ],
+      "fixed_inputs": [
+        1
+      ],
+      "inputs": [
+        {
+          "name": "X",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        },
+        {
+          "name": "K",
+          "presence": "Single",
+          "schema_type": "tensor(int64)",
+          "slot": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Values",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        },
+        {
+          "name": "Indices",
+          "presence": "Single",
+          "schema_type": "I",
+          "slot": 1
+        }
+      ],
+      "route": "decomposition",
+      "since": 11
+    },
+    "Transpose": {
+      "attributes": [
+        "perm"
+      ],
+      "data_examples": [
+        "f32",
+        "f16",
+        "i32"
+      ],
+      "fixed_inputs": [],
+      "inputs": [
+        {
+          "name": "data",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "outputs": [
+        {
+          "name": "transposed",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "route": "primitive",
+      "since": 13
+    },
+    "Unsqueeze": {
+      "attributes": [],
+      "data_examples": [
+        "f32",
+        "f16",
+        "i32"
+      ],
+      "fixed_inputs": [
+        1
+      ],
+      "inputs": [
+        {
+          "name": "data",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        },
+        {
+          "name": "axes",
+          "presence": "Single",
+          "schema_type": "tensor(int64)",
+          "slot": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "expanded",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "route": "primitive",
+      "since": 13
+    },
+    "Where": {
+      "attributes": [],
+      "data_examples": [
+        "f32",
+        "f16",
+        "i32"
+      ],
+      "fixed_inputs": [],
+      "inputs": [
+        {
+          "name": "condition",
+          "presence": "Single",
+          "schema_type": "B",
+          "slot": 0
+        },
+        {
+          "name": "X",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 1
+        },
+        {
+          "name": "Y",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "presence": "Single",
+          "schema_type": "T",
+          "slot": 0
+        }
+      ],
+      "route": "primitive",
+      "since": 16
+    }
+  },
+  "opset": 18,
+  "version": 1
+}

@@ -86,10 +86,11 @@ def test_case_dumps_what_reference_expects(p, pos):
 
 
 def test_every_queue_fits_or_is_paged(p):
-    """After the pager no initial image exceeds icu.iq_depth, and the permuters (SXM.W.PRM) are among the paged queues."""
+    """After the pager no initial image exceeds icu.iq_depth. The long queues are paged; the permuters (SXM.W.PRM), one trip
+    per total, are short enough to be loaded whole (the step, with eight layers of them, pages them: test_step.py)."""
     from opentsp_tools import pager
     text, case = eb.build(p, 0)
-    assert 124 in case["golden"]["paged_queues"]
+    assert case["golden"]["paged_queues"] and 124 not in case["golden"]["paged_queues"]
     assert case["expect"]["lints"] == []
     cap = pager.Geometry(p).cap
     units = case["golden"]["max_initial_units"]

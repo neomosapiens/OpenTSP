@@ -1,0 +1,23 @@
+[
+  {"id": "add", "group": "Start here", "title": "Add two vectors", "source": "add.ots", "data": "add.txt"},
+  {"id": "late", "group": "Start here", "title": "One cycle late (repair it)", "source": "late.ots", "data": "late.txt"},
+  {"id": "chain", "group": "Start here", "title": "Chained arithmetic: w + (x·y − z), i32", "case": "basic/vxm_chain.mini"},
+  {"id": "matmul", "group": "Matrix unit", "title": "Matrix × vector, i8 (16 lanes)", "case": "mxm/matmul_i8.mini"},
+  {"id": "matmul-ref", "group": "Matrix unit", "title": "Matrix × vector, i8 (320 lanes)", "case": "mxm/matmul_i8.ref"},
+  {"id": "matmul-f16", "group": "Matrix unit", "title": "Matrix × vector, f16 (320 lanes)", "case": "model/ts_matvec_f16.ref"},
+  {"id": "loops", "group": "Memory and control", "title": "Address loops: strided and descending", "case": "mem/agt_step.mini"},
+  {"id": "scatter", "group": "Memory and control", "title": "Gather and scatter", "case": "mem/gather_scatter.mini"},
+  {"id": "barrier", "group": "Memory and control", "title": "Two phases joined by Sync and Notify", "case": "control/barrier_pipeline.mini"},
+  {"id": "pager", "group": "Memory and control", "title": "A program longer than its instruction queues", "case": "pager/long_vxm.mini"},
+  {"id": "host", "group": "Memory and control", "title": "Echo vectors to the host over PCIe", "case": "ship/ts_pci_echo.ref"},
+  {"id": "transpose", "group": "Switch unit", "title": "Transpose 16 × 16", "case": "sxm/transpose16.mini"},
+  {"id": "rotate", "group": "Switch unit", "title": "Rotate, with one operand out of range", "case": "sxm/rotate.mini"},
+  {"id": "gelu", "group": "Transformer kernels", "title": "GELU, f16 and f32", "case": "vxm/gelu_tanh.mini"},
+  {"id": "layernorm", "group": "Transformer kernels", "title": "LayerNorm of 64 lanes, f32", "case": "model/ts_layernorm.ref"},
+  {"id": "softmax", "group": "Transformer kernels", "title": "Softmax over 64-lane segments, f32", "case": "model/ts_softmax.ref"},
+  {"id": "scores", "group": "Transformer kernels", "title": "Attention scores: q · Kᵀ for 16 heads", "case": "model/ts_scores.ref"},
+  {"id": "block", "group": "Transformer kernels", "title": "A whole transformer block, one token", "case": "model/ts_block_p15.ref"},
+  {"id": "timing", "group": "Diagnostics", "title": "Late reads and colliding writes", "case": "negative/stream_timing.mini"},
+  {"id": "banks", "group": "Diagnostics", "title": "Read and write in one bank", "case": "mem/rw_pair.mini"},
+  {"id": "refused", "group": "Diagnostics", "title": "A bundle the assembler refuses", "case": "mem/rw_pair_static.mini"}
+]

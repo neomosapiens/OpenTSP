@@ -1,0 +1,164 @@
+{
+  "version": 1,
+  "clock_hz": 1000000000,
+  "clock_domain": "device_cycles@1.0GHz_modeled",
+  "incumbent": {
+    "revision": "4aea5c1751d9ffda6b2c7504fdfe7233a0bb411d",
+    "evidence": "incumbent revision 4aea5c1751d9ffda6b2c7504fdfe7233a0bb411d binary checksums pinned below",
+    "sha256": {
+      "tspc-import": "1f6f28e178d0dc09dbd4f5e09d315da67cd4b911854fff76e886abbdf5f4bdee",
+      "tspc-opt": "5c4e857c9c31be4a4936e2a3409d048742f5a82a93efbda666891aafb6462498",
+      "tspc-sched": "180fb509c9218279e4e7a12762d3991898408147c734bd781f2aa656229e88d0"
+    }
+  },
+  "model_configs": {
+    "tinystories_8L": {
+      "activation_function": "gelu_new",
+      "architectures": ["GPT2LMHeadModel"],
+      "model_type": "gpt2",
+      "n_embd": 64,
+      "n_head": 16,
+      "n_layer": 8,
+      "n_positions": 512,
+      "vocab_size": 1024,
+      "layer_norm_epsilon": 1e-5,
+      "tie_word_embeddings": true
+    },
+    "gpt2_base": {
+      "activation_function": "gelu_new",
+      "architectures": ["GPT2LMHeadModel"],
+      "model_type": "gpt2",
+      "n_embd": 768,
+      "n_head": 12,
+      "n_layer": 12,
+      "n_ctx": 512,
+      "n_positions": 512,
+      "vocab_size": 1024,
+      "layer_norm_epsilon": 1e-5,
+      "tie_word_embeddings": true
+    },
+    "qwen3_gqa": {
+      "architectures": ["Qwen3ForCausalLM"],
+      "model_type": "qwen3",
+      "hidden_act": "silu",
+      "hidden_size": 1024,
+      "intermediate_size": 3072,
+      "num_attention_heads": 16,
+      "num_key_value_heads": 8,
+      "head_dim": 128,
+      "num_hidden_layers": 28,
+      "max_position_embeddings": 1024,
+      "rms_norm_eps": 1e-6,
+      "rope_theta": 1000000.0,
+      "tie_word_embeddings": true,
+      "vocab_size": 1024
+    },
+    "hybrid_4L_pp2": {
+      "model_type": "qwen3_5_text",
+      "architectures": ["Qwen3_5ForCausalLM"],
+      "hidden_size": 16,
+      "intermediate_size": 32,
+      "vocab_size": 32,
+      "num_hidden_layers": 4,
+      "num_attention_heads": 2,
+      "num_key_value_heads": 1,
+      "head_dim": 8,
+      "linear_num_key_heads": 2,
+      "linear_num_value_heads": 2,
+      "linear_key_head_dim": 4,
+      "linear_value_head_dim": 4,
+      "linear_conv_kernel_dim": 4,
+      "partial_rotary_factor": 0.5,
+      "rope_theta": 10000.0,
+      "rms_norm_eps": 1e-6,
+      "tie_word_embeddings": true,
+      "layer_types": ["linear_attention", "linear_attention", "linear_attention", "full_attention"]
+    }
+  },
+  "development_cohorts": {
+    "latency_and_throughput": [
+      {"id": "tinystories_8L_s2_g2", "family": "dense_decoder", "model": "tinystories_small", "kind": "transformer_system", "cfg": "tinystories_8L", "layers": 8, "rows": 4, "slots": 64, "profile": "ref", "stages": 2, "groups": 2, "weight_banks": 1},
+      {"id": "tinystories_8L_s4_g2", "family": "dense_decoder", "model": "tinystories_small", "kind": "transformer_system", "cfg": "tinystories_8L", "layers": 8, "rows": 4, "slots": 64, "profile": "ref", "stages": 4, "groups": 2, "weight_banks": 1},
+      {"id": "gpt2_6L_r1", "family": "dense_decoder", "model": "gpt2_dense", "kind": "transformer_system", "cfg": "gpt2_base", "layers": 6, "rows": 1, "slots": 64, "profile": "ref", "stages": 0, "groups": 1, "weight_banks": 1},
+      {"id": "hybrid_4L_pp2", "family": "hybrid_decoder", "model": "hybrid_w4a8", "kind": "hybrid_system", "cfg": "hybrid_4L_pp2", "rows": 2, "slots": 96, "state_slots": 4, "profile": "ref", "stages": 2, "groups": 1, "weight_banks": 1, "iss_verify": true},
+      {"id": "unfamiliar_rmsnorm_swiglu", "family": "onnx_compute", "model": "rmsnorm_swiglu", "kind": "onnx_iss", "profile": "mini"},
+      {"id": "redundant_matmul_4x64", "family": "onnx_compute", "model": "redundant_ffn", "kind": "onnx_system_iss", "profile": "mini"},
+      {"id": "transpose_3x129", "family": "movement_layout", "model": "transpose_mini", "kind": "tensor_transpose_iss", "shape": [3, 129], "profile": "mini"},
+      {"id": "transpose_3x97", "family": "movement_layout", "model": "transpose_mini", "kind": "tensor_transpose_iss", "shape": [3, 97], "profile": "mini"}
+    ],
+    "memory_constrained": [
+      {"id": "transpose_3x129", "family": "movement_layout", "model": "transpose_mini", "metric": "peak_live_sram_bytes"},
+      {"id": "transpose_3x97", "family": "movement_layout", "model": "transpose_mini", "metric": "peak_live_sram_bytes"},
+      {"id": "unfamiliar_rmsnorm_swiglu", "family": "onnx_compute", "model": "rmsnorm_swiglu", "metric": "peak_live_sram_bytes"},
+      {"id": "redundant_matmul_4x64", "family": "onnx_compute", "model": "redundant_ffn", "metric": "peak_live_sram_bytes"},
+      {"id": "pipe_16_s4_unif", "family": "pipeline_micro", "model": "matvec_chain_16", "kind": "pipeline_mlir", "n_matvecs": 16, "heavy": false, "profile": "mini", "stages": 4, "metric": "peak_live_sram_bytes"},
+      {"id": "pipe_64_s4_heavy", "family": "pipeline_micro", "model": "matvec_chain_64", "kind": "pipeline_mlir", "n_matvecs": 64, "heavy": true, "profile": "mini", "stages": 4, "metric": "peak_live_sram_bytes"},
+      {"id": "pipe_128_s8_heavy", "family": "pipeline_micro", "model": "matvec_chain_128", "kind": "pipeline_mlir", "n_matvecs": 128, "heavy": true, "profile": "mini", "stages": 8, "metric": "peak_live_sram_bytes"},
+      {"id": "hybrid_4L_pp2", "family": "hybrid_decoder", "model": "hybrid_w4a8", "metric": "peak_live_sram_bytes"}
+    ],
+    "chip_reduction_witness": {
+      "id": "gpt2_6L_r1",
+      "description": "Matched --weight-banks=1 ref deployment on 6-layer GPT-2 (Bank-0 constant dedup + tail-slice preload fits on 1 chip instead of 2)",
+      "iss_verify": true
+    },
+    "traffic": [
+      {"id": "gpt2_6L_r1", "family": "dense_decoder", "model": "gpt2_dense"},
+      {"id": "gpt2_8L_r1", "family": "dense_decoder", "model": "gpt2_dense", "kind": "transformer_system", "cfg": "gpt2_base", "layers": 8, "rows": 1, "slots": 64, "profile": "ref", "stages": 0, "groups": 1, "weight_banks": 1},
+      {"id": "qwen3_4L_r1", "family": "dense_decoder", "model": "qwen3_gqa", "kind": "transformer_system", "cfg": "qwen3_gqa", "layers": 4, "rows": 1, "slots": 64, "profile": "ref", "stages": 0, "groups": 1, "weight_banks": 1},
+      {"id": "tinystories_8L_s2_g2", "family": "dense_decoder", "model": "tinystories_small"},
+      {"id": "hybrid_4L_pp2", "family": "hybrid_decoder", "model": "hybrid_w4a8"},
+      {"id": "pipe_16_s4_unif", "family": "pipeline_micro", "model": "matvec_chain_16"},
+      {"id": "pipe_64_s4_heavy", "family": "pipeline_micro", "model": "matvec_chain_64"},
+      {"id": "pipe_128_s8_heavy", "family": "pipeline_micro", "model": "matvec_chain_128"}
+    ],
+    "utilization": [
+      {"id": "gpt2_6L_r1", "family": "dense_decoder", "model": "gpt2_dense"},
+      {"id": "gpt2_8L_r1", "family": "dense_decoder", "model": "gpt2_dense"},
+      {"id": "tinystories_8L_s2_g2", "family": "dense_decoder", "model": "tinystories_small"},
+      {"id": "tinystories_8L_s4_g2", "family": "dense_decoder", "model": "tinystories_small"},
+      {"id": "hybrid_4L_pp2", "family": "hybrid_decoder", "model": "hybrid_w4a8"},
+      {"id": "pipe_16_s4_unif", "family": "pipeline_micro", "model": "matvec_chain_16"},
+      {"id": "pipe_64_s4_heavy", "family": "pipeline_micro", "model": "matvec_chain_64"},
+      {"id": "pipe_128_s8_heavy", "family": "pipeline_micro", "model": "matvec_chain_128"}
+    ],
+    "compiler_scaling": {
+      "paired_repetitions": 10,
+      "seed": 7701,
+      "cases": [
+        "hybrid_4L_pp2",
+        "tinystories_8L_s2_g2",
+        "qwen3_4L_r1",
+        "gpt2_8L_r1",
+        "redundant_matmul_4x64",
+        "pipe_128_s8_heavy"
+      ]
+    },
+    "serving": {
+      "regimes": ["steady_poisson", "bursty_mmpp", "long_context_short_gen"],
+      "windows_per_regime": 30,
+      "arrivals_per_window": 36,
+      "bootstrap_replicates": 10000,
+      "bootstrap_seed": 7001,
+      "load_grid_rps": [80, 140, 200, 260, 320, 380, 440, 500, 560, 620, 680, 740],
+      "ttft_slo_ms": 25.0,
+      "itl_slo_ms": 3.5,
+      "e2e_slo_ms": 60.0,
+      "min_joint_success": 0.95,
+      "deployments": ["hybrid_4L_pp2", "tinystories_8L_s2_g2", "gpt2_6L_r1"]
+    }
+  },
+  "reserved_heldout_cohorts_for_8d": {
+    "description": "Disjoint workloads, shapes, and serving seeds held out exclusively for deferred qualification",
+    "models": [
+      "Qwen3.5-2B-W4A8-PP16-test-w15",
+      "DeepSeek-V4.1-Flash-FP8",
+      "Kimi-K3-FP8",
+      "gpt2-medium-full",
+      "Qwen3-0.6B-L12-L28",
+      "Qwen3-8B-slices"
+    ],
+    "onnx_shapes": [[5, 113], [3, 71], [7, 83], [4, 131]],
+    "serving_seed_range": [8801, 8899],
+    "serving_regimes": ["steady_poisson", "bursty_mmpp", "long_context_short_gen"]
+  }
+}

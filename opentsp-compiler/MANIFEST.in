@@ -1,0 +1,15 @@
+include compiler/CMakeLists.txt
+include LICENSE-APACHE-2.0
+include README.md
+recursive-include tspc/docs *.md *.json *.py *.patch
+include tspc/docs/tang/tang-mega-138k-pro.jpg tspc/docs/tang/*.svg tspc/docs/tang/LICENSE.sipeed.txt
+recursive-include compiler/include *.h *.td CMakeLists.txt
+recursive-include compiler/lib *.cpp *.h CMakeLists.txt
+recursive-include compiler/machines *.json
+recursive-include compiler/test *.mlir *.cpp
+recursive-include compiler/tools *.cpp CMakeLists.txt
+recursive-include tests *.py *.sh
+recursive-include tests/fixtures *.json *.onnx *.npz *.mlir.gz
+recursive-include tools *.py *.sh *.txt
+
+recursive-include tools/opentsp-configurator *.py *.toml *.md

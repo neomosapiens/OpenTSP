@@ -1,0 +1,36 @@
+; Lesson 4, solved: every queue repeats its own instruction.
+.arch opentsp-tsa
+.profile mini
+.extern x, slice=4, addr=0x10, size=0x4
+.extern y, slice=8, addr=0x10, size=0x4
+.section text
+bundle @cycle=0 {
+  MEM[8]: read y, E:4, 0x0
+}
+bundle @cycle=1 {
+  MEM[4]: read x, E:0, 0x0
+  MEM[8]: step 0x1
+}
+bundle @cycle=2 {
+  MEM[4]: step 0x1
+  MEM[8]: iterations 0x4
+}
+bundle @cycle=3 {
+  MEM[4]: iterations 0x4
+}
+bundle @cycle=8 {
+  ; the first word of x + the first word of y
+  VXM[0]: add.i8 E:8, E:0, E:4
+}
+bundle @cycle=9 {
+  VXM[0]: repeat 0x3, 0x0
+}
+bundle @cycle=16 {
+  MEM[44]: write 0x9, E:8, 0x0
+}
+bundle @cycle=17 {
+  MEM[44]: step 0x1
+}
+bundle @cycle=18 {
+  MEM[44]: iterations 0x4
+}

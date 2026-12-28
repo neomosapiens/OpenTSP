@@ -1,0 +1,10 @@
+{
+  "description": "Original ordinary F32 runtime MatMul [200,1] x [1,300] on ref with a three-chip budget; source and feeds are unchanged from the unresolved native compilation diagnostic.",
+  "files": {
+    "case.onnx": "896f50237e18907f6ddd151fce043393ac0e54eea969d365635b34f366c9e023",
+    "expected.npz": "6ffa95843c16de6f738e916f5256da2db93838a10c32463958ca925a58e0649e",
+    "feeds.npz": "01a92e6c455bfe2ffbd22f3737e1b1391dc2de9bea67064cb3bb55f218fd680e"
+  },
+  "oracle": "Independent ONNX ReferenceEvaluator; native result is compared bitwise, and online ONNX execution is forbidden.",
+  "scope": "preserved_generated_onnx_regression"
+}

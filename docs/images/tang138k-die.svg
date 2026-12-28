@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 786" width="1120" height="786" role="img" aria-labelledby="title desc">
+<title id="title">Which parts of GW5AST implement OpenTSP?</title>
+<desc id="desc">Schematic silicon resource classes follow GW5AST-138 data sheet figure 2-1. I/O banks 6 and 7 serve external DDR. Configurable logic runs the sequencer, issue logic, calendar and execution. Block SRAM holds on-chip data. DSP hardware implements arithmetic. The AE350 and SerDes do not run the model. This is a resource key, not placed cells.</desc>
+<style>text{font-family:Arial,"Liberation Sans",sans-serif}.head{font-size:27px;font-weight:700}.sub{font-size:21px;font-weight:700}.body{font-size:18px}.sm{font-size:16px}.tag,.code{font:700 15px "Liberation Mono",monospace}.tag{letter-spacing:1px}.code{font-size:17px}.num{font-size:30px;font-weight:700}</style>
+<defs>
+<marker id="a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse"><path d="M0 0 6 3 0 6Z" fill="#2150dc"/></marker>
+<marker id="g" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse"><path d="M0 0 6 3 0 6Z" fill="#087667"/></marker>
+</defs>
+<rect x="1" y="1" width="1118" height="784" rx="18" fill="#fcfdff" stroke="#dce3ef" />
+<text x="32" y="45" class="head" fill="#0f172a" text-anchor="start">GW5AST-138   /   from silicon to RTL</text>
+<text x="1086" y="43" class="tag" fill="#536078" text-anchor="end">DEVICE ARCHITECTURE   •   SCHEMATIC</text>
+<rect x="28" y="81" width="501" height="635" rx="16" fill="white" stroke="#c4d2ea" />
+<rect x="43" y="96" width="471" height="42" rx="5" fill="#edf3ff" stroke="none" />
+<text x="278.5" y="123" class="code" fill="#536078" text-anchor="middle">MIPI   /   I/O 0, 1   /   SerDes</text>
+<rect x="43" y="655" width="471" height="45" rx="5" fill="#ab480d" stroke="none" />
+<text x="278.5" y="683.5" class="code" fill="white" text-anchor="middle">I/O 4, 5, 10    ·    JTAG   +   reset</text>
+<rect x="43" y="146" width="41" height="501" rx="5" fill="#ab480d" stroke="none" />
+<g transform="translate(63 396) rotate(-90)">
+<text x="0" y="6" class="code" fill="white" text-anchor="middle">I/O 6, 7    ·    DDR3   ×32</text>
+</g>
+<rect x="473" y="146" width="41" height="501" rx="5" fill="#ab480d" stroke="none" />
+<g transform="translate(493 396) rotate(-90)">
+<text x="0" y="6" class="code" fill="white" text-anchor="middle">I/O 2, 3    ·    system clock</text>
+</g>
+<rect x="92" y="146" width="58" height="39" rx="5" fill="#2150dc" stroke="none" />
+<text x="121" y="171.5" class="code" fill="white" text-anchor="middle">CFU</text>
+<rect x="155" y="146" width="58" height="39" rx="5" fill="#2150dc" stroke="none" />
+<text x="184" y="171.5" class="code" fill="white" text-anchor="middle">CFU</text>
+<rect x="218" y="146" width="58" height="39" rx="5" fill="#2150dc" stroke="none" />
+<text x="247" y="171.5" class="code" fill="white" text-anchor="middle">CFU</text>
+<rect x="281" y="146" width="58" height="39" rx="5" fill="#2150dc" stroke="none" />
+<text x="310" y="171.5" class="code" fill="white" text-anchor="middle">CFU</text>
+<rect x="344" y="146" width="58" height="39" rx="5" fill="#2150dc" stroke="none" />
+<text x="373" y="171.5" class="code" fill="white" text-anchor="middle">CFU</text>
+<rect x="407" y="146" width="58" height="39" rx="5" fill="#2150dc" stroke="none" />
+<text x="436" y="171.5" class="code" fill="white" text-anchor="middle">CFU</text>
+<rect x="92" y="192" width="58" height="39" rx="5" fill="#2150dc" stroke="none" />
+<text x="121" y="217.5" class="code" fill="white" text-anchor="middle">CFU</text>
+<rect x="155" y="192" width="58" height="39" rx="5" fill="#2150dc" stroke="none" />
+<text x="184" y="217.5" class="code" fill="white" text-anchor="middle">CFU</text>
+<rect x="218" y="192" width="58" height="39" rx="5" fill="#2150dc" stroke="none" />
+<text x="247" y="217.5" class="code" fill="white" text-anchor="middle">CFU</text>
+<rect x="281" y="192" width="58" height="39" rx="5" fill="#2150dc" stroke="none" />
+<text x="310" y="217.5" class="code" fill="white" text-anchor="middle">CFU</text>
+<rect x="344" y="192" width="58" height="39" rx="5" fill="#2150dc" stroke="none" />
+<text x="373" y="217.5" class="code" fill="white" text-anchor="middle">CFU</text>
+<rect x="407" y="192" width="58" height="39" rx="5" fill="#2150dc" stroke="none" />
+<text x="436" y="217.5" class="code" fill="white" text-anchor="middle">CFU</text>
+<rect x="92" y="238" width="61" height="35" rx="5" fill="#101c35" stroke="none" />
+<text x="122.5" y="261.5" class="code" fill="white" text-anchor="middle">PLL</text>
+<rect x="159" y="238" width="238" height="35" rx="5" fill="#087667" stroke="none" />
+<text x="278" y="261.5" class="code" fill="white" text-anchor="middle">Block SRAM</text>
+<rect x="403" y="238" width="61" height="35" rx="5" fill="#101c35" stroke="none" />
+<text x="433.5" y="261.5" class="code" fill="white" text-anchor="middle">PLL</text>
+<rect x="92" y="462" width="61" height="35" rx="5" fill="#101c35" stroke="none" />
+<text x="122.5" y="485.5" class="code" fill="white" text-anchor="middle">PLL</text>
+<rect x="159" y="462" width="238" height="35" rx="5" fill="#087667" stroke="none" />
+<text x="278" y="485.5" class="code" fill="white" text-anchor="middle">Block SRAM</text>
+<rect x="403" y="462" width="61" height="35" rx="5" fill="#101c35" stroke="none" />
+<text x="433.5" y="485.5" class="code" fill="white" text-anchor="middle">PLL</text>
+<rect x="92" y="280" width="58" height="39" rx="5" fill="#2150dc" stroke="none" />
+<text x="121" y="305.5" class="code" fill="white" text-anchor="middle">CFU</text>
+<rect x="155" y="280" width="58" height="39" rx="5" fill="#2150dc" stroke="none" />
+<text x="184" y="305.5" class="code" fill="white" text-anchor="middle">CFU</text>
+<rect x="218" y="280" width="58" height="39" rx="5" fill="#2150dc" stroke="none" />
+<text x="247" y="305.5" class="code" fill="white" text-anchor="middle">CFU</text>
+<rect x="281" y="280" width="58" height="39" rx="5" fill="#2150dc" stroke="none" />
+<text x="310" y="305.5" class="code" fill="white" text-anchor="middle">CFU</text>
+<rect x="344" y="280" width="58" height="39" rx="5" fill="#2150dc" stroke="none" />
+<text x="373" y="305.5" class="code" fill="white" text-anchor="middle">CFU</text>
+<rect x="407" y="280" width="58" height="39" rx="5" fill="#2150dc" stroke="none" />
+<text x="436" y="305.5" class="code" fill="white" text-anchor="middle">CFU</text>
+<rect x="92" y="326" width="372" height="38" rx="5" fill="#5635ab" stroke="none" />
+<text x="278" y="351" class="code" fill="white" text-anchor="middle">DSP</text>
+<rect x="92" y="371" width="372" height="38" rx="5" fill="#edf3ff" stroke="none" />
+<text x="278" y="396" class="code" fill="#536078" text-anchor="middle">AE350   /   hard RISC-V SoC</text>
+<rect x="92" y="416" width="58" height="39" rx="5" fill="#2150dc" stroke="none" />
+<text x="121" y="441.5" class="code" fill="white" text-anchor="middle">CFU</text>
+<rect x="155" y="416" width="58" height="39" rx="5" fill="#2150dc" stroke="none" />
+<text x="184" y="441.5" class="code" fill="white" text-anchor="middle">CFU</text>
+<rect x="218" y="416" width="58" height="39" rx="5" fill="#2150dc" stroke="none" />
+<text x="247" y="441.5" class="code" fill="white" text-anchor="middle">CFU</text>
+<rect x="281" y="416" width="58" height="39" rx="5" fill="#2150dc" stroke="none" />
+<text x="310" y="441.5" class="code" fill="white" text-anchor="middle">CFU</text>
+<rect x="344" y="416" width="58" height="39" rx="5" fill="#2150dc" stroke="none" />
+<text x="373" y="441.5" class="code" fill="white" text-anchor="middle">CFU</text>
+<rect x="407" y="416" width="58" height="39" rx="5" fill="#2150dc" stroke="none" />
+<text x="436" y="441.5" class="code" fill="white" text-anchor="middle">CFU</text>
+<rect x="92" y="504" width="58" height="39" rx="5" fill="#2150dc" stroke="none" />
+<text x="121" y="529.5" class="code" fill="white" text-anchor="middle">CFU</text>
+<rect x="155" y="504" width="58" height="39" rx="5" fill="#2150dc" stroke="none" />
+<text x="184" y="529.5" class="code" fill="white" text-anchor="middle">CFU</text>
+<rect x="218" y="504" width="58" height="39" rx="5" fill="#2150dc" stroke="none" />
+<text x="247" y="529.5" class="code" fill="white" text-anchor="middle">CFU</text>
+<rect x="281" y="504" width="58" height="39" rx="5" fill="#2150dc" stroke="none" />
+<text x="310" y="529.5" class="code" fill="white" text-anchor="middle">CFU</text>
+<rect x="344" y="504" width="58" height="39" rx="5" fill="#2150dc" stroke="none" />
+<text x="373" y="529.5" class="code" fill="white" text-anchor="middle">CFU</text>
+<rect x="407" y="504" width="58" height="39" rx="5" fill="#2150dc" stroke="none" />
+<text x="436" y="529.5" class="code" fill="white" text-anchor="middle">CFU</text>
+<rect x="92" y="550" width="249" height="43" rx="5" fill="#5635ab" stroke="none" />
+<text x="216.5" y="577.5" class="code" fill="white" text-anchor="middle">DSP</text>
+<rect x="348" y="550" width="116" height="43" rx="5" fill="#edf3ff" stroke="none" />
+<text x="406" y="577.5" class="code" fill="#536078" text-anchor="middle">OSC</text>
+<rect x="92" y="600" width="58" height="39" rx="5" fill="#2150dc" stroke="none" />
+<text x="121" y="625.5" class="code" fill="white" text-anchor="middle">CFU</text>
+<rect x="155" y="600" width="58" height="39" rx="5" fill="#2150dc" stroke="none" />
+<text x="184" y="625.5" class="code" fill="white" text-anchor="middle">CFU</text>
+<rect x="218" y="600" width="58" height="39" rx="5" fill="#2150dc" stroke="none" />
+<text x="247" y="625.5" class="code" fill="white" text-anchor="middle">CFU</text>
+<rect x="281" y="600" width="58" height="39" rx="5" fill="#2150dc" stroke="none" />
+<text x="310" y="625.5" class="code" fill="white" text-anchor="middle">CFU</text>
+<rect x="344" y="600" width="58" height="39" rx="5" fill="#2150dc" stroke="none" />
+<text x="373" y="625.5" class="code" fill="white" text-anchor="middle">CFU</text>
+<rect x="407" y="600" width="58" height="39" rx="5" fill="#2150dc" stroke="none" />
+<text x="436" y="625.5" class="code" fill="white" text-anchor="middle">CFU</text>
+<rect x="555" y="88" width="9" height="90" rx="4" fill="#2150dc" stroke="none" />
+<text x="580" y="108" class="sub" fill="#2150dc" text-anchor="start">CFU   /   logic + registers</text>
+<text x="580" y="139" class="body" fill="#0f172a" text-anchor="start">Queues → issue → datapaths → commit calendar</text>
+<text x="580" y="165" class="body" fill="#536078" text-anchor="start">63,576 logic units  ·  60,440 occupied sections</text>
+<rect x="555" y="194" width="9" height="90" rx="4" fill="#087667" stroke="none" />
+<text x="580" y="214" class="sub" fill="#087667" text-anchor="start">Block SRAM   /   all 340 blocks</text>
+<text x="580" y="245" class="body" fill="#0f172a" text-anchor="start">87 SRAM + 46 committed + 75 pending = 208</text>
+<text x="580" y="271" class="body" fill="#536078" text-anchor="start">79 other core + 12 board + 17 bridge + 24 DDR</text>
+<rect x="555" y="300" width="9" height="90" rx="4" fill="#5635ab" stroke="none" />
+<text x="580" y="320" class="sub" fill="#5635ab" text-anchor="start">DSP   /   144.5 of 298 equivalents</text>
+<text x="580" y="351" class="body" fill="#0f172a" text-anchor="start">MXM takes 16 products per beat. VXM has two</text>
+<text x="580" y="377" class="body" fill="#536078" text-anchor="start">lane pipelines and shared function hardware.</text>
+<rect x="555" y="406" width="9" height="90" rx="4" fill="#101c35" stroke="none" />
+<text x="580" y="426" class="sub" fill="#101c35" text-anchor="start">Clocks   /   P16 → core + PLL</text>
+<text x="580" y="457" class="body" fill="#0f172a" text-anchor="start">50 MHz core, 100 MHz controller user clock</text>
+<text x="580" y="483" class="body" fill="#536078" text-anchor="start">400 MHz DDR clock  ·  two FIFO directions</text>
+<rect x="555" y="512" width="9" height="90" rx="4" fill="#ab480d" stroke="none" />
+<text x="580" y="532" class="sub" fill="#ab480d" text-anchor="start">I/O ring   /   85 named ports</text>
+<text x="580" y="563" class="body" fill="#0f172a" text-anchor="start">B6 + B7 → DDR3   ·   B10 → built-in debugger</text>
+<text x="580" y="589" class="body" fill="#536078" text-anchor="start">B3 + B4 → LEDs, reset, clock and UART pins</text>
+<rect x="555" y="624" width="535" height="89" rx="8" fill="#edf3ff" stroke="none" />
+<text x="573" y="657" class="sub" fill="#536078" text-anchor="start">Outside the inference path</text>
+<text x="573" y="688" class="body" fill="#536078" text-anchor="start">AE350, PCIe, SFP+, MIPI and Ethernet</text>
+<text x="32" y="754" class="sm" fill="#536078" text-anchor="start">Resource classes after Gowin DS1239E, figure 2-1. Bands illustrate the architecture. Counts cover the whole build.</text>
+</svg>

@@ -115,3 +115,15 @@ def test_relay_rejects_a_swapped_batch_with_identical_members_and_token(tmp_path
         assert output["verified"] is not swapped
         assert output["batches"] == ([] if swapped else [1, 2])
         assert chunk["choices"][0]["text"] == " x x"
+
+
+def test_every_asset_of_the_page_is_served():
+    import re
+    from pathlib import Path
+    from runpy import run_path
+
+    demo = Path(__file__).parents[1] / "demo"
+    assets = run_path(str(demo / "serve.py"))["ASSETS"]
+    assert all((demo / name).is_file() for name, _ in assets.values())
+    used = re.findall(r'(?:src|href)="(/[^"]*)"', (demo / "index.html").read_text())
+    assert {"/logo.svg", "/logo-dark.svg", "/icon.svg"} <= set(used) <= set(assets)

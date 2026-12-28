@@ -35,7 +35,6 @@ use ots_profile::Profile;
 use serde_json::{json, Value};
 use std::ffi::{OsStr, OsString};
 use std::io::Write;
-use std::os::unix::ffi::OsStrExt;
 
 const CMD: &str = "run";
 
@@ -146,7 +145,7 @@ fn parse(args: &[OsString]) -> Result<Args, String> {
     let mut prog: Option<OsString> = None;
     let mut i = 0;
     while i < args.len() {
-        let name = args[i].as_bytes();
+        let name = args[i].as_encoded_bytes();
         let next = args.get(i + 1);
         let text = |v: Option<&OsString>| -> Result<String, String> {
             v.and_then(|v| v.to_str()).map(String::from).ok_or_else(usage)
@@ -253,7 +252,11 @@ fn parse(args: &[OsString]) -> Result<Args, String> {
                 a.opts.replay = ReplayOpt::Session;
                 i += 1;
             }
-            _ if name.starts_with(b"--stats=") => a.stats = Some(Some(OsStr::from_bytes(&name[8..]).to_os_string())),
+            _ if name.starts_with(b"--stats=") => {
+                // SAFETY: the bytes are those of an `OsStr`, split right after a non-empty ASCII prefix.
+                let file = unsafe { OsStr::from_encoded_bytes_unchecked(&name[8..]) };
+                a.stats = Some(Some(file.to_os_string()));
+            }
             _ => match common_option(&mut a.opts, name, next) {
                 Ok(Some(n)) => {
                     a.chips_given |= name == b"--chips";

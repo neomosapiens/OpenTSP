@@ -1,0 +1,7 @@
+add_subdirectory(Machine)
+add_subdirectory(Part)
+add_subdirectory(Tile)
+add_subdirectory(Transforms)
+add_subdirectory(Sched)
+add_subdirectory(Source)
+add_subdirectory(IR)

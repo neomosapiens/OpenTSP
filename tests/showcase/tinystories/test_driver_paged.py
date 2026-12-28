@@ -10,6 +10,7 @@ runs them); the full-model scenario is `paged_full` (`just showcase-paged-full`)
 import os
 import random
 import sys
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
@@ -483,8 +484,12 @@ def test_a_random_schedule_with_a_preemption_and_the_hooks_is_bit_exact_on_the_i
 
 
 @paged_iss
-def test_the_driver_notices_a_chip_that_differs_from_reference(w, model, monkeypatch):
-    """The comparison does compare: one flipped bit in a logit the chip returns is reported with the step."""
+def test_the_driver_notices_a_chip_that_differs_from_reference(w, alone, model, monkeypatch):
+    """The comparison does compare: one flipped bit in a logit the chip returns is reported with the step. The same request passes
+    without it; that run also builds the programs, whose own check reads the logits with the function patched here."""
+    prompt, n = (5, 6), 2
+    out, _ = drive(w, [(0, prompt, n)], "iss", model=model)
+    assert out["r0"] == alone(prompt, n).tokens[len(prompt):]
     drv = DP.Driver(w, DP.SchedulerConfig(), "iss", model=model)
     real = drv.chip.PC.decode_logits
 
@@ -494,17 +499,18 @@ def test_the_driver_notices_a_chip_that_differs_from_reference(w, model, monkeyp
         return out
     monkeypatch.setattr(drv.chip.PC, "decode_logits", flipped)
     with pytest.raises(DP.DriverError, match="step 0.*logit row 0 differs from bit-exact reference"):
-        drv.run([DP.Submission(0, "r0", (5, 6), 2)])
+        drv.run([DP.Submission(0, "r0", prompt, n)])
 
 
 @paged_iss
 def test_requests_admitted_in_the_pass_that_fills_the_shared_block_hit_it_on_the_iss(w, alone, model, monkeypatch):
     """A and B at step 0, budget 7: A's first step fills 7 of the 16 shared positions, its second fills the block, and B, admitted in
     that pass, takes the block from the cache: tokens equal `generate_paged` and the bit-exact reference run, every logit and K/V word equal bit-exact reference's.
-    The steps' cycles are the programs' schedule lengths, and no `tsp-iss` call may block for more than 30 minutes (AGENTS.md)."""
+    The steps' cycles are the programs' schedule lengths, and no `tsp-iss` call of a step may block for more than 30 minutes. Only the
+    driver's own calls count: with an empty cache the programs are built on the way."""
     timeouts = []
     real = DP.subprocess.run
-    monkeypatch.setattr(DP.subprocess, "run", lambda *a, **k: (timeouts.append(k.get("timeout")), real(*a, **k))[1])
+    monkeypatch.setattr(DP, "subprocess", SimpleNamespace(run=lambda *a, **k: (timeouts.append(k.get("timeout")), real(*a, **k))[1]))
     prompts, news = [SHARED + [11], SHARED + [21, 22, 23, 24]], [3, 3]
     subs = [(0, p, n) for p, n in zip(prompts, news)]
     g, gd, i, idrv = run_pair(w, model, subs, DP.SchedulerConfig(token_budget=7))
@@ -514,7 +520,7 @@ def test_requests_admitted_in_the_pass_that_fills_the_shared_block_hit_it_on_the
     for k, (p, n) in enumerate(zip(prompts, news)):
         assert i[f"r{k}"] == alone(p, n).tokens[len(p):] == g[f"r{k}"], k
     logits_equal(gd, idrv, "iss against exact")
-    assert timeouts and all(t is not None and t <= 1800 for t in timeouts)
+    assert len(timeouts) == len(idrv.records) and all(t is not None and t <= 1800 for t in timeouts)
     for r in idrv.records:
         assert r.cycles == idrv.chip.arts[r.step.bucket].record["schedule_cycles"] > 0
 

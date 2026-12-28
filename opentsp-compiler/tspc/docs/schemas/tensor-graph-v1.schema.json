@@ -1,0 +1,285 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tensor-graph-v1.schema.json",
+  "title": "OpenTSP stateless native tensor graph",
+  "type": "object",
+  "required": [
+    "version",
+    "contract_version",
+    "execution_kind",
+    "profile",
+    "required_capabilities",
+    "source_sha256",
+    "normalized_sha256",
+    "contract_sha256",
+    "machine_sha256",
+    "source",
+    "topology",
+    "allocation",
+    "artifacts",
+    "arguments",
+    "nodes",
+    "outputs",
+    "output_specs",
+    "output_names"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "contract_version": {
+      "const": "0.2"
+    },
+    "execution_kind": {
+      "const": "tensor_graph"
+    },
+    "profile": {
+      "type": "string",
+      "minLength": 1
+    },
+    "required_capabilities": {
+      "type": "array",
+      "minItems": 2,
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "quantization": {
+      "$ref": "quantization.schema.json"
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "normalized_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "contract_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "machine_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "source": {
+      "type": "string"
+    },
+    "topology": {
+      "type": "string"
+    },
+    "allocation": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 512,
+      "uniqueItems": true,
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    },
+    "arguments": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/argument"
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/node"
+      }
+    },
+    "outputs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "output_specs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/spec"
+      }
+    },
+    "output_names": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "optimized_failure": {
+      "type": "string"
+    }
+  },
+  "$defs": {
+    "spec": {
+      "type": "object",
+      "required": [
+        "shape",
+        "dtype",
+        "transport_dtype"
+      ],
+      "properties": {
+        "shape": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "dtype": {
+          "enum": [
+            "f16",
+            "f32",
+            "i32",
+            "i8",
+            "i1"
+          ]
+        },
+        "transport_dtype": {
+          "enum": [
+            "f16",
+            "f32",
+            "i32",
+            "i8",
+            "i1"
+          ]
+        }
+      }
+    },
+    "argument": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/spec"
+        },
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "name",
+            "role"
+          ],
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "role": {
+              "enum": [
+                "runtime",
+                "weight"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "port": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/spec"
+        },
+        {
+          "type": "object",
+          "required": [
+            "value",
+            "name",
+            "role"
+          ],
+          "properties": {
+            "value": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "role": {
+              "enum": [
+                "runtime",
+                "weight"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "node": {
+      "type": "object",
+      "required": [
+        "id",
+        "op",
+        "inputs",
+        "outputs",
+        "input_specs",
+        "output_specs",
+        "source",
+        "deployment"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "op": {
+          "type": "string",
+          "pattern": "^stablehlo\\."
+        },
+        "semantic_name": {
+          "type": "string"
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "outputs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "input_specs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/port"
+          }
+        },
+        "output_specs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/spec"
+          }
+        },
+        "source": {
+          "type": "string"
+        },
+        "deployment": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "$comment": "Structural schema. Admission additionally checks DAG producer order, typed edge closure, semantic/precision/capability identity, all artifact digests, kernel signatures, machine/topology/allocation agreement and absence of mutable state. Unknown required capabilities reject; optional metadata cannot add behavior."
+}

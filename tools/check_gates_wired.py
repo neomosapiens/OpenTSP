@@ -2,7 +2,7 @@
 """Fail when a check or recipe is called by no local gate (the pattern of a gate that exists, passes by hand and is run by nobody).
 
 Candidates:
-  * every `test_*.py` and `test_*.sh` under root, toolchain and serving test directories;
+  * every `test_*.py` and `test_*.sh` under root, FPGA, toolchain and serving test directories;
   * every `*.sh` and `*.py` under `opentsp-arch-spec/test/` (except the Python oracle library `test/oracle/`), whatever its name, and every
     one under `opentsp-arch-spec/tools/` that is a check: a name containing `check`, `test_` or `prove`, or a `--check` mode in its text;
   * every recipe of the `justfile` and of `tools/just/*.just`;
@@ -10,7 +10,7 @@ Candidates:
     file, or `required-features` of a `[[test]]` entry in Cargo.toml).
 
 A candidate is wired when it is reachable from one of the root recipes (`test`, `check-docs`, `lint`, `verify-all`, `iss-diff`,
-`iss-vectors`, `model-test`, `programs`, `e2e`) or from an area recipe of AGENTS.md section 1 (`asm-diff`, `showcase-reference`, `vllm-unit`,
+`iss-vectors`, `model-test`, `programs`, `e2e`) or from an area recipe from docs/testing.md (`compiler-fast`, `compiler-tang`, `compiler-qualify`, `fpga-program`, `fpga-rtl`, `asm-diff`, `showcase-reference`, `vllm-unit`,
 `vllm-e2e`, `vllm-serve-test`, `model-prove`, `ras-prove`, `ras-qualify`). A CI workflow is not a root: CI does not run
 in this repository, so a check that only a workflow runs is reported, and is listed with the reason `ci` until a local gate runs it.
 
@@ -33,9 +33,14 @@ from source_files import inventory
 import sys
 from pathlib import Path
 
-# The gates every push runs, then the area recipes of AGENTS.md section 1 (each is the recipe of its area that is run before a push).
+# The gates every push runs, then the area recipes from docs/testing.md (each is the recipe of its area that is run before a push).
 ROOTS = ["test", "check-docs", "lint", "verify-all", "iss-diff", "iss-vectors", "model-test", "programs", "e2e"]
 AREA_ROOTS = [
+    "compiler-fast",
+    "compiler-tang",
+    "compiler-qualify",
+    "fpga-program",
+    "fpga-rtl",
     "asm-diff",
     "showcase-reference",
     "vllm-unit",
@@ -83,7 +88,7 @@ JUST_GLOB = "tools/just/*.just"
 CHECK_DIRS = ("opentsp-arch-spec/tools/", "opentsp-arch-spec/test/")
 # Every script under these is a candidate whatever its name (`ilog2_equiv.sh` has no `check`, `test_` or `prove` in it).
 ALL_SCRIPT_DIRS = ("opentsp-arch-spec/test/",)
-TEST_DIRS = ("tests/", "opentsp-sw-toolchain/tests/", "opentsp-vllm/tests/")
+TEST_DIRS = ("tests/", "opentsp-fpga/tests/", "opentsp-sw-toolchain/tests/", "opentsp-vllm/tests/")
 # The Python oracle is a library the checks import; its modules are run by their importers, not by a gate.
 LIBRARY_DIRS = ("opentsp-arch-spec/test/oracle/",)
 SCRIPT_SUFFIXES = (".sh", ".py")

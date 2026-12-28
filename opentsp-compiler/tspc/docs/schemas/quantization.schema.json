@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "quantization.schema.json",
+  "title": "OpenTSP W4A8 quantization descriptor",
+  "type": "object",
+  "required": [
+    "version",
+    "weight_bits",
+    "activation_bits",
+    "resident_weight_bits",
+    "accumulator_bits",
+    "group_size",
+    "group_axis",
+    "scheme",
+    "activation",
+    "activation_scaling",
+    "rounding",
+    "packing",
+    "scale_dtype"
+  ],
+  "properties": {
+    "version": {
+      "enum": [
+        1,
+        2,
+        3
+      ]
+    },
+    "weight_bits": {
+      "const": 4
+    },
+    "activation_bits": {
+      "const": 8
+    },
+    "resident_weight_bits": {
+      "const": 8
+    },
+    "accumulator_bits": {
+      "const": 32
+    },
+    "group_size": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "group_axis": {
+      "const": 1
+    },
+    "scheme": {
+      "const": "symmetric"
+    },
+    "activation": {
+      "enum": [
+        "static_symmetric",
+        "dynamic_symmetric_per_row",
+        "dynamic_symmetric_per_input_group"
+      ]
+    },
+    "activation_scaling": {
+      "enum": [
+        "multiply_f32_reciprocal",
+        "square_rsqrt_f32"
+      ]
+    },
+    "rounding": {
+      "const": "nearest_even"
+    },
+    "packing": {
+      "const": "signed_low_even_nibble_v1"
+    },
+    "scale_dtype": {
+      "const": "f32"
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "version": {
+            "const": 1
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "activation": {
+            "const": "static_symmetric"
+          },
+          "activation_scaling": {
+            "const": "multiply_f32_reciprocal"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "version": {
+            "const": 2
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "activation": {
+            "const": "dynamic_symmetric_per_row"
+          },
+          "activation_scaling": {
+            "const": "square_rsqrt_f32"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "version": {
+            "const": 3
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "activation": {
+            "const": "dynamic_symmetric_per_input_group"
+          },
+          "activation_scaling": {
+            "const": "square_rsqrt_f32"
+          }
+        }
+      }
+    }
+  ]
+}

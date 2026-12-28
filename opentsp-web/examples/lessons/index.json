@@ -1,0 +1,83 @@
+[
+  {
+    "name": "cross",
+    "title": "A word crosses the chip",
+    "about": [
+      "The program says in which cycle every instruction starts. Nothing waits for data: an instruction takes what passes it in its cycle.",
+      "A memory slice reads a word and puts it on a stream. From there the word moves one stop per cycle. Four memory slices share a stop."
+    ],
+    "task": "Slice 44 catches `x` in cycle 12. Catch it in slice 56 instead, at address `0x9`.",
+    "result": "`x` is in slice 56, at address `0x9`",
+    "hints": [
+      "Press Run, then step through the cycles above the floorplan. The value moves to the right, one stop per cycle.",
+      "Slices 44 to 47 share a stop, and slices 48 to 51 share the next one. Slice 56 is three stops after slice 44.",
+      "Change `MEM[44]` to `MEM[56]`, and `@cycle=12` to `@cycle=15`."
+    ],
+    "done": "Distance is time: three stops further means three cycles later."
+  },
+  {
+    "name": "meet",
+    "title": "Two values meet",
+    "about": [
+      "The vector unit, VXM, lies in the middle of the chip. To add two values it needs both at once: it looks at its inputs two cycles after its instruction starts, and what is not passing then is missing.",
+      "Slice 8 lies one stop further from the VXM than slice 4, so `y` arrives one cycle after `x`."
+    ],
+    "task": "Repair the program so that `x + y` arrives in slice 44, at address `0x9`. Run it first: Problems names the instructions that found nothing.",
+    "result": "`x + y` is in slice 44, at address `0x9`",
+    "hints": [
+      "Both words leave in cycle 0. `x` passes the VXM in cycle 9, and `y` in cycle 10. A value on a stream cannot wait.",
+      "Start the nearer word later: read `x` in cycle 1, in a bundle of its own.",
+      "Everything after it moves too: the `add` to cycle 8, and the `write` to cycle 16."
+    ],
+    "done": "You did not make the add wait for its data. You sent the data so that it arrives on time."
+  },
+  {
+    "name": "chain",
+    "title": "One result feeds the next",
+    "about": [
+      "The program computes `x - y`, and the result leaves the VXM on stream `E:8`. A second VXM instruction can take it before it is gone: write `.chain` after the name of the stream, and start exactly four cycles after the first instruction.",
+      "In an instruction the output stream comes first: `relu.i8 output, input`."
+    ],
+    "task": "Turn the negative lanes of `x - y` into 0 before the result is stored. Add a `relu.i8` on the second vector queue, `VXM[1]`.",
+    "result": "`x - y` is in slice 44 with 0 in place of every negative lane",
+    "hints": [
+      "Put a new bundle between the subtraction and the write. The subtraction starts in cycle 8, so the new instruction starts in cycle 12.",
+      "The new instruction is `VXM[1]: relu.i8 E:12, E:8.chain`.",
+      "The `write` now takes its word from `E:12`, and it does so four cycles later, in cycle 20."
+    ],
+    "done": "The second instruction took the result straight from the first, without a trip to memory. The transformer programs in the menu do the same."
+  },
+  {
+    "name": "loop",
+    "title": "Do it four times",
+    "about": [
+      "`x` and `y` now hold four words each, and the program adds the first pair only.",
+      "A `read` or `write` becomes a loop when the next two cycles of its queue say how: `step 0x1` goes on to the next address each time, and `iterations 0x4` makes it four times in all. On the vector unit, `repeat 0x3, 0x0` in the next cycle starts the instruction three more times, one cycle apart."
+    ],
+    "task": "Add all four pairs. The sums belong in slice 44, at addresses `0x9` to `0xc`, within 24 cycles.",
+    "result": "The four sums are in slice 44, at addresses `0x9` to `0xc`",
+    "within": 24,
+    "hints": [
+      "Four queues work here, and each needs its own loop: `MEM[8]`, `MEM[4]`, `VXM[0]` and `MEM[44]`.",
+      "`MEM[8]` reads in cycle 0, so its `step` belongs in cycle 1 and its `iterations` in cycle 2. Instructions for the same cycle share a bundle, one line each.",
+      "`MEM[4]` is set up in cycles 2 and 3, `VXM[0]` repeats in cycle 9, and `MEM[44]` is set up in cycles 17 and 18."
+    ],
+    "done": "One sum took 18 cycles, and four take 20. A new pair starts every cycle while the earlier ones are still under way."
+  },
+  {
+    "name": "layer",
+    "title": "One layer of a neural network",
+    "about": [
+      "A layer multiplies a matrix of weights with a vector, and then applies a simple function to every sum. The matrix unit, MXM, already does the first part here: one `abc.i8` starts all 256 multiplications.",
+      "The sums are 32-bit numbers. Each needs four bytes, so they travel on four streams, `E:8` to `E:11`, and four slices store them."
+    ],
+    "task": "Turn the negative sums into 0 on their way from the matrix unit to slices 44 to 47. Use `relu.i32` on `VXM[0]`.",
+    "result": "`relu(W x)` is in slices 44 to 47, at address `0x9`",
+    "hints": [
+      "The sums reach slices 44 to 47 in cycle 107, so they pass the VXM three cycles earlier, in cycle 104. A VXM instruction starts two cycles before its input arrives.",
+      "The new instruction is `VXM[0]: relu.i32 E:12, E:8`, in cycle 102. It names the first of four streams, for its output `E:12` to `E:15`.",
+      "The result reaches slices 44 to 47 eight cycles after the instruction starts: cycle 110. The four writes take it from `E:12` to `E:15`."
+    ],
+    "done": "This is a complete layer: `relu(W x)`. The transformer block in the menu uses the same units in the same way, on a larger chip."
+  }
+]

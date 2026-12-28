@@ -2,14 +2,20 @@
 //!
 //! Those three run on the host FPU, which equals the exact version of `fp.sail` only for IEEE
 //! binary32 operations in round-to-nearest-even with gradual underflow: SSE2 on x86 and AArch64
-//! in the default environment. The build refuses other targets; [`check_host_fpu`] refuses an
+//! in the default environment, and WebAssembly, whose `f32` arithmetic is fixed to those rules by its
+//! specification. The build refuses other targets; [`check_host_fpu`] refuses an
 //! environment that a loaded library or the caller changed (flush-to-zero, denormals-are-zero,
 //! another rounding mode). The control registers are per thread, so a thread that runs the model
 //! checks for itself (`tsp_iss::Machine::run_until` does).
 
-#[cfg(not(any(target_arch = "aarch64", target_arch = "x86_64", all(target_arch = "x86", target_feature = "sse2"))))]
+#[cfg(not(any(
+    target_arch = "aarch64",
+    target_arch = "x86_64",
+    target_arch = "wasm32",
+    all(target_arch = "x86", target_feature = "sse2")
+)))]
 compile_error!(
-    "tsp-numerics runs f32 add, sub and mul on the host FPU: it supports aarch64 and x86_64 (x86 only with SSE2); \
+    "tsp-numerics runs f32 add, sub and mul on the host FPU: it supports aarch64, x86_64 and wasm32 (x86 only with SSE2); \
      the x87 FPU rounds twice and has no f32 exponent range"
 );
 

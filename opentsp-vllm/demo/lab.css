@@ -188,6 +188,8 @@ body:has(#serving-lab:not([hidden])) {
   background: var(--canvas);
 }
 body:has(#serving-lab:not([hidden])) .topbar { padding: 14px 0; }
+body:has(#serving-lab:not([hidden])) .on-light { display: block; }
+body:has(#serving-lab:not([hidden])) .on-dark { display: none; }
 body:has(#serving-lab:not([hidden])) .demo-nav button[aria-pressed="true"] { background: #ede6f9; }
 #serving-lab .primary { background: var(--accent); color: white; border-color: var(--accent); }
 #serving-lab .lab-top { margin: 15px 0 12px; }

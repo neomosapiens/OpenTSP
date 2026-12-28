@@ -32,21 +32,9 @@ button:disabled { cursor: default; opacity: .44; }
   padding: 23px 0;
   border-bottom: 1px solid var(--edge);
 }
-.wordmark {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  color: var(--text);
-  text-decoration: none;
-  font-size: 21px;
-  font-weight: 720;
-  letter-spacing: -.045em;
-}
-.mark { display: inline-grid; grid-template-columns: repeat(3, 4px); gap: 3px; transform: skewX(-20deg); }
-.mark i { height: 14px; background: var(--accent); }
-.mark i:nth-child(2) { opacity: .7; }
-.mark i:nth-child(3) { opacity: .45; }
-.accent { color: var(--accent); }
+.wordmark { display: block; }
+.wordmark img { display: block; width: auto; height: 34px; }
+.wordmark .on-light { display: none; }
 .connection {
   display: inline-flex;
   align-items: center;

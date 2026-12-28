@@ -9,7 +9,6 @@
 //! `strtoull`/`strtol`/`strtoll` (`cnum`).
 use super::cnum::{strtol0, strtoull0};
 use std::ffi::{OsStr, OsString};
-use std::os::unix::ffi::OsStrExt;
 
 /// The frozen error usage line of `tsp_sim`. Its successful `--help` also advertises site observation.
 pub const USAGE: &str = "usage: tsp-iss <config.json> [--trace] [--lint] [--on-irq stop|continue|replay] [--max-cycles N] [--chips K | --topology FILE] [--window N] [--link-latency N | --link-latency-seed S | --link-jitter-seed S]";
@@ -122,7 +121,7 @@ pub fn is_subcommand(args: &[OsString]) -> bool {
 /// `tsp_sim` also tests `errno`: the BSD libc sets `EINVAL` when no digit was converted, so on Apple
 /// targets the empty string is a usage error there, while glibc accepts it as 0.
 fn nonneg(a: &OsStr) -> Result<u64, CliError> {
-    let (v, end, overflow) = strtol0(a.as_bytes());
+    let (v, end, overflow) = strtol0(a.as_encoded_bytes());
     let einval = cfg!(target_vendor = "apple") && a.is_empty();
     if end != a.len() || overflow || v < 0 || einval {
         return Err(CliError::Usage);
@@ -158,7 +157,7 @@ pub fn common_option(o: &mut Options, name: &[u8], value: Option<&OsString>) -> 
         (b"--lint", _) => o.lint = true,
         (b"--tick-every-cycle", _) => o.tick_every_cycle = true,
         (b"--on-irq", Some(a)) => {
-            o.on_irq = match a.as_bytes() {
+            o.on_irq = match a.as_encoded_bytes() {
                 b"stop" => OnIrq::Stop,
                 b"continue" => OnIrq::Continue,
                 b"replay" => OnIrq::Replay,
@@ -167,7 +166,7 @@ pub fn common_option(o: &mut Options, name: &[u8], value: Option<&OsString>) -> 
             return Ok(Some(1));
         }
         (b"--jobs", Some(a)) => {
-            let (n, end, _) = strtol0(a.as_bytes());
+            let (n, end, _) = strtol0(a.as_encoded_bytes());
             if end != a.len() || !(1..=1024).contains(&n) {
                 return Err(CliError::Message("--jobs must be a number from 1 to 1024".into()));
             }
@@ -176,7 +175,7 @@ pub fn common_option(o: &mut Options, name: &[u8], value: Option<&OsString>) -> 
         }
         (b"--max-cycles", Some(a)) => {
             // strtoull accepts leading space and a sign ("-1" is 2^64 - 1): digits only
-            let b = a.as_bytes();
+            let b = a.as_encoded_bytes();
             if !b.first().is_some_and(u8::is_ascii_digit) {
                 return Err(CliError::Usage);
             }
@@ -188,7 +187,7 @@ pub fn common_option(o: &mut Options, name: &[u8], value: Option<&OsString>) -> 
             return Ok(Some(1));
         }
         (b"--chips", Some(a)) => {
-            let (k, end, _) = strtol0(a.as_bytes());
+            let (k, end, _) = strtol0(a.as_encoded_bytes());
             if end != a.len() || !(1..=264).contains(&k) {
                 return Err(CliError::Message(
                     "--chips must be 1..264 (33 nodes of 8; a larger system needs --topology)".into(),
@@ -237,7 +236,7 @@ pub fn parse(args: &[OsString]) -> Result<Options, CliError> {
     let mut o = Options::new(config.clone());
     let mut i = 0;
     while i < rest.len() {
-        match common_option(&mut o, rest[i].as_bytes(), rest.get(i + 1))? {
+        match common_option(&mut o, rest[i].as_encoded_bytes(), rest.get(i + 1))? {
             Some(n) => i += n,
             None => return Err(CliError::Usage),
         }

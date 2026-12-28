@@ -1,0 +1,1 @@
+add_mlir_dialect(KernelOps tsp_struct)

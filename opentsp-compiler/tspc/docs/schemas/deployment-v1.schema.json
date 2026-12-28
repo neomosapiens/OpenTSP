@@ -1,0 +1,494 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "deployment-v1.schema.json",
+  "title": "OpenTSP deployment v1 / contracts 0.1 and 0.2",
+  "type": "object",
+  "required": [
+    "version",
+    "contract_version",
+    "profile",
+    "dp_replicas",
+    "rows",
+    "groups",
+    "slots",
+    "state_slots",
+    "page_size",
+    "weight_dtype",
+    "topology",
+    "templates",
+    "stages",
+    "boundaries"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "contract_version": {
+      "enum": [
+        "0.1",
+        "0.2"
+      ]
+    },
+    "profile": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*$"
+    },
+    "execution_kind": {
+      "enum": [
+        "decoder",
+        "tensor"
+      ]
+    },
+    "dp_replicas": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "rows": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "groups": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "slots": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "state_slots": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "page_size": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "weight_dtype": {
+      "enum": [
+        "f16",
+        "fp8",
+        "w4a8"
+      ]
+    },
+    "topology": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"
+    },
+    "capacity": {
+      "type": "object"
+    },
+    "templates": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "tmpl_id",
+          "chips",
+          "system_manifest",
+          "l1_mlir",
+          "stage_plan",
+          "arg_specs",
+          "out_specs"
+        ],
+        "properties": {
+          "tmpl_id": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "chips": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 512
+          },
+          "system_manifest": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"
+          },
+          "l1_mlir": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"
+          },
+          "stage_plan": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"
+          },
+          "arg_specs": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                {
+                  "enum": [
+                    "f16",
+                    "f32",
+                    "i32",
+                    "f8E4M3FN"
+                  ]
+                },
+                {
+                  "enum": [
+                    "runtime",
+                    "weight",
+                    "state"
+                  ]
+                }
+              ],
+              "items": false,
+              "minItems": 4
+            }
+          },
+          "out_specs": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                {
+                  "enum": [
+                    "f16",
+                    "f32",
+                    "i32"
+                  ]
+                }
+              ],
+              "items": false,
+              "minItems": 2
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "stages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "dp_rank",
+          "stage_id",
+          "tmpl_key",
+          "template_id",
+          "phys_chips",
+          "sym_remap",
+          "stage_io"
+        ],
+        "properties": {
+          "dp_rank": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "stage_id": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "tmpl_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "template_id": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "phys_chips": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "sym_remap": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "stage_io": {
+            "type": "object",
+            "required": [
+              "in_keys",
+              "out_keys",
+              "out_returns"
+            ],
+            "properties": {
+              "in_keys": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              },
+              "out_keys": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              },
+              "out_returns": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": -1
+                }
+              }
+            },
+            "additionalProperties": true
+          },
+          "state_addressing": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "boundaries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "dp_rank",
+          "src_stage",
+          "dst_stage",
+          "out_key",
+          "in_key",
+          "shape",
+          "dtype",
+          "src_chip",
+          "dst_chip"
+        ],
+        "properties": {
+          "dp_rank": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "src_stage": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "dst_stage": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "out_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "in_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "shape": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "dtype": {
+            "const": "f32"
+          },
+          "src_chip": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "dst_chip": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      }
+    },
+    "required_capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "tensor_signature": {
+      "$ref": "tensor-signature-v1.schema.json"
+    },
+    "model_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "vocab_size": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "layers": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "executes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "input_mode": {
+      "enum": [
+        "hidden_states",
+        "token_ids"
+      ]
+    },
+    "output_mode": {
+      "enum": [
+        "full_logits",
+        "top_k",
+        "greedy_id"
+      ]
+    },
+    "top_k": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "window": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "variants": {
+      "type": "array",
+      "maxItems": 0
+    },
+    "quantization": {
+      "$ref": "quantization.schema.json"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "execution_kind"
+        ],
+        "properties": {
+          "execution_kind": {
+            "const": "tensor"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "tensor_signature"
+        ]
+      },
+      "else": {
+        "required": [
+          "model_id",
+          "vocab_size",
+          "layers",
+          "executes",
+          "input_mode",
+          "output_mode"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "output_mode"
+        ],
+        "properties": {
+          "output_mode": {
+            "const": "top_k"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "top_k"
+        ],
+        "properties": {
+          "top_k": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "contract_version": {
+            "const": "0.1"
+          }
+        },
+        "required": [
+          "contract_version"
+        ]
+      },
+      "then": {
+        "properties": {
+          "execution_kind": {
+            "const": "decoder"
+          },
+          "required_capabilities": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "weight_dtype": {
+            "const": "w4a8"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "quantization",
+          "required_capabilities"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "quantization"
+          ]
+        }
+      }
+    }
+  ],
+  "additionalProperties": true,
+  "$comment": "Structural schema only. Admission additionally validates power-of-two page_size, role-specific dtypes, duplicate names/IDs, physical ownership, references, compiled signature/state capacity, topology, artifacts and supported required capabilities. Unknown optional fields are allowed; required unknown behavior is not."
+}

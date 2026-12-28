@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 744" width="1120" height="744" role="img" aria-labelledby="title desc">
+<title id="title">One vocabulary projection through TSPC</title>
+<desc id="desc">IR-0 has Gemm, ArgMax and Cast. Structured contraction and first-index reduction survive optimization and single-rank distribution. A physical dot.argmax window becomes 28 scheduled stages including selection. The host transfers one linked board image.</desc>
+<style>text{font-family:Arial,"Liberation Sans",sans-serif}.head{font-size:27px;font-weight:700}.sub{font-size:21px;font-weight:700}.body{font-size:18px}.sm{font-size:16px}.tag,.code{font:700 15px "Liberation Mono",monospace}.tag{letter-spacing:1px}.code{font-size:17px}.num{font-size:30px;font-weight:700}</style>
+<defs>
+<marker id="a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse"><path d="M0 0 6 3 0 6Z" fill="#2150dc"/></marker>
+<marker id="g" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse"><path d="M0 0 6 3 0 6Z" fill="#087667"/></marker>
+</defs>
+<rect x="1" y="1" width="1118" height="742" rx="18" fill="#fcfdff" stroke="#dce3ef" />
+<text x="32" y="46" class="head" fill="#0f172a" text-anchor="start">How the last three ONNX operations reach the board</text>
+<text x="32" y="83" class="tag" fill="#536078" text-anchor="start">TSPC   /   TINYSTORIES-8M  •  OPTIMIZED</text>
+<text x="1088" y="83" class="tag" fill="#536078" text-anchor="end">ONE DECODE STEP   /   Xlb3</text>
+<rect x="32" y="113" width="104" height="82" rx="9" fill="#2150dc" stroke="none" />
+<text x="84" y="148" class="sub" fill="white" text-anchor="middle">IR-0</text>
+<text x="84" y="173" class="code" fill="white" text-anchor="middle">r0</text>
+<path d="M84 195v17" fill="none" stroke="#2150dc" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a)" />
+<rect x="150" y="113" width="938" height="82" rx="9" fill="white" stroke="#dce3ef" />
+<text x="171" y="145" class="code" fill="#2150dc" text-anchor="start">%731 Gemm → %732 ArgMax → %733 Cast</text>
+<text x="171" y="173" class="body" fill="#536078" text-anchor="start">1 × 256 input, 50,257 rows, earliest index wins</text>
+<path d="M786 126v56" fill="none" stroke="#edf3ff" stroke-width="2.5" stroke-linejoin="round" />
+<text x="809" y="146" class="body" fill="#0f172a" text-anchor="start">614 ONNX nodes</text>
+<text x="809" y="174" class="body" fill="#536078" text-anchor="start">120 literals</text>
+<rect x="32" y="214" width="104" height="82" rx="9" fill="#2150dc" stroke="none" />
+<text x="84" y="249" class="sub" fill="white" text-anchor="middle">IR-1</text>
+<text x="84" y="274" class="code" fill="white" text-anchor="middle">r1 → r9</text>
+<path d="M84 296v17" fill="none" stroke="#2150dc" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a)" />
+<rect x="150" y="214" width="938" height="82" rx="9" fill="white" stroke="#dce3ef" />
+<text x="171" y="246" class="code" fill="#2150dc" text-anchor="start">%550 contract → %551 fold → %552 map</text>
+<text x="171" y="274" class="body" fill="#536078" text-anchor="start">Rewrite the elementwise work. Retain the tie rule.</text>
+<path d="M786 227v56" fill="none" stroke="#edf3ff" stroke-width="2.5" stroke-linejoin="round" />
+<text x="809" y="247" class="body" fill="#0f172a" text-anchor="start">454 → 273 maps</text>
+<text x="809" y="275" class="body" fill="#536078" text-anchor="start">65 contractions</text>
+<rect x="32" y="315" width="104" height="82" rx="9" fill="#2150dc" stroke="none" />
+<text x="84" y="350" class="sub" fill="white" text-anchor="middle">IR-2</text>
+<text x="84" y="375" class="code" fill="white" text-anchor="middle">r10</text>
+<path d="M84 397v17" fill="none" stroke="#2150dc" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a)" />
+<rect x="150" y="315" width="938" height="82" rx="9" fill="white" stroke="#dce3ef" />
+<text x="171" y="347" class="code" fill="#2150dc" text-anchor="start">Logical rank 0  →  physical rank 0</text>
+<text x="171" y="375" class="body" fill="#536078" text-anchor="start">Bind the same operations to one deployment rank.</text>
+<path d="M786 328v56" fill="none" stroke="#edf3ff" stroke-width="2.5" stroke-linejoin="round" />
+<text x="809" y="348" class="body" fill="#0f172a" text-anchor="start">1 device</text>
+<text x="809" y="376" class="body" fill="#536078" text-anchor="start">0 inter-chip hops</text>
+<rect x="32" y="416" width="104" height="82" rx="9" fill="#087667" stroke="none" />
+<text x="84" y="451" class="sub" fill="white" text-anchor="middle">IR-3</text>
+<text x="84" y="476" class="code" fill="white" text-anchor="middle">r11</text>
+<path d="M84 498v17" fill="none" stroke="#087667" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#g)" />
+<rect x="150" y="416" width="938" height="82" rx="9" fill="white" stroke="#dce3ef" />
+<text x="171" y="448" class="code" fill="#087667" text-anchor="start">%575 dot.argmax (%574)</text>
+<text x="171" y="476" class="body" fill="#536078" text-anchor="start">1,571 row groups × 8 tiles × 64 vectors</text>
+<path d="M786 429v56" fill="none" stroke="#edf3ff" stroke-width="2.5" stroke-linejoin="round" />
+<text x="809" y="449" class="body" fill="#0f172a" text-anchor="start">576 windows</text>
+<text x="809" y="477" class="body" fill="#536078" text-anchor="start">804,352 weight reads</text>
+<rect x="32" y="517" width="104" height="82" rx="9" fill="#087667" stroke="none" />
+<text x="84" y="552" class="sub" fill="white" text-anchor="middle">IR-4</text>
+<text x="84" y="577" class="code" fill="white" text-anchor="middle">r12</text>
+<path d="M84 599v17" fill="none" stroke="#087667" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#g)" />
+<rect x="150" y="517" width="938" height="82" rx="9" fill="white" stroke="#dce3ef" />
+<text x="171" y="549" class="code" fill="#087667" text-anchor="start">rank130 → contract131 → … → index157</text>
+<text x="171" y="577" class="body" fill="#536078" text-anchor="start">Select issue dates, queues, DMA transfers and refills.</text>
+<path d="M786 530v56" fill="none" stroke="#edf3ff" stroke-width="2.5" stroke-linejoin="round" />
+<text x="809" y="550" class="body" fill="#0f172a" text-anchor="start">13 contract + 14 rank</text>
+<text x="809" y="578" class="body" fill="#536078" text-anchor="start">1 final index stage</text>
+<rect x="32" y="618" width="104" height="82" rx="9" fill="#101c35" stroke="none" />
+<text x="84" y="653" class="sub" fill="white" text-anchor="middle">LINK</text>
+<text x="84" y="678" class="code" fill="white" text-anchor="middle">image</text>
+<rect x="150" y="618" width="938" height="82" rx="9" fill="white" stroke="#dce3ef" />
+<text x="171" y="650" class="code" fill="#101c35" text-anchor="start">boot   /   prefill   /   decode</text>
+<text x="171" y="678" class="body" fill="#536078" text-anchor="start">Write queue text, descriptors, stage lists and header.</text>
+<path d="M786 631v56" fill="none" stroke="#edf3ff" stroke-width="2.5" stroke-linejoin="round" />
+<text x="809" y="651" class="body" fill="#0f172a" text-anchor="start">41,286,816 bytes</text>
+<text x="809" y="679" class="body" fill="#536078" text-anchor="start">32 bytes per vector</text>
+</svg>

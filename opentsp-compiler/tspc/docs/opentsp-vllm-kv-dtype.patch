@@ -1,0 +1,25 @@
+--- a/opentsp-vllm/src/opentsp_vllm/contracts.py
++++ b/opentsp-vllm/src/opentsp_vllm/contracts.py
+@@ -29,6 +29,7 @@
+     grid_c: tuple  # the context slots of the programs the chip holds
+     kv_heads: int = 16  # the KV shape vLLM is told (one KV cache layer per model layer): heads and head size
+     head_size: int = 4
++    kv_dtype: str = "f32"  # logical KV element type advertised to the serving engine
+
+
+ @dataclass
+--- a/opentsp-vllm/src/opentsp_vllm/worker.py
++++ b/opentsp-vllm/src/opentsp_vllm/worker.py
+@@ -136,7 +136,11 @@
+
+     def get_kv_cache_spec(self):
+         info = self._need_chip("get_kv_cache_spec").info
+-        spec = FullAttentionSpec(block_size=BLOCK, num_kv_heads=info.kv_heads, head_size=info.head_size, dtype=torch.float32)
++        dtype_name = getattr(info, "kv_dtype", "f32")
++        if dtype_name not in ("f16", "f32"):
++            raise ValueError(f"unsupported chip KV dtype: {dtype_name}")
++        dtype = {"f16": torch.float16, "f32": torch.float32}[dtype_name]
++        spec = FullAttentionSpec(block_size=BLOCK, num_kv_heads=info.kv_heads, head_size=info.head_size, dtype=dtype)
+         return {f"transformer.h.{layer}.attn": spec for layer in range(info.layers)}
+
+     def get_supported_kv_cache_layouts(self):

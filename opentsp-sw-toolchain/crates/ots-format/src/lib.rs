@@ -11,6 +11,7 @@ pub mod manifest;
 pub mod object;
 pub mod text;
 pub mod weights;
+mod zstd;
 
 pub use externs::{check_extern, is_ident, Extern};
 pub use manifest::{manifest_input, read_manifest, write_manifest, write_manifest_for, MAX_CHIPS, MAX_WIRED_CHIPS};
@@ -28,7 +29,11 @@ pub fn load_profile(name: &str, config: Option<&str>) -> Result<Profile, AsmErro
         Some(path) => Profile::load_file(name, path),
         None => Profile::load(name),
     };
-    let profile = r.map_err(|e| AsmError::new(Code::Asm003, e.to_string()))?;
+    check_profile(r.map_err(|e| AsmError::new(Code::Asm003, e.to_string()))?)
+}
+
+/// The checks [`load_profile`] makes on a profile it has read: the assembler's timing rules and the keys an operand bound needs.
+pub fn check_profile(profile: Profile) -> Result<Profile, AsmError> {
     profile.check_assembler_timing().map_err(|e| AsmError::new(Code::Asm003, e))?;
     // a file read without validation may lack a key an operand bound reads (`tsp_as.py` refuses it the same way)
     if let Some((name, expr)) = profile.missing_variable() {

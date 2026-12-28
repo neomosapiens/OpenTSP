@@ -1,0 +1,267 @@
+--- /dev/null
++++ b/opentsp-vllm/src/opentsp_vllm/compiled_admission.py
+@@ -0,0 +1,38 @@
++"""Refuse requests a device-greedy program cannot serve when they arrive, not in the middle of an engine step.
++
++vLLM asks an engine's logits processor classes to validate every request's sampling parameters before the request
++is accepted. This class only does that; the worker never runs it.
++"""
++from vllm.v1.sample.logits_processor import LogitsProcessor
++
++from opentsp_vllm.compiled_output import validate_greedy_sampling
++
++GREEDY_ADMISSION = "opentsp_vllm.compiled_admission:DeviceGreedyOnly"
++
++
++class DeviceGreedyOnly(LogitsProcessor):
++    @classmethod
++    def validate_params(cls, sampling_params):
++        validate_greedy_sampling(sampling_params)
++
++    def __init__(self, vllm_config, device, is_pin_memory):
++        pass
++
++    def is_argmax_invariant(self):
++        return True
++
++    def update_state(self, batch_update):
++        pass
++
++    def apply(self, logits):
++        return logits
++
++
++def register_admission(model_config, factory, options):
++    """Install the check when the chip factory says that its program returns tokens instead of logits."""
++    output_mode = getattr(factory, "output_mode", None)
++    if output_mode is None or output_mode(options) != "greedy_id":
++        return
++    processors = list(model_config.logits_processors or ())
++    if GREEDY_ADMISSION not in processors:
++        model_config.logits_processors = [*processors, GREEDY_ADMISSION]
+--- /dev/null
++++ b/opentsp-vllm/src/opentsp_vllm/compiled_output.py
+@@ -0,0 +1,41 @@
++"""Device greedy results and fail-closed sampling-policy preflight.
++
++CPU work here validates and routes integer token IDs; it does not transform
++logits, apply penalties, compute probabilities or select a token.
++"""
++import numpy as np
++
++
++def validate_greedy_sampling(params):
++    from vllm import SamplingParams
++    if params.temperature != 0:
++        raise ValueError("device greedy output requires temperature zero")
++    baseline = SamplingParams(temperature=0)
++    # These affect host request lifecycle/text decoding, not model distribution.
++    host = {"seed", "stop", "stop_token_ids", "ignore_eos", "max_tokens", "detokenize",
++            "skip_special_tokens", "spaces_between_special_tokens", "include_stop_str_in_output",
++            "output_kind", "stream_interval", "skip_clone", "output_text_buffer_length",
++            "_eos_token_id", "_all_stop_token_ids", "skip_reading_prefix_cache"}
++    fields = getattr(type(params), "__struct_fields__", None)
++    if fields is None or set(fields) != set(type(baseline).__struct_fields__):
++        raise ValueError("unsupported sampling parameter contract")
++    # Request preprocessing resolves unspecified None to disabled False.
++    # Active watermarking changes the distribution and is unsupported.
++    if params.watermarking is not None and params.watermarking is not False:
++        raise ValueError("device greedy output does not implement active watermarking")
++    for name in fields:
++        if name == "watermarking":
++            continue
++        if name not in host and getattr(params, name) != getattr(baseline, name):
++            raise ValueError(f"device greedy output does not implement sampling parameter {name}")
++
++
++def greedy_rows(result, rows, num_reqs, vocab):
++    ids = result.sampled_token_ids
++    if (result.logits is not None or not isinstance(ids, np.ndarray) or ids.dtype != np.int32 or
++            ids.shape != (len(rows),) or np.any(ids < 0) or np.any(ids >= vocab)):
++        raise ValueError("invalid device greedy result")
++    sampled = [[] for _ in range(num_reqs)]
++    for row, token in zip(rows, ids.tolist(), strict=True):
++        sampled[row] = [token]
++    return sampled
+--- a/opentsp-vllm/src/opentsp_vllm/contracts.py
++++ b/opentsp-vllm/src/opentsp_vllm/contracts.py
+@@ -30,6 +30,8 @@
+     kv_heads: int = 16  # the KV shape vLLM is told (one KV cache layer per model layer): heads and head size
+     head_size: int = 4
+     kv_dtype: str = "f32"  # logical KV element type advertised to the serving engine
++    kv_layer_ids: tuple | None = None  # None: every layer; hybrid models name their KV layers
++    output_mode: str = "full_logits"  # full_logits or device-computed greedy_id
+
+
+ @dataclass
+@@ -37,6 +39,7 @@
+     logits: object  # (n_logits, vocab) float32, rows in logit-lane order; the runner copies it before sampling (read-only is fine)
+     cycles: object = None  # simulated cycles of the run (None where there are none)
+     diagnostics: tuple = ()
++    sampled_token_ids: object = None  # greedy_id: int32 [n_logits], with logits=None
+
+
+ class StepPlanError(TspChipError, ValueError):
+@@ -113,6 +116,8 @@
+
+     def zero_pool(self) -> None: ...
+
++    # Optional: release_requests(req_ids) tells a chip that keeps per-request state which requests have ended.
++
+     def zero_blocks(self, block_ids) -> None:
+         """`new_block_ids_to_zero`: the K and V words of each block of every layer."""
+
+--- a/opentsp-vllm/src/opentsp_vllm/model_runner.py
++++ b/opentsp-vllm/src/opentsp_vllm/model_runner.py
+@@ -18,6 +18,7 @@
+ from vllm.v1.worker.gpu_input_batch import CachedRequestState, InputBatch
+
+ from opentsp_vllm import options
++from opentsp_vllm.compiled_output import validate_greedy_sampling, greedy_rows
+ from opentsp_vllm.contracts import DomainFault, PlanRequest
+ from opentsp_vllm.serving_observer import configured_trace, emit, request_label
+ from opentsp_vllm.step_plan import BLOCK, plan_step
+@@ -85,12 +86,18 @@
+         """: request state, block copies and zeroing, step plan, chip run, sampling, output. Never returns None."""
+         t_start = time.perf_counter()
+         try:
++            if getattr(self.chip.info, "output_mode", "full_logits") == "greedy_id":
++                for request in scheduler_output.scheduled_new_reqs:
++                    validate_greedy_sampling(request.sampling_params)
+             self._update_states(scheduler_output)
+             if not scheduler_output.total_num_scheduled_tokens:
+                 return ModelRunnerOutput(req_ids=[], req_id_to_index={}, sampled_token_ids=[])
+             plan = self._plan(scheduler_output)
+             if hasattr(scheduler_output, "opentsp_demo_step"):
+                 plan.demo_step = scheduler_output.opentsp_demo_step
++            if getattr(self.chip.info, "output_mode", "full_logits") == "greedy_id":
++                for req_id in {lane.req_id for lane in plan.real_lanes}:
++                    validate_greedy_sampling(self.requests[req_id].sampling_params)
+             t_chip = time.perf_counter()
+             result = self.chip.step(plan)
+             t_sample = time.perf_counter()
+@@ -145,6 +152,9 @@
+         # a finished id that is submitted again in the same step is a new request (abort, then resubmission)
+         for req_id in so.finished_req_ids:
+             batch.remove_request(req_id)
++        release = getattr(self.chip, "release_requests", None)
++        if release is not None and so.finished_req_ids:
++            release(so.finished_req_ids)
+
+         # block work before the run: new blocks are zeroed, then copies are applied
+         if so.new_block_ids_to_zero:
+@@ -246,25 +256,32 @@
+                 sampled_token_ids=[[] for _ in range(num_reqs)],
+             )
+         rows = [batch.req_id_to_index[r] for r in plan.logit_req_ids]
+-        # the Sampler scales logits in place (temperature, penalties): it gets a copy, the chip's array stays as returned
+-        chip_logits = torch.from_numpy(result.logits).clone()
+-        if rows == list(range(num_reqs)):
+-            logits = chip_logits
++        mode = getattr(self.chip.info, "output_mode", "full_logits")
++        if mode == "greedy_id":
++            sampled = greedy_rows(result, rows, num_reqs, self.vocab)
++            logprobs = None
++        elif mode == "full_logits":
++            # the Sampler scales logits in place (temperature, penalties): it gets a copy, the chip's array stays as returned
++            chip_logits = torch.from_numpy(result.logits).clone()
++            if rows == list(range(num_reqs)):
++                logits = chip_logits
++            else:
++                # the sampler's metadata is indexed by batch row: the requests that need no token get a row of zeros, discarded below
++                logits = torch.zeros((num_reqs, self.vocab), dtype=torch.float32)
++                logits[rows] = chip_logits
++            discarded = [i for i in range(num_reqs) if i not in set(rows)]
++            # a discarded row must not consume its request's seeded random stream (the stock runner rewinds the offset, which a
++            # CPU generator does not have)
++            saved = {i: batch.generators[i].get_state() for i in discarded if i in batch.generators}
++            out = self.sampler(logits=logits, sampling_metadata=batch.sampling_metadata)
++            for i, state in saved.items():
++                batch.generators[i].set_state(state)
++            sampled = out.sampled_token_ids.tolist()
++            for i in discarded:
++                sampled[i] = []
++            logprobs = out.logprobs_tensors.tolists() if out.logprobs_tensors is not None else None
+         else:
+-            # the sampler's metadata is indexed by batch row: the requests that need no token get a row of zeros, discarded below
+-            logits = torch.zeros((num_reqs, self.vocab), dtype=torch.float32)
+-            logits[rows] = chip_logits
+-        discarded = [i for i in range(num_reqs) if i not in set(rows)]
+-        # a discarded row must not consume its request's seeded random stream (the stock runner rewinds the offset, which a
+-        # CPU generator does not have)
+-        saved = {i: batch.generators[i].get_state() for i in discarded if i in batch.generators}
+-        out = self.sampler(logits=logits, sampling_metadata=batch.sampling_metadata)
+-        for i, state in saved.items():
+-            batch.generators[i].set_state(state)
+-        sampled = out.sampled_token_ids.tolist()
+-        for i in discarded:
+-            sampled[i] = []
+-        logprobs = out.logprobs_tensors.tolists() if out.logprobs_tensors is not None else None
++            raise ValueError(f"unsupported chip output mode: {mode}")
+         for i, toks in enumerate(sampled):
+             if not toks:
+                 continue
+--- a/opentsp-vllm/src/opentsp_vllm/options.py
++++ b/opentsp-vllm/src/opentsp_vllm/options.py
+@@ -87,9 +87,13 @@
+     for key in ("check", "resident"):
+         if not isinstance(out[key], bool):
+             raise ValueError(f"additional_config opentsp.{key} must be true or false, not {out[key]!r}")
+-    if out["profile"] != DEFAULTS["profile"] and out["chip"] not in ("iss", None):
++    custom = isinstance(out["chip"], str) and ":" in out["chip"]
++    if out["profile"] != DEFAULTS["profile"] and out["chip"] not in ("iss", None) and not custom:
+         raise ValueError(f"additional_config opentsp.profile is an option of chip 'iss' only (chip is {out['chip']!r})")
+-    check_profile(out["profile"])
++    if not custom:
++        check_profile(out["profile"])
++    # A custom backend owns its profile admission. Its geometry need not match
++    # the fixed demo binding; compiler backends validate their machine digest.
+     if out["chip"] == "ship" and out["layers"] is None and "kv_chunks" not in raw:
+         out["kv_chunks"] = 2
+     ship_plan.kv_limits(out["kv_chunks"])
+--- a/opentsp-vllm/src/opentsp_vllm/platform.py
++++ b/opentsp-vllm/src/opentsp_vllm/platform.py
+@@ -1,3 +1,4 @@
++import importlib
+ import os
+
+ from vllm.platforms.interface import Platform, PlatformEnum
+@@ -81,6 +82,12 @@
+         else:
+             max_len, pool_blocks = MAX_MODEL_LEN, POOL_BLOCKS
+             max_seqs, max_tokens = MAX_NUM_SEQS, MAX_NUM_BATCHED_TOKENS
++        if ":" in opts["chip"]:
++            # A custom chip's program, not the demo grid, bounds the sequences and tokens of a step.
++            module, _, name = opts["chip"].partition(":")
++            limits = getattr(getattr(importlib.import_module(module), name), "scheduler_limits", None)
++            if limits is not None:
++                max_seqs, max_tokens = limits(opts)
+         limit = max_len if ship else min(max_len, opts["max_context"])
+         if model is not None:
+             if model.runner_type != "generate":
+@@ -118,6 +125,10 @@
+                     "cache_config.num_gpu_blocks_override",
+                     f"{pool} cannot hold one request of max_model_len tokens ({least} blocks including the null block)",
+                 )
++        if ":" in opts["chip"]:
++            from opentsp_vllm.compiled_admission import register_admission
++            module, _, name = opts["chip"].partition(":")
++            register_admission(model, getattr(importlib.import_module(module), name), opts)
+         parallel.worker_cls = WORKER_CLS
+         parallel.distributed_executor_backend = "uni"
+         if opts["chip"] in ("tiny", "ship", "iss"):
+--- a/opentsp-vllm/src/opentsp_vllm/worker.py
++++ b/opentsp-vllm/src/opentsp_vllm/worker.py
+@@ -141,7 +141,11 @@
+             raise ValueError(f"unsupported chip KV dtype: {dtype_name}")
+         dtype = {"f16": torch.float16, "f32": torch.float32}[dtype_name]
+         spec = FullAttentionSpec(block_size=BLOCK, num_kv_heads=info.kv_heads, head_size=info.head_size, dtype=dtype)
+-        return {f"transformer.h.{layer}.attn": spec for layer in range(info.layers)}
++        layers = getattr(info, "kv_layer_ids", None)
++        layers = tuple(range(info.layers)) if layers is None else tuple(layers)
++        if len(set(layers)) != len(layers) or any(type(layer) is not int or not 0 <= layer < info.layers for layer in layers):
++            raise ValueError("invalid chip KV layer IDs")
++        return {f"transformer.h.{layer}.attn": spec for layer in layers}
+
+     def get_supported_kv_cache_layouts(self):
+         # the first entry of vLLM's default preference; this worker has no attention backend to ask

@@ -94,6 +94,39 @@ def place(f, sc, C, t0=0):
     return out
 
 
+def place_clean(f, sc, C, quads):
+    """`place` for east Vecs whose lanes at or above C are +0 already: one shift up by k segments on a west shifter moves head k. It
+    is kept on the west `quads` in turn; head 0 of a pack stays where it is. Returns the Vecs."""
+    b, p, tr = f.b, f.p, f.b.t
+    out = []
+    for h, v in enumerate(sc):
+        k = h % per_vector(C, p.vlanes)
+        if k == 0:
+            out.append(v)
+            continue
+        quad = f.fold(quads[h % len(quads)])
+        dst = Vec(list(range(4 * quad, 4 * quad + 4)), f.addr("W", quad, 1), 0, "W")
+        for pl, (s_in, s_out) in enumerate(zip(v.slices, dst.slices)):
+            q = SHF_W[pl % 2]
+            t = v.ready + stations.need_gap(p, q, "W", "read") - stations.need_gap(p, s_in, "W", "write") + p.timing("read")[0]
+            while True:
+                t_rd = b.read_cycle_for(t, "shift", q, s_in, "W")
+                g, c = stations.commit(p, t, "shift", q, "E")
+                t_wr = stations.meet(p, g, c, "write", s_out, "E")
+                if (tr.free(q, t) and tr.free(s_in, t_rd, "R") and tr.free(s_out, t_wr, "W") and tr.bank_ok(s_in, t_rd, "R", v.addr)
+                        and tr.bank_ok(s_out, t_wr, "W", dst.addr)):
+                    break
+                t += 1
+            i = _stream(f, "W", *stations.commit(p, t_rd, "read", s_in, "W"), stations.need_gap(p, q, "W", "read"))
+            x = b.read(t_rd, [s_in], [v.addr], "W", i)
+            o = _stream(f, "E", g, c, stations.need_gap(p, s_out, "E", "write"))
+            _, y = b.unit(q, "shift", f"shift W:{i}, up, {C * k:#x}, E:{o}", [x], dst=("E", o, 1), cycle=t)
+            dst.ready = max(dst.ready, b.write(y, [s_out], [dst.addr]) + 1)
+        f.k.last = max(f.k.last, dst.ready - 1)
+        out.append(dst)
+    return out
+
+
 def _sum(f, group, alus, quad, at):
     """The sum of `group` on the ALUs `alus` (the first two heads, then one more per chained add) stored on `quad` from the
     first cycle `at` on. Returns (the Vec, the dispatch cycle of the first add). The chained adds follow the first at fixed

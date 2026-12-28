@@ -1,0 +1,50 @@
+diff --git a/justfile b/justfile
+index 5a04cce..d7521dc 100644
+--- a/justfile
++++ b/justfile
+@@ -9,6 +9,7 @@ import 'tools/just/serving-generic.just'
+ import 'tools/just/formal-proofs.just'
+ import 'tools/just/chips-links.just'
+ import 'tools/just/web.just'
++import 'tools/just/compiler.just'
+
+ # Install this checkout's Python reference and toolchain packages in the active toolchain environment.
+ python-setup:
+diff --git a/tools/clean_text_allow.txt b/tools/clean_text_allow.txt
+index 33a4685..a72adf5 100644
+--- a/tools/clean_text_allow.txt
++++ b/tools/clean_text_allow.txt
+@@ -9,5 +9,6 @@ tests/infra/test_source_policy.py | Synthetic reference/license distinction cont
+ opentsp-arch-spec/LICENSE-APACHE-2.0 | Unmodified Apache license text.
+ opentsp-iss/LICENSE-APACHE-2.0 | Unmodified Apache license text.
+ opentsp-sw-toolchain/LICENSE-APACHE-2.0 | Unmodified Apache license text.
++opentsp-compiler/LICENSE-APACHE-2.0 | Unmodified Apache license text.
+ opentsp-web/site/fonts/OFL.txt | SIL Open Font License text.
+ opentsp-site/site/fonts/OFL.txt | SIL Open Font License text.
+diff --git a/tools/just/compiler.just b/tools/just/compiler.just
+new file mode 100644
+index 0000000..1708982
+--- /dev/null
++++ b/tools/just/compiler.just
+@@ -0,0 +1,21 @@
++# Optional compiler component recipes using explicit toolchain paths.
++compiler-fast:
++    PYTHONPATH=opentsp-compiler python3 opentsp-compiler/tests/fast_check.py
++
++compiler-setup:
++    python3 -m pip install -e 'opentsp-compiler[models,test]'
++
++compiler-build build_dir toolchain:
++    cmake -S opentsp-compiler/compiler -B '{{build_dir}}' -G Ninja -DCMAKE_BUILD_TYPE=Release -DMLIR_DIR='{{toolchain}}/build/llvm/lib/cmake/mlir' -DSTABLEHLO_SRC='{{toolchain}}/src/stablehlo' -DSTABLEHLO_BUILD='{{toolchain}}/build/stablehlo'
++    cmake --build '{{build_dir}}' -j 2
++    ctest --test-dir '{{build_dir}}' --output-on-failure --no-tests=error
++
++compiler-test work:
++    python3 opentsp-compiler/tests/opentsp_contract_check.py --full --work '{{work}}'
++
++# Build native compiler tools and run the installed contract suite in an external work directory.
++compiler-qualify work toolchain:
++    python3 -c 'from pathlib import Path; import sys; p=Path(sys.argv[1]); sys.exit("compiler work directory must be absolute and outside the source checkout" if not p.is_absolute() or p.resolve().is_relative_to(Path.cwd().resolve()) else 0)' '{{work}}'
++    just compiler-setup
++    just compiler-build '{{work}}/build' '{{toolchain}}'
++    PYTHONPATH='{{toolchain}}/build/stablehlo/python_packages/stablehlo' TSPC_IMPORT='{{work}}/build/bin/tspc-import' TSPC_OPT='{{work}}/build/bin/tspc-opt' TSPC_SCHED='{{work}}/build/bin/tspc-sched' TSPC_IR_CHECK='{{work}}/build/bin/tspc-ir-check' just compiler-test '{{work}}/qualification'

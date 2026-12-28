@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "opentsp-tspc"
+version = "0.1.0a1"
+description = "OpenTSP StableHLO compiler frontend and multichip serving runtime"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE-APACHE-2.0"]
+requires-python = ">=3.11,<3.15"
+dependencies = ["numpy", "onnx>=1.23.2,<2", "opentsp-tools==0.1.0"]
+
+[project.scripts]
+tspc-tang = "tspc.tang:main"
+tspc-plan = "tspc.plan_cli:main"
+tspc-readiness = "tspc.readiness:main"
+
+[project.entry-points."sglang.srt.plugins"]
+opentsp = "opentsp_adapters.sglang_backend:register_plugin"
+
+[project.optional-dependencies]
+models = ["torch", "safetensors"]
+test = ["transformers==5.19.0", "Pillow==12.2.0"]
+
+[tool.setuptools]
+include-package-data = false
+packages = ["tspc", "opentsp_models", "opentsp_machine_specs", "opentsp_adapters"]
+
+[tool.setuptools.package-dir]
+opentsp_machine_specs = "compiler/machines"
+
+[tool.setuptools.package-data]
+opentsp_machine_specs = ["*.json"]
+tspc = ["docs/README.md", "docs/*/README.md", "docs/tang/*.jpg", "docs/tang/*.svg", "docs/tang/LICENSE.sipeed.txt", "docs/*.json", "docs/*.patch", "docs/examples/*.py", "docs/schemas/*.json"]

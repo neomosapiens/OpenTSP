@@ -21,6 +21,9 @@ ASSETS = {
     "/projection.js": ("projection.js", "text/javascript; charset=utf-8"),
     "/lab.js": ("lab.js", "text/javascript; charset=utf-8"),
     "/lab.css": ("lab.css", "text/css; charset=utf-8"),
+    "/logo.svg": ("../../docs/images/opentsp-logo.svg", "image/svg+xml"),
+    "/logo-dark.svg": ("../../docs/images/opentsp-logo-dark.svg", "image/svg+xml"),
+    "/icon.svg": ("../../docs/images/opentsp-icon.svg", "image/svg+xml"),
 }
 DIRECTORY = Path(__file__).resolve().parent
 TRACE_LIMIT = 16 * 1024 * 1024

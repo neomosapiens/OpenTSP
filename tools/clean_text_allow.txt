@@ -9,3 +9,6 @@ tests/infra/test_source_policy.py | Synthetic reference/license distinction cont
 opentsp-arch-spec/LICENSE-APACHE-2.0 | Unmodified Apache license text.
 opentsp-iss/LICENSE-APACHE-2.0 | Unmodified Apache license text.
 opentsp-sw-toolchain/LICENSE-APACHE-2.0 | Unmodified Apache license text.
+opentsp-compiler/LICENSE-APACHE-2.0 | Unmodified Apache license text.
+opentsp-web/site/fonts/OFL.txt | SIL Open Font License text.
+opentsp-site/site/fonts/OFL.txt | SIL Open Font License text.

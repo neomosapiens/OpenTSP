@@ -1,0 +1,770 @@
+{
+  "inventory_version": 1,
+  "component_version": "0.1.0",
+  "release_scope": "experimental_static_inference_subset",
+  "meaning": "Each entry states its boundary. Accepted syntax and fixtures do not qualify all shapes, profiles or models. Paths are entry points in the source distribution; native execution means ISS, not hardware.",
+  "entries": [
+    {
+      "id": "named_f32_tensors",
+      "source_ops": [
+        "stablehlo.add",
+        "stablehlo.multiply"
+      ],
+      "legalized_ops": [
+        "arith.addf",
+        "arith.mulf",
+        "tsp_tile runtime vectors"
+      ],
+      "dtype_by_role": {
+        "runtime": [
+          "f32",
+          "i32",
+          "f16"
+        ],
+        "output": [
+          "f32",
+          "i32",
+          "f16"
+        ]
+      },
+      "shape_constraints": "Static positive shapes; logical shapes restored around flattened compiled ABI",
+      "layout_constraints": "Single stage; bounded native cutter allocation, default chip_budget=1; actual allocation may use a prefix; selected mini audio fixture uses budget three",
+      "profile_constraints": "ref examples; other profiles require qualification",
+      "numerical_policy": "numerics/README.md: device RNE; source oracle in examples",
+      "evidence_level": "end_to_end_fixture",
+      "test_entry_points": [
+        "tspc/docs/examples/stateless.py",
+        "tspc/docs/examples/recurrent.py",
+        "tests/test_tensor_chip_budget.py",
+        "tests/test_model_kernels.py",
+        "tests/test_native_input_results.py"
+      ]
+    },
+    {
+      "id": "selected_elementwise",
+      "source_ops": [
+        "stablehlo.add",
+        "stablehlo.subtract",
+        "stablehlo.multiply",
+        "stablehlo.negate",
+        "stablehlo.compare",
+        "stablehlo.select",
+        "stablehlo.exponential",
+        "stablehlo.rsqrt",
+        "stablehlo.tanh",
+        "stablehlo.log"
+      ],
+      "legalized_ops": [
+        "vector arith",
+        "vector math",
+        "tsp_tile"
+      ],
+      "dtype_by_role": {
+        "arithmetic": [
+          "f32",
+          "f16"
+        ]
+      },
+      "shape_constraints": "Static broadcasting/layout cases accepted by LowerGeneral; floating arithmetic results preserve declared f16/f32; the separate i32 entry defines integer support; FLOAT comparisons only (TOTALORDER rejects)",
+      "layout_constraints": "plain and sharded paths require separate qualification",
+      "profile_constraints": "profile VL and numerical reference apply",
+      "numerical_policy": "numerics/README.md; source compositions need independent oracle",
+      "evidence_level": "selected_operator_and_model_fixtures",
+      "test_entry_points": [
+        "tests/general_l1_check.py",
+        "tests/tile_twin_check.py",
+        "tests/test_graph_fallback.py"
+      ]
+    },
+    {
+      "id": "divide_sqrt",
+      "source_ops": [
+        "stablehlo.divide",
+        "stablehlo.sqrt"
+      ],
+      "legalized_ops": [
+        "composed vector arith/math"
+      ],
+      "dtype_by_role": {
+        "arithmetic": [
+          "f32"
+        ]
+      },
+      "shape_constraints": "Static elementwise; finite/special-value domains need semantic regression",
+      "layout_constraints": "plain and sharded implementations",
+      "profile_constraints": "profile-supported vector numerics",
+      "numerical_policy": "numerics/README.md: approximate composites; selected f32 finite probes <=4 ULP, explicit special-value controls; no universal ULP proof",
+      "evidence_level": "selected_source_semantic_regression",
+      "test_entry_points": [
+        "tests/arithmetic_semantics_check.py"
+      ]
+    },
+    {
+      "id": "resident_dot",
+      "source_ops": [
+        "stablehlo.dot_general"
+      ],
+      "legalized_ops": [
+        "tsp_tile.resident",
+        "tsp_tile.matvec",
+        "vector accumulation"
+      ],
+      "dtype_by_role": {
+        "weight": [
+          "f16",
+          "f32",
+          "f8E4M3FN"
+        ],
+        "accumulation": [
+          "f32"
+        ]
+      },
+      "shape_constraints": "One contracting dimension; lane-oriented forms; leading batches; computed free outputs chunked beyond VL, including multiple free dimensions",
+      "layout_constraints": "Native f16/FP8 resident matvec; f32 operands use VXM product/reduction fallback unless explicitly rounded to MXM operand precision; selected two-chip row-parallel f32 fixture. Other contraction layouts need legalization.",
+      "profile_constraints": "MXM geometry, resident SRAM, lane width; FP8 extension where compiled",
+      "numerical_policy": "numerics/README.md: precision conversion, exact block sum then f32 rounding",
+      "evidence_level": "selected_operator_and_model_native_execution",
+      "test_entry_points": [
+        "tests/general_l1_check.py",
+        "tests/profile_matrix_check.py",
+        "tests/generalization_check.py",
+        "tests/test_static_tensor_ops.py",
+        "tests/test_mxm_primitive_semantics.py"
+      ]
+    },
+    {
+      "id": "shape_and_constants",
+      "source_ops": [
+        "stablehlo.reshape",
+        "stablehlo.broadcast_in_dim",
+        "stablehlo.slice",
+        "stablehlo.concatenate",
+        "stablehlo.constant",
+        "stablehlo.transpose"
+      ],
+      "legalized_ops": [
+        "compile-time layout operations",
+        "vector arith constants"
+      ],
+      "dtype_by_role": {
+        "arithmetic": [
+          "f16",
+          "f32"
+        ]
+      },
+      "shape_constraints": "Static local layouts, positive-stride slices; typed literal and movement fixtures with profile resource constraints",
+      "layout_constraints": "Selected compatible local transpose paths; broader sharded/distributed layouts require qualification; fixed tensors can also be resident weight arguments",
+      "profile_constraints": "profile VL and memory limits",
+      "numerical_policy": "numerics/README.md: movement preserves declared dtype; casts explicit; scalar cache identity uses declared-type bits; only positive-zero splats have canonical clean tails",
+      "evidence_level": "selected_lowering_fixtures",
+      "test_entry_points": [
+        "tests/general_l1_check.py",
+        "tests/fx_check.py",
+        "tests/layout_semantics_check.py",
+        "tests/test_lowering_admission.py",
+        "tests/test_static_tensor_ops.py",
+        "tests/test_literal_semantics.py"
+      ]
+    },
+    {
+      "id": "static_pad_reverse",
+      "source_ops": [
+        "stablehlo.pad",
+        "stablehlo.reverse"
+      ],
+      "legalized_ops": [
+        "bounded StableHLO slice/broadcast/concatenate legalization",
+        "bit-preserving lane reindexing"
+      ],
+      "dtype_by_role": {
+        "qualified_runtime": [
+          "f32"
+        ]
+      },
+      "shape_constraints": "Positive static shapes; negative edges/interior padding and multiple reverse axes; structural legalization, optional per-source-operation expansion budget",
+      "layout_constraints": "Replicated local tensors; legalize before nonreplicated sharding; generic rank-three resident materialization also tested",
+      "profile_constraints": "mini and ref, plain and explicit single-chip routes; actual SRAM/text feasibility still required",
+      "numerical_policy": "Movement preserves signed zero and NaN payload bits; inactive MXM rows are masked before reductions",
+      "evidence_level": "independent_source_oracle_native_execution",
+      "test_entry_points": [
+        "tests/test_static_tensor_ops.py"
+      ]
+    },
+    {
+      "id": "static_convolution_pooling",
+      "source_ops": [
+        "stablehlo.convolution",
+        "stablehlo.reduce_window"
+      ],
+      "legalized_ops": [
+        "bounded static window slices and contractions",
+        "canonical add/maximum/minimum vector arithmetic"
+      ],
+      "dtype_by_role": {
+        "source_arithmetic": [
+          "f32"
+        ],
+        "matrix_operands": [
+          "source f32; explicit reduced-precision conversions preserved"
+        ],
+        "accumulation": [
+          "f32"
+        ]
+      },
+      "shape_constraints": "Convolution: 1D/2D/3D, static positive geometry, feature groups, strides, negative/asymmetric padding, base/kernel dilation and reversal; batch groups = 1. Pool: one input, canonical add/max/min body, static window/base dilations and initializer. Shared expansion budget applies.",
+      "layout_constraints": "Replicated local tensors, declared convolution dimension numbers; high-rank resident kernels use named tensor ABI normalization; no general spatial sharding qualification",
+      "profile_constraints": "mini/ref basic 1D and pointwise/precision fixtures; ref grouped/audio, channels-last 2D, 3D and padded/dilated pooling fixtures",
+      "numerical_policy": "DEFAULT convolution precision only; f32 products/reductions unless source explicitly rounds operands to matrix precision; pooling folds initializer and padded values in emitted order; source NaN/signed-zero policy tested",
+      "evidence_level": "independent_source_loop_oracles_and_admitted_native_execution",
+      "test_entry_points": [
+        "tests/test_window_ops.py",
+        "tests/test_fx_windows.py"
+      ]
+    },
+    {
+      "id": "aten_static_windows",
+      "source_ops": [
+        "aten.convolution.default",
+        "aten.constant_pad_nd.default",
+        "aten.flip.default",
+        "aten.avg_pool2d/3d.default",
+        "aten.max_pool2d/3d_with_indices.default (values only)"
+      ],
+      "legalized_ops": [
+        "stablehlo.convolution",
+        "stablehlo.pad",
+        "stablehlo.reverse",
+        "stablehlo.reduce_window",
+        "static valid-count normalization"
+      ],
+      "dtype_by_role": {
+        "source_inputs_and_arithmetic": [
+          "f32"
+        ]
+      },
+      "shape_constraints": "Positive static geometry; ordinary convolution, optional bias; pool ceil_mode false, values only; average divisor override and count_include_pad policy explicit",
+      "layout_constraints": "N,C,spatial PyTorch export route; admitted named-tensor runtime; selected composed convolution/ReLU/average-pool/projection fixture",
+      "profile_constraints": "mini/ref pad/flip, ref composed vision/average-pool; broader model/operator/profile qualification remains separate",
+      "numerical_policy": "Matrix f16 conversion; source division approximation (selected average normalization <=4 ULP); movement and other selected dyadic results bitwise; nonfinite pad literals tested",
+      "evidence_level": "export_to_admitted_native_execution_against_pytorch",
+      "test_entry_points": [
+        "tests/test_fx_windows.py"
+      ]
+    },
+    {
+      "id": "constant_index_gather",
+      "source_ops": [
+        "stablehlo.gather"
+      ],
+      "legalized_ops": [
+        "bounded static slice/reshape/concatenate/transpose"
+      ],
+      "dtype_by_role": {
+        "source_data": [
+          "f32",
+          "f16",
+          "i32"
+        ],
+        "compile_time_indices": [
+          "i32",
+          "i64"
+        ]
+      },
+      "shape_constraints": "Positive static geometry; literal integer indices; collapsed/noncollapsed slices, implicit index vectors and arbitrary index-vector placement; no operand batching dimensions",
+      "layout_constraints": "Replicated direct-lowering inputs or legalization before partitioning; declared output offset/batch dimension order is restored",
+      "profile_constraints": "mini/ref, plain and explicit single-chip routes; expansion/text/SRAM limits remain applicable",
+      "numerical_policy": "Start indices clamp to fit the whole slice under StableHLO semantics; movement preserves signed zero/NaN payload bits",
+      "evidence_level": "independent_index_and_slice_oracles_with_native_execution",
+      "test_entry_points": [
+        "tests/test_static_gather.py",
+        "tests/test_typed_functional_closure.py"
+      ]
+    },
+    {
+      "id": "reductions",
+      "source_ops": [
+        "stablehlo.reduce add",
+        "stablehlo.reduce maximum",
+        "stablehlo.reduce minimum"
+      ],
+      "legalized_ops": [
+        "tsp_tile reduction/broadcast",
+        "vector arith"
+      ],
+      "dtype_by_role": {
+        "arithmetic": [
+          "f32",
+          "f16",
+          "i32"
+        ]
+      },
+      "shape_constraints": "Single-input canonical binary add/max/min; static reduction axes, including multiple axes, and scalar literal/runtime initializer included exactly once",
+      "layout_constraints": "Existing f32 literal/single-axis vector fast path; typed structural slice/fold baseline for other forms before sharding",
+      "profile_constraints": "profile VL affects order and tiling",
+      "numerical_policy": "numerics/README.md: fixed reduction order; no cross-profile bit identity",
+      "evidence_level": "selected_operator_and_model_fixtures",
+      "test_entry_points": [
+        "tests/general_l1_check.py",
+        "tests/tile_twin_check.py",
+        "tests/arithmetic_semantics_check.py",
+        "tests/test_typed_functional_closure.py"
+      ]
+    },
+    {
+      "id": "decoder_composites",
+      "source_ops": [
+        "opentsp.kv_write",
+        "opentsp.paged_attention",
+        "opentsp.rope",
+        "opentsp.state_read",
+        "opentsp.state_write",
+        "opentsp.moe_ffn",
+        "opentsp.vocab_argmax"
+      ],
+      "legalized_ops": [
+        "tsp_tile state pools",
+        "matvec",
+        "vector arith",
+        "tsp_part transfers"
+      ],
+      "dtype_by_role": {
+        "runtime": [
+          "f32",
+          "i32 indices"
+        ],
+        "state": [
+          "f16",
+          "f32"
+        ],
+        "output": [
+          "f32"
+        ]
+      },
+      "shape_constraints": "Static compiled rows/pages/state slots, selected dense/GQA/recurrent/MoE graphs",
+      "layout_constraints": "compiled logical state layouts; physical page/slot ownership supplied by caller",
+      "profile_constraints": "selected profiles/model meshes; page size power of two",
+      "numerical_policy": "numerics/README.md: decomposition and native checks are distinct",
+      "evidence_level": "selected_composite_source_comparison_and_decoder_native_execution",
+      "test_entry_points": [
+        "tests/opentsp_contract_check.py",
+        "tests/kv_scatter_check.py",
+        "tests/qwen35_system_check.py",
+        "tests/kimi_check.py",
+        "tests/test_attention_masking.py",
+        "tests/test_model_spec.py",
+        "tests/test_model_binding.py"
+      ]
+    },
+    {
+      "id": "static_collectives",
+      "source_ops": [
+        "tsp_part.all_reduce",
+        "tsp_part.reduce_scatter",
+        "tsp_part.all_gather",
+        "tsp_part.all_to_all"
+      ],
+      "legalized_ops": [
+        "scheduled vector reductions",
+        "C2C send/receive"
+      ],
+      "dtype_by_role": {
+        "collective_vector": [
+          "f16",
+          "f32"
+        ]
+      },
+      "shape_constraints": "Rank-one vectors, fixed ranks and counts; add/max reductions",
+      "layout_constraints": "rank-major operands, explicit chip ordering, linear/balanced reduction trees; imported topology allocation includes all nodes, even without collective ranks, and obeys the global chip limit",
+      "profile_constraints": "compiled topology/links; selected static latency bounds/jitter; compiled runtime mini/ref f16/f32, all exposed algorithms at selected fixed counts",
+      "numerical_policy": "numerics/README.md: tree and rank order affect floating-point results",
+      "evidence_level": "selected_independent_rank_oracle_and_native_composition_fixtures",
+      "test_entry_points": [
+        "tests/collective_semantics_check.py",
+        "tests/collective_plan_check.py",
+        "tests/test_collective_topology_extent.py",
+        "tests/test_collective_runtime.py",
+        "tests/test_collective_runtime_spec.py",
+        "tests/test_artifact_cache.py"
+      ]
+    },
+    {
+      "id": "profiles",
+      "source_ops": [
+        "one-layer dense decoder fixture"
+      ],
+      "legalized_ops": [
+        "complete schedule for adapted fixture"
+      ],
+      "dtype_by_role": {
+        "weight": [
+          "f16",
+          "f8E4M3FN"
+        ]
+      },
+      "shape_constraints": "one/two rows; model dimensions adapted to profile",
+      "layout_constraints": "fixture resident-state and matrix layouts",
+      "profile_constraints": "24 supported profiles and 6 rejection controls. Each hemisphere needs >=2 planes and either 12 or >=16 slices",
+      "numerical_policy": "numerics/README.md: L1/native comparison per profile",
+      "evidence_level": "profile_fixture_native_execution",
+      "test_entry_points": [
+        "tests/profile_matrix_check.py --full"
+      ]
+    },
+    {
+      "id": "outside_release_scope",
+      "source_ops": [
+        "dynamic/unbounded convolution/pooling or arbitrary window reduction bodies",
+        "runtime indexing, scatter and general sparse access",
+        "dynamic shapes/control flow",
+        "autograd/optimizers/training"
+      ],
+      "legalized_ops": [],
+      "dtype_by_role": {},
+      "shape_constraints": "No qualified general path",
+      "layout_constraints": "No blanket family support",
+      "profile_constraints": "No physical-driver or arbitrary-AI qualification",
+      "numerical_policy": "No declared general semantics",
+      "evidence_level": "unsupported_or_unqualified",
+      "test_entry_points": []
+    },
+    {
+      "id": "sequence_state_semantics",
+      "source_ops": [
+        "opentsp.state_read",
+        "opentsp.state_write",
+        "tsp_tile.load",
+        "tsp_tile.load_slot",
+        "tsp_tile.state_load",
+        "tsp_tile.state_store",
+        "tsp_tile.write_row"
+      ],
+      "legalized_ops": [
+        "functional state-read legalization",
+        "typed Tile state access",
+        "resident footprints, snapshots and effect ordering"
+      ],
+      "dtype_by_role": {
+        "sequence_state": [
+          "f16",
+          "f32"
+        ],
+        "kv_state": [
+          "f16"
+        ],
+        "physical_slot": [
+          "i32"
+        ]
+      },
+      "shape_constraints": "Positive static shapes; sequence rows fit VL with one consistent stride; scalar and multi-chunk logical values; KV writes cover full aligned chunks",
+      "layout_constraints": "One writable version chain per resident; movable old sequence reads preserve snapshots; divergent writable versions and unsupported old-handle uses reject; read-only sequence kind, logical shape and declared resident stride survive extraction; admission validates semantic storage and local geometry",
+      "profile_constraints": "Direct Tile mini/ref and selected sl32/convert_src controls; source mini/ref and admitted two-stage mini fixtures; independent physical qualification required",
+      "numerical_policy": "Movement/selection preserve bits; f16 storage conversion follows device RNE; untouched logical state lanes survive partial sequence stores",
+      "evidence_level": "selected_source_and_native_state_execution",
+      "test_entry_points": [
+        "tests/test_memory_primitive_semantics.py",
+        "tests/test_source_state_semantics.py",
+        "tests/test_source_stage_spans.py",
+        "tests/test_state_page_io.py",
+        "tests/test_readonly_state.py",
+        "tests/test_bundle_admission.py"
+      ]
+    },
+    {
+      "id": "tile_half_select",
+      "source_ops": [
+        "arith.select at L1"
+      ],
+      "legalized_ops": [
+        "typed VXM select with converted predicate storage"
+      ],
+      "dtype_by_role": {
+        "L1_values": [
+          "f16"
+        ],
+        "predicate": [
+          "i1"
+        ]
+      },
+      "shape_constraints": "One profile-wide vector; data and predicate shapes agree",
+      "layout_constraints": "L1 interface; does not broaden the f32-only general source arithmetic policy",
+      "profile_constraints": "mini/ref constant and computed-comparison masks",
+      "numerical_policy": "Selected data bits preserved, including signed zero and NaN payloads",
+      "evidence_level": "selected_native_primitive_execution",
+      "test_entry_points": [
+        "tests/test_tile_select.py"
+      ]
+    },
+    {
+      "id": "general_dot_normalization",
+      "source_ops": [
+        "stablehlo.dot_general"
+      ],
+      "legalized_ops": [
+        "bounded transpose/reshape contraction normalization",
+        "canonical zero extension for unit/empty contractions",
+        "explicit f16 result rounding"
+      ],
+      "dtype_by_role": {
+        "source": [
+          "f16",
+          "f32"
+        ],
+        "MXM": [
+          "f16"
+        ],
+        "accumulation": [
+          "f32"
+        ]
+      },
+      "shape_constraints": "Positive static dimensions; structural normalization, target SRAM/text capacity applies",
+      "layout_constraints": "Normalization precedes nonreplicated sharding; grouped batch/free/contracting dimensions; arbitrary runtime tensors use the named-tensor packing wrapper",
+      "profile_constraints": "Six independent geometries on mini/ref through plain/explicit routes; larger/distributed forms need qualification",
+      "numerical_policy": "DEFAULT only; explicit algorithms and HIGH/HIGHEST reject; f16 MXM conversion/block rounding per numerics/README.md, final f16 result rounding when declared",
+      "evidence_level": "selected_source_native_execution",
+      "test_entry_points": [
+        "tests/test_general_dot.py",
+        "tests/test_literal_semantics.py",
+        "tests/test_source_abi.py"
+      ]
+    },
+    {
+      "id": "selected_nondecoder_kernels",
+      "source_ops": [
+        "Static PyTorch audio/diffusion-style kernels",
+        "stablehlo.gather with resident embedding",
+        "stablehlo.dot_general"
+      ],
+      "legalized_ops": [
+        "static windows",
+        "grouped normalization/SiLU compositions",
+        "resident slices and native contractions"
+      ],
+      "dtype_by_role": {
+        "runtime": [
+          "f32"
+        ],
+        "resident": [
+          "f32"
+        ],
+        "MXM_operands": [
+          "f16"
+        ]
+      },
+      "shape_constraints": "Audio [1,2,8], depthwise/dilated and pointwise kernels, pooling/projection; residual [1,2,2,2] with two normalization groups, conditioning and pointwise convolution; embedding [17,7], three literal indices and [4,7] projection",
+      "layout_constraints": "Named-tensor admitted programs; embedding also raw plain/explicit lowering with packed runtime inputs; static chip budget bounds realization",
+      "profile_constraints": "Audio mini budget three, ref/convert_src one; diffusion and embedding mini/ref one",
+      "numerical_policy": "Audio/embedding compare exact binary-fraction bits; diffusion explicitly converts convolution operands to f16, with source-oracle rtol=2e-3 and atol=2e-4 declared before measurement; no whole-model/task-quality claim",
+      "evidence_level": "selected_composed_kernel_execution",
+      "test_entry_points": [
+        "tests/test_model_kernels.py",
+        "tests/test_tensor_chip_budget.py"
+      ]
+    },
+    {
+      "id": "bounded_shape_families",
+      "source_ops": [
+        "static StableHLO from an exact-shape source factory"
+      ],
+      "legalized_ops": [
+        "ordinary version-0.2 tensor bundles"
+      ],
+      "dtype_by_role": {
+        "runtime": [
+          "f32"
+        ],
+        "output": [
+          "f32"
+        ]
+      },
+      "shape_constraints": "Finite declared positive static dimensions, including scalar tensors; default 8 specializations and 32768 total input elements per declaration",
+      "layout_constraints": "One active stateless variant per runner; exact named shapes; no resident weights/state or data-dependent control flow",
+      "profile_constraints": "Selected scalar/multiple-input execution on mini/ref; each specialization remains subject to ordinary profile and chip-budget restrictions",
+      "numerical_policy": "Selected independent exact binary-fraction arithmetic oracles; general source arithmetic follows numerics/README.md",
+      "evidence_level": "selected_admitted_shape_switching_and_fault_controls",
+      "test_entry_points": [
+        "tests/test_shape_family_spec.py",
+        "tests/test_shape_family.py",
+        "tests/test_compilation_identity.py"
+      ]
+    },
+    {
+      "id": "pretrained_gpt2_fixed_corpus",
+      "source_ops": [
+        "complete GPT-2 decoder with learned positions, layer norm, gelu_new and full tied vocabulary head"
+      ],
+      "legalized_ops": [
+        "one admitted cutter stage over native resident weights and persistent KV"
+      ],
+      "dtype_by_role": {
+        "runtime": [
+          "f32"
+        ],
+        "weights": [
+          "f16",
+          "f32"
+        ],
+        "state": [
+          "f16"
+        ],
+        "output": [
+          "f32"
+        ]
+      },
+      "shape_constraints": "Identified TinyStories GPT-2 3M: all 8 layers, hidden 64, 16 heads of width 4, FFN 256, vocabulary 50257; four fixed texts and all 61 next-token positions",
+      "layout_constraints": "One realized chip within a 16-chip budget; all prefix KV arrays checked after every token; no host stage boundaries",
+      "profile_constraints": "ref; exact checkpoint/tokenizer file digests and dependency versions recorded by the explicit campaign",
+      "numerical_policy": "Predeclared FP32 and independent Torch precision thresholds; 1.0 top-1 agreement, perplexity ratio 1.00016299, max logit error 0.02198887, max KV error 0.00390625 in the recorded run; selected-corpus results only",
+      "evidence_level": "complete_identified_pretrained_model_fixed_corpus_iss_execution",
+      "test_entry_points": [
+        "tests/model_quality_check.py",
+        "tests/model_quality_policy.py",
+        "tests/quality_gpt2_reference.py",
+        "tests/test_model_quality_metrics.py",
+        "tests/test_compositional_chip_budget.py"
+      ]
+    },
+    {
+      "id": "actual_sdk_vllm",
+      "source_ops": [
+        "admitted dense decoder deployment"
+      ],
+      "legalized_ops": [
+        "OpenTSP SDK custom Chip factory",
+        "admitted runtime execution"
+      ],
+      "dtype_by_role": {
+        "host": [
+          "f32"
+        ],
+        "kv": [
+          "f16"
+        ],
+        "resident_weights": [
+          "f16"
+        ]
+      },
+      "shape_constraints": "All layers/full vocabulary, one synchronous token lane, page size 16, bounded compiled context; matching normalized model semantics sidecar required",
+      "layout_constraints": "Token-addressed KV, null block and separate padding sink, sequential page reuse; generic decoder readers do not require the adapter sidecar",
+      "profile_constraints": "Reference ISS and exact source/version fixture in the actual engine report",
+      "numerical_policy": "Same bundle numerical policy as direct execution; greedy engine tokens compared with direct compiled tokens",
+      "evidence_level": "actual_sdk_vllm_032_engine_execution",
+      "test_entry_points": [
+        "tests/vllm_bundle_check.py",
+        "tests/test_model_binding.py",
+        "tests/test_model_spec.py"
+      ]
+    },
+    {
+      "id": "i32_tensor_data",
+      "source_ops": [
+        "stablehlo.constant",
+        "stablehlo.add",
+        "stablehlo.subtract",
+        "stablehlo.multiply",
+        "stablehlo.negate",
+        "stablehlo.abs",
+        "stablehlo.maximum",
+        "stablehlo.minimum",
+        "stablehlo.compare",
+        "stablehlo.select",
+        "stablehlo.convert",
+        "stablehlo.transpose",
+        "stablehlo.reshape",
+        "stablehlo.divide",
+        "stablehlo.reduce",
+        "stablehlo.dot_general"
+      ],
+      "legalized_ops": [
+        "vector arith i32",
+        "tsp_tile.convert",
+        "bit-preserving lane movement"
+      ],
+      "dtype_by_role": {
+        "runtime": [
+          "i32"
+        ],
+        "constant": [
+          "i32"
+        ],
+        "output": [
+          "i32",
+          "f32"
+        ]
+      },
+      "shape_constraints": "Positive static shapes including scalar; named tensor wrapper preserves logical ranks; nonuniform constants and signed/unsigned comparisons retain the integer domain",
+      "layout_constraints": "Selected mini/ref named-tensor compositions; structural reduction/contraction and exact restoring division are functional baselines; distributed combinations require qualification",
+      "profile_constraints": "Native mini/ref execution; other supported profiles use their declared vector geometry",
+      "numerical_policy": "I32 add/subtract/multiply/negation wrap modulo 2^32; exact integer comparisons; I32-to-f32 conversion follows device RNE; f32 is not an intermediate integer storage format; I32 division truncates toward zero for defined nonzero-divisor/nonoverflow inputs; contractions wrap products and sums",
+      "evidence_level": "independent_integer_oracle_native_execution",
+      "test_entry_points": [
+        "tests/test_integer_tensor_graphs.py",
+        "tests/test_integer_mxm.py",
+        "tests/test_tensor_program.py",
+        "tests/test_typed_functional_closure.py"
+      ]
+    },
+    {
+      "id": "functional_tensor_graph",
+      "source_ops": [
+        "Static supported StableHLO DAGs",
+        "ONNX supported importer subset"
+      ],
+      "legalized_ops": [
+        "Precompiled native tensor kernels",
+        "Balanced binary concatenation",
+        "Profile-width row-lookup tiling"
+      ],
+      "dtype_by_role": {
+        "direct_transport": [
+          "f16",
+          "f32",
+          "i32"
+        ],
+        "encoded_transport": [
+          "i8",
+          "i1"
+        ]
+      },
+      "shape_constraints": "Positive static dimensions; each primitive must have a native lowering and fit the complete allocation; no mutable effects or dynamic control flow",
+      "layout_constraints": "One shared device allocation; every phase uses its complete topology and initializes every chip; ordinary tensor-kernel contracts apply",
+      "profile_constraints": "Mini/ref branches/predicates; selected mini vision DAG; not every profile or shape qualified",
+      "numerical_policy": "Native kernels execute all graph numerical operations; host copies and typed buffer packing only",
+      "evidence_level": "selected_native_graph_execution_and_adverse_controls",
+      "test_entry_points": [
+        "tests/test_graph_fallback.py",
+        "tests/test_onnx_graphs.py",
+        "tests/test_tensor_port_conversions.py",
+        "tests/test_graph_composition.py",
+        "tests/test_indexed_rows.py",
+        "tests/test_typed_functional_closure.py"
+      ]
+    },
+    {
+      "id": "onnx_standard_functions",
+      "source_ops": [
+        "ONNX standard schema functions"
+      ],
+      "legalized_ops": [
+        "Schema-expanded ordinary ONNX primitives",
+        "General StableHLO tensor kernels"
+      ],
+      "dtype_by_role": {
+        "qualified_runtime": [
+          "f32"
+        ],
+        "qualified_output": [
+          "f32"
+        ]
+      },
+      "shape_constraints": "Positive static dimensions; fourteen normalization/activation families at opset 24 in the native fixtures; each expanded primitive must be supported; exact-Erf Gelu is not qualified",
+      "layout_constraints": "Ordinary DAG composition, initializer typing, schema attribute defaults and context-dependent function expansion; no model-family registration",
+      "profile_constraints": "Native mini/ref function-plus-residual fixtures; not every type, attribute or profile qualified",
+      "numerical_policy": "Independent ONNX ReferenceEvaluator source oracle; each primitive keeps its source rounding policy",
+      "evidence_level": "selected_native_schema_function_compositions",
+      "test_entry_points": [
+        "tests/test_onnx_schema_functions.py",
+        "tests/test_onnx_contract_corpus.py"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenTSP: an open platform for tensor streaming processors</title>
+<meta name="description" content="OpenTSP is a research project for machine-learning accelerators that software schedules cycle by cycle: a formal architecture, a toolchain, fast simulation and FPGA prototypes.">
+<meta property="og:title" content="OpenTSP">
+<meta property="og:description" content="An open platform for tensor streaming processors.">
+<meta property="og:type" content="website">
+<link rel="icon" href="images/opentsp-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="chip.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header>
+  <div class="wide top">
+    <a class="logo" href="./"><img src="images/opentsp-logo.svg" alt="OpenTSP" width="143" height="32"></a>
+    <nav aria-label="Main">
+      <a href="#system">System</a>
+      <a href="#status">Status</a>
+      <a href="#research">Research</a>
+      <a href="#news">News</a>
+      <a href="playground/">Playground</a>
+      <a href="https://github.com/neomosapiens/OpenTSP#documentation">Docs</a>
+      <a href="https://github.com/neomosapiens/OpenTSP">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section>
+  <div class="wide hero">
+    <div>
+      <h1>An open platform for <span>tensor streaming processors</span></h1>
+      <p class="lead">OpenTSP is a research project for machine-learning accelerators that software schedules cycle by cycle. It connects a formal architecture, a toolchain, fast simulation and FPGA prototypes.</p>
+      <p class="actions"><a class="button main" href="#start">Get started</a> <a class="button" href="https://github.com/neomosapiens/OpenTSP">View on GitHub</a></p>
+      <p class="small">Version 0.1, Apache 2.0 license</p>
+      <p class="case-link"><a href="ai-native/">How AI agents helped build the FPGA prototype <span aria-hidden="true">→</span></a></p>
+    </div>
+    <div>
+      <div class="chip">
+        <header><b class="stage">Transformer layer</b><span class="cycle"></span></header>
+        <canvas role="img" aria-label="The chip from west to east: matrix units, switch, memory, vector unit, memory, switch, matrix units. Bright marks are the values that move over it in the current cycle."></canvas>
+        <div class="controls" hidden>
+          <button type="button" class="play"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6"/></svg></button>
+          <div class="stages" role="group" aria-label="Stages of the run"></div>
+        </div>
+      </div>
+      <p class="small">A recorded run of one transformer layer, slowed down. Each mark is a vector of 320 bytes: blue ones move east, white ones west.</p>
+    </div>
+  </div>
+</section>
+
+<section id="system">
+  <div class="wide">
+    <div class="two intro">
+      <h2>One system, from model to hardware</h2>
+      <p>Follow a program from its source to the machines that run it. The compiler is experimental and the FPGA implements a subset of version 0.1.</p>
+    </div>
+    <div class="system">
+      <p class="step">Start with</p>
+      <div class="box given"><h3>A trained model</h3>GPT-2 small and TinyStories today</div>
+      <div class="box"><h3><a href="https://github.com/neomosapiens/OpenTSP/blob/main/docs/kernel-cookbook.md">Kernels</a></h3>Generators and a cookbook</div>
+      <div class="box"><h3><a href="https://github.com/neomosapiens/OpenTSP/blob/main/opentsp-arch-spec/docs/assembly.md">Assembly</a></h3>A schedule you write yourself</div>
+
+      <svg class="arrow first" viewBox="0 0 12 30" aria-hidden="true"><path d="M6 2v24M1.5 21.5l4.5 5 4.5-5"/></svg>
+      <svg class="arrow" viewBox="0 0 12 30" aria-hidden="true"><path d="M6 2v24M1.5 21.5l4.5 5 4.5-5"/></svg>
+      <svg class="arrow" viewBox="0 0 12 30" aria-hidden="true"><path d="M6 2v24M1.5 21.5l4.5 5 4.5-5"/></svg>
+
+      <p class="step">Plan</p>
+      <div class="box"><h3><a href="https://github.com/neomosapiens/OpenTSP/blob/main/opentsp-compiler/README.md">TSPC compiler</a></h3>Maps a model to units, streams and cycles
+        <ul class="parts">
+          <li><a href="https://github.com/neomosapiens/OpenTSP/blob/main/opentsp-compiler/tspc/docs/guide/README.md">User guide</a></li>
+          <li><a href="https://github.com/neomosapiens/OpenTSP/blob/main/opentsp-compiler/tspc/docs/architecture/README.md">Architecture</a></li>
+        </ul>
+      </div>
+      <div class="box across2"><h3><a href="https://github.com/neomosapiens/OpenTSP/blob/main/opentsp-sw-toolchain/README.md">Assembler</a></h3>Checks a schedule and packages it
+        <ul class="parts">
+          <li><a href="https://github.com/neomosapiens/OpenTSP/blob/main/opentsp-arch-spec/docs/assembly.md">ELF objects</a></li>
+          <li><a href="https://github.com/neomosapiens/OpenTSP/blob/main/opentsp-arch-spec/docs/assembly.md">Safetensors weights</a></li>
+          <li><a href="https://github.com/neomosapiens/OpenTSP/blob/main/opentsp-sw-toolchain/tools/README.md#schedule-explorer">Schedule Explorer</a></li>
+        </ul>
+      </div>
+
+      <svg class="arrow first" viewBox="0 0 12 30" aria-hidden="true"><path d="M6 2v24M1.5 21.5l4.5 5 4.5-5"/></svg>
+      <svg class="arrow" viewBox="0 0 12 30" aria-hidden="true"><path d="M6 2v24M1.5 21.5l4.5 5 4.5-5"/></svg>
+      <svg class="arrow" viewBox="0 0 12 30" aria-hidden="true"><path d="M6 2v24M1.5 21.5l4.5 5 4.5-5"/></svg>
+
+      <p class="step">Get</p>
+      <div class="box main across3"><h3><a href="#program">One scheduled program</a></h3>Every instruction has its cycle, for one chip or for several linked chips</div>
+
+      <svg class="arrow first" viewBox="0 0 12 30" aria-hidden="true"><path d="M6 2v24M1.5 21.5l4.5 5 4.5-5"/></svg>
+      <svg class="arrow" viewBox="0 0 12 30" aria-hidden="true"><path d="M6 2v24M1.5 21.5l4.5 5 4.5-5"/></svg>
+      <svg class="arrow" viewBox="0 0 12 30" aria-hidden="true"><path d="M6 2v24M1.5 21.5l4.5 5 4.5-5"/></svg>
+
+      <p class="step">Run it on</p>
+      <div class="box"><h3><a href="https://github.com/neomosapiens/OpenTSP/blob/main/opentsp-arch-spec/README.md">Sail model</a></h3>The executable reference
+        <ul class="parts">
+          <li><a href="https://github.com/neomosapiens/OpenTSP/tree/main/opentsp-arch-spec/model">Semantics</a></li>
+          <li><a href="https://github.com/neomosapiens/OpenTSP/blob/main/opentsp-arch-spec/README.md#build-and-use">Reference emulator</a></li>
+        </ul>
+      </div>
+      <div class="box"><h3><a href="https://github.com/neomosapiens/OpenTSP/blob/main/opentsp-iss/README.md">Rust simulator</a></h3>Fast and cycle-aware
+        <ul class="parts">
+          <li><a href="https://github.com/neomosapiens/OpenTSP/blob/main/opentsp-iss/README.md">Command line</a></li>
+          <li><a href="playground/">Browser</a></li>
+          <li><a href="https://github.com/neomosapiens/OpenTSP/blob/main/opentsp-vllm/README.md">vLLM bridge</a></li>
+        </ul>
+      </div>
+      <div class="box"><h3><a href="https://github.com/neomosapiens/OpenTSP/blob/main/docs/fpga-prototype.md">FPGA prototype</a></h3>Two superlanes on a Tang Mega 138K Pro
+        <ul class="parts">
+          <li><a href="https://github.com/neomosapiens/OpenTSP/tree/main/opentsp-fpga/rtl">RTL</a></li>
+          <li><a href="https://github.com/neomosapiens/OpenTSP/blob/main/docs/fpga-prototype-board.md">Board guide</a></li>
+        </ul>
+      </div>
+
+      <svg class="arrow first" viewBox="0 0 12 30" aria-hidden="true"><path d="M6 2v24M1.5 21.5l4.5 5 4.5-5"/></svg>
+      <svg class="arrow" viewBox="0 0 12 30" aria-hidden="true"><path d="M6 2v24M1.5 21.5l4.5 5 4.5-5"/></svg>
+      <svg class="arrow" viewBox="0 0 12 30" aria-hidden="true"><path d="M6 2v24M1.5 21.5l4.5 5 4.5-5"/></svg>
+
+      <p class="step">Compare</p>
+      <div class="box given across3"><h3><a href="https://github.com/neomosapiens/OpenTSP/blob/main/docs/testing.md">Results, cycles, traces and diagnostics</a></h3>Checked against each other, so a mistake in one of them shows</div>
+    </div>
+    <div class="base">
+      <div><h3><a href="https://github.com/neomosapiens/OpenTSP/blob/main/opentsp-arch-spec/README.md">Architecture specification</a></h3><span class="small">The definition that everything above is built on</span></div>
+      <ul class="parts">
+        <li><a href="https://github.com/neomosapiens/OpenTSP/blob/main/opentsp-arch-spec/docs/isa.md">Instructions</a></li>
+        <li><a href="https://github.com/neomosapiens/OpenTSP/blob/main/opentsp-arch-spec/docs/microarchitecture.md">Timing</a></li>
+        <li><a href="https://github.com/neomosapiens/OpenTSP/blob/main/opentsp-arch-spec/docs/topology.md">Chip profiles</a></li>
+        <li><a href="https://github.com/neomosapiens/OpenTSP/blob/main/docs/assurance.md">Component proofs</a></li>
+        <li><a href="https://github.com/neomosapiens/OpenTSP/blob/main/opentsp-arch-spec/docs/validation.md">Test vectors</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="status">
+  <div class="wide">
+    <div class="two intro">
+      <h2>What works today</h2>
+      <p>Every part of the project, with what comes after it.</p>
+    </div>
+    <table>
+      <thead><tr><th scope="col">Part</th><th scope="col">Status</th><th scope="col">In version 0.1</th><th scope="col">Next</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="https://github.com/neomosapiens/OpenTSP/blob/main/opentsp-arch-spec/README.md">Architecture and model</a></th><td class="state now">Available</td><td data-label="Today">Specification, executable Sail model, chip profiles and test vectors</td><td class="muted" data-label="Next">Compare architecture variants</td></tr>
+        <tr><th scope="row"><a href="https://github.com/neomosapiens/OpenTSP/blob/main/docs/assurance.md">Formal verification</a></th><td class="state partly">In progress</td><td data-label="Today">Proofs of components; the whole machine is not proved yet</td><td class="muted" data-label="Next">A machine-checked theorem for the complete model</td></tr>
+        <tr><th scope="row"><a href="https://github.com/neomosapiens/OpenTSP/blob/main/opentsp-compiler/tspc/docs/guide/README.md">TSPC compiler</a></th><td class="state partly">Experimental</td><td data-label="Today">TSPC schedules static graphs and emits an FPGA image for supported recurrent steps</td><td class="muted" data-label="Next">Broader graph coverage and better cost models</td></tr>
+        <tr><th scope="row"><a href="https://github.com/neomosapiens/OpenTSP/blob/main/opentsp-sw-toolchain/README.md">Assembler and tools</a></th><td class="state now">Available</td><td data-label="Today">Assembler, object and weight formats, Schedule Explorer</td><td class="muted" data-label="Next">A debugger and a profiler for schedules</td></tr>
+        <tr><th scope="row"><a href="https://github.com/neomosapiens/OpenTSP/blob/main/opentsp-iss/README.md">Simulator</a></th><td class="state now">Available</td><td data-label="Today">One chip or several, with traces and activity reports; also runs in a browser</td><td class="muted" data-label="Next">Larger workloads and more variants</td></tr>
+        <tr><th scope="row"><a href="https://github.com/neomosapiens/OpenTSP/blob/main/docs/fpga-prototype.md">FPGA hardware</a></th><td class="state partly">Prototype</td><td data-label="Today">TinyStories-8M on the Tang Mega 138K Pro at 50 MHz</td><td class="muted" data-label="Next">More instructions and more checks against the specification</td></tr>
+        <tr><th scope="row"><a href="https://github.com/neomosapiens/OpenTSP/blob/main/opentsp-vllm/README.md">vLLM bridge</a></th><td class="state now">Available</td><td data-label="Today">TinyStories on one simulated chip, GPT-2 small on four</td><td class="muted" data-label="Next">Batching, cache pages and shared prefixes at run time</td></tr>
+      </tbody>
+    </table>
+    <div class="feature" id="ai-native">
+      <div class="two">
+        <div>
+          <h3>AI-native development at OpenTSP</h3>
+          <p>How do two superlanes fit on an FPGA? Follow the agents from a failing stream test to the routed processor. Then inspect the 158 stages that turn one input into the next token of TinyStories-8M.</p>
+          <p class="home-cta"><a class="button light" href="ai-native/">Read the case study</a> <span>7.394 tokens/s in decode at 50 MHz</span></p>
+        </div>
+        <figure>
+          <a class="product-link" href="ai-native/#board"><img width="667" height="407" src="images/tang-mega-138k-pro.jpg" alt="Explore the Sipeed Tang Mega 138K Pro Dock with the GW5AST FPGA module" loading="lazy"></a>
+          <figcaption><b>Tang Mega 138K Pro Dock</b> · Gowin GW5AST-138<br>138,240 LUT4s · 340 block RAMs · 298 DSPs · 1 GB DDR3
+          <div><a href="https://en.wiki.sipeed.com/hardware/en/tang/tang-mega-138k/mega-138k-pro.html">Board specs</a> · <a href="https://cdn.gowinsemi.com.cn/DS1239E.pdf">Data sheet</a> · <a href="https://dl.sipeed.com/shareURL/TANG/Mega_138K_Pro/02_Schematic">Schematics</a> · <a href="images/LICENSE.sipeed.txt">Photo by Sipeed</a></div></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wide">
+    <div class="two intro">
+      <h2>Version 0.1 in numbers</h2>
+      <p>Counted in the repository or measured in the simulator.</p>
+    </div>
+    <dl class="numbers">
+      <div><dt class="small">instructions in the catalogue</dt><dd id="n-instructions">78</dd></div>
+      <div><dt class="small">test vectors, for two chip profiles</dt><dd id="n-vectors">1,961</dd></div>
+      <div><dt class="small">instruction queues on each chip</dt><dd id="n-queues">144</dd></div>
+      <div><dt class="small">cycles for one token of an eight-layer TinyStories model in the simulator</dt><dd id="n-cycles">16,057</dd></div>
+      <div><dt class="small">simulated chips running GPT-2 small together</dt><dd>4</dd></div>
+      <div><dt class="small">GPT-2 tokens a second in the simulator, on an Apple M5 Max</dt><dd id="n-speed">8.16</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="program">
+  <div class="wide">
+    <div class="two intro">
+      <h2>A complete program</h2>
+      <p>It adds two vectors. There are no caches and nothing waits: a value is used in the cycle in which it passes.</p>
+    </div>
+    <div class="two">
+<pre class="code" tabindex="0" aria-label="The program in assembly"><b>bundle</b> @cycle=0 {
+  MEM[4]:  read x, E:0, 0x0
+  MEM[5]:  read y, E:4, 0x0
+}
+<b>bundle</b> @cycle=7 {
+  VXM[0]:  add.i8 E:8, E:0, E:4
+}
+<b>bundle</b> @cycle=15 {
+  MEM[44]: write 0x9, E:8, 0x0
+}</pre>
+      <div>
+        <ol class="rows events">
+          <li><b>Cycle 5</b><span>x and y enter their streams</span><code>0 1 2 … 15<br>100 100 … 100</code></li>
+          <li><b>Cycle 9</b><span>Both pass the vector unit</span><code>x + y</code></li>
+          <li><b>Cycle 12</b><span>The sum enters its stream</span><code>100 101 … 115</code></li>
+          <li><b>Cycle 15</b><span>Memory slice 44 stores it</span><code>100 101 … 115</code></li>
+        </ol>
+        <p class="run"><a href="playground/#example=add">Run it in the browser playground</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="research" class="research">
+  <div class="wide">
+    <div class="two intro">
+      <h2>Research</h2>
+      <p>OpenTSP is an independent specification and implementation, inspired by the original Tensor Streaming Processor papers.</p>
+    </div>
+    <div class="two">
+      <div>
+        <h3>Questions we are working on</h3>
+        <ul class="rows">
+          <li><b>How should software plan an entire chip?</b><span>The compiler, and tools that show where a schedule leaves units idle.</span></li>
+          <li><b>Can planned programs serve live requests?</b><span>vLLM decides at run time; a TSP program is fixed in advance.</span></li>
+          <li><b>Which variants are worth building?</b><span>Profiles change the size of the chip and of its units.</span></li>
+          <li><b>Can the complete machine be proved correct?</b><span>Components are proved. The whole model is the goal.</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Papers behind the architecture</h3>
+        <ul class="rows">
+          <li><a href="https://doi.org/10.1109/ISCA45697.2020.00023">Think Fast: A Tensor Streaming Processor (TSP) for Accelerating Deep Learning Workloads</a><span class="small">Abts et al., ISCA 2020</span></li>
+          <li><a href="https://doi.org/10.1145/3470496.3527405">A Software-defined Tensor Streaming Multiprocessor for Large-scale Machine Learning</a><span class="small">Abts, Kimmell, Ling et al., ISCA 2022</span></li>
+        </ul>
+        <div class="cite">
+          <h3>Cite OpenTSP</h3>
+<pre tabindex="0" aria-label="BibTeX entry">@software{opentsp,
+  title   = {OpenTSP},
+  version = {0.1},
+  year    = {2026},
+  url     = {https://github.com/neomosapiens/OpenTSP}
+}</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="news">
+  <div class="wide two">
+    <div id="news">
+      <h2>News</h2>
+      <ul class="rows dated">
+        <li><time datetime="2026-12-28">Dec 28, 2026</time><div><b><a href="ai-native/">From Sail to a working FPGA</a></b><span>TSPC compiles TinyStories-8M for a two-superlane prototype.</span></div></li>
+        <li><time datetime="2026-12-24">Dec 24, 2026</time><div><b>Browser playground</b><span>Edit a program, run it and follow every cycle. Five lessons included.</span></div></li>
+        <li><time datetime="2026-12-23">Dec 23, 2026</time><div><b>A faster TinyStories program</b><span>One token now takes 16,057 cycles, about a fifth of before.</span></div></li>
+        <li><time datetime="2026-11-27">Nov 27, 2026</time><div><b>OpenTSP 0.1</b><span>The first release: architecture, toolchain, simulator and vLLM bridge.</span></div></li>
+      </ul>
+    </div>
+    <div id="start">
+      <h2>Get started</h2>
+      <ul class="rows go">
+        <li><a href="https://github.com/neomosapiens/OpenTSP/blob/main/docs/installation.md"><b>Install and build</b><span>On macOS, on Linux or in a container</span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.8 13.2 8 9 12.2"/></svg></a></li>
+        <li><a href="playground/"><b>Try it in the browser</b><span>The playground and its five lessons, with nothing to install</span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.8 13.2 8 9 12.2"/></svg></a></li>
+        <li><a href="https://github.com/neomosapiens/OpenTSP/blob/main/opentsp-sw-toolchain/README.md"><b>Write a program</b><span>The assembler, the cookbook and the Schedule Explorer</span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.8 13.2 8 9 12.2"/></svg></a></li>
+        <li><a href="https://github.com/neomosapiens/OpenTSP/blob/main/docs/demos.md"><b>Run the demos</b><span>TinyStories on one chip, GPT-2 small on four</span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.8 13.2 8 9 12.2"/></svg></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="wide">
+    <div class="about logo"><img src="images/opentsp-logo.svg" alt="OpenTSP" width="143" height="32"><p>Open source under Apache 2.0</p></div>
+    <nav aria-label="Project"><h2>Project</h2><ul>
+      <li><a href="#system">System</a></li>
+      <li><a href="#status">Status</a></li>
+      <li><a href="#news">News</a></li>
+    </ul></nav>
+    <nav aria-label="Documentation"><h2>Documentation</h2><ul>
+      <li><a href="https://github.com/neomosapiens/OpenTSP/blob/main/docs/installation.md">Install</a></li>
+      <li><a href="https://github.com/neomosapiens/OpenTSP/blob/main/opentsp-arch-spec/README.md">Architecture</a></li>
+      <li><a href="https://github.com/neomosapiens/OpenTSP/blob/main/opentsp-sw-toolchain/README.md">Toolchain</a></li>
+      <li><a href="https://github.com/neomosapiens/OpenTSP/blob/main/opentsp-iss/README.md">Simulator</a></li>
+    </ul></nav>
+    <nav aria-label="Community"><h2>Community</h2><ul>
+      <li><a href="https://github.com/neomosapiens/OpenTSP">GitHub</a></li>
+      <li><a href="https://github.com/neomosapiens/OpenTSP/issues">Issues</a></li>
+      <li><a href="https://github.com/neomosapiens/OpenTSP/blob/main/AGENTS.md">Contributing</a></li>
+    </ul></nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "driver-capabilities-v1.schema.json",
+  "title": "OpenTSP synchronous device protocol descriptor v1",
+  "$comment": "Describes tspc.driver.DEVICE_PROTOCOL. It is a reference descriptor, not device attestation or a driver-reported capability negotiation object.",
+  "type": "object",
+  "required": ["version", "addressing", "synchronous", "timing_domain", "methods"],
+  "properties": {
+    "version": {"const": 1},
+    "addressing": {"const": "local_chip_indices"},
+    "synchronous": {"const": true},
+    "timing_domain": {"const": "device_cycles"},
+    "methods": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string"},
+      "allOf": [
+        {"contains": {"const": "load_object"}},
+        {"contains": {"const": "write_words"}},
+        {"contains": {"const": "read_words"}},
+        {"contains": {"const": "restart"}},
+        {"contains": {"const": "run"}},
+        {"contains": {"const": "cycles"}}
+      ]
+    }
+  },
+  "additionalProperties": true
+}

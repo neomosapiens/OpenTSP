@@ -1,7 +1,7 @@
 //! Wire envelope for resolved OpenTSP ELF32 objects.
+use crate::zstd;
 use ots_isa::{AsmError, Code};
 use std::collections::BTreeMap;
-use std::ffi::{c_int, c_uint, c_void};
 
 const IDENT: &[u8; 16] = b"\x7fELF\x01\x01\x01\0\0\0\0\0\0\0\0\0";
 const HEADER: usize = 52;
@@ -10,29 +10,14 @@ const MAX_SECTION: usize = 64 * 1024 * 1024;
 const COMPRESSED: u32 = 0x800;
 pub(crate) const NOTE_NAME: &[u8] = b"OpenTSP\0";
 
-#[link(name = "zstd")]
-unsafe extern "C" {
-    fn ZSTD_compressBound(size: usize) -> usize;
-    fn ZSTD_compress(dst: *mut c_void, cap: usize, src: *const c_void, size: usize, level: c_int) -> usize;
-    fn ZSTD_decompress(dst: *mut c_void, cap: usize, src: *const c_void, size: usize) -> usize;
-    fn ZSTD_findFrameCompressedSize(src: *const c_void, size: usize) -> usize;
-    fn ZSTD_isError(code: usize) -> c_uint;
-}
-
 fn bad(message: &str) -> AsmError {
     AsmError::new(Code::Asm003, message.to_owned())
 }
 
 fn compress(raw: &[u8]) -> Vec<u8> {
-    // libzstd receives exactly the source and allocated destination ranges.
-    let bound = unsafe { ZSTD_compressBound(raw.len()) };
-    let mut out = vec![0; 12 + bound];
-    out[..4].copy_from_slice(&2u32.to_le_bytes());
-    out[4..8].copy_from_slice(&(raw.len() as u32).to_le_bytes());
-    out[8..12].copy_from_slice(&4u32.to_le_bytes());
-    let written = unsafe { ZSTD_compress(out[12..].as_mut_ptr().cast(), bound, raw.as_ptr().cast(), raw.len(), 3) };
-    assert_eq!(unsafe { ZSTD_isError(written) }, 0, "encoding an in-memory Zstandard section");
-    out.truncate(12 + written);
+    let mut out = Vec::new();
+    words(&mut out, &[2, raw.len() as u32, 4]);
+    out.extend(zstd::compress(raw));
     out
 }
 
@@ -44,16 +29,7 @@ fn decode(encoded: &[u8]) -> Result<Vec<u8>, AsmError> {
     if size > MAX_SECTION {
         return Err(bad("OpenTSP ELF section expands beyond its limit"));
     }
-    let frame = &encoded[12..];
-    if unsafe { ZSTD_findFrameCompressedSize(frame.as_ptr().cast(), frame.len()) } != frame.len() {
-        return Err(bad("expected one complete ELF Zstandard frame"));
-    }
-    let mut bytes = vec![0; size];
-    let n = unsafe { ZSTD_decompress(bytes.as_mut_ptr().cast(), size, frame.as_ptr().cast(), frame.len()) };
-    if n != size {
-        return Err(bad("ELF decompressed section length differs"));
-    }
-    Ok(bytes)
+    zstd::decompress(&encoded[12..], size).map_err(bad)
 }
 
 fn u16_at(data: &[u8], p: usize) -> u16 {

@@ -183,5 +183,23 @@ def test_every_queue_fits_or_is_paged(p):
     assert case["golden"]["max_initial_units"] <= pager.Geometry(p).cap
 
 
+@pytest.mark.parametrize("pos", es.POSITIONS)
+def test_the_step_is_reference_exact_on_the_iss(pos):
+    import case_runner as runner_util
+    text, case = built(pos)
+    rc, out = runner_util.run_on_iss(text, case)
+    assert rc == 0, out
+
+
+def test_a_wrong_rotation_changes_the_step(monkeypatch):
+    """A control on the one-trip total: the rotations by 2 and by 3 exchanged give another order of the sums, which the case notices."""
+    import case_runner as runner_util
+    from opentsp_tools.programs.kernels import segment_total
+    monkeypatch.setattr(segment_total, "MAPS", (4, 2, 1))
+    text, case = es.build(tprofile.load("ref"), 62)
+    rc, out = runner_util.run_on_iss(text, case)
+    assert rc == 1 and "lane" in out, out
+
+
 if __name__ == "__main__":
     raise SystemExit(pytest.main([__file__, "-q"]))

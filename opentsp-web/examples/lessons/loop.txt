@@ -1,0 +1,13 @@
+; Four words of x, four of y, and the four sums.
+4:0x10 = i8 1
+4:0x11 = i8 2
+4:0x12 = i8 3
+4:0x13 = i8 4
+8:0x10 = i8 ramp 0 1
+8:0x11 = i8 ramp 0 1
+8:0x12 = i8 ramp 0 1
+8:0x13 = i8 ramp 0 1
+expect 44:0x9 = i8 ramp 1 1
+expect 44:0xa = i8 ramp 2 1
+expect 44:0xb = i8 ramp 3 1
+expect 44:0xc = i8 ramp 4 1

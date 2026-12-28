@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "opentsp-configurator"
+version = "0.1.0"
+description = "Standalone external service configurator and replay evaluator for OpenTSP deployments"
+requires-python = ">=3.11"
+
+[project.scripts]
+opentsp-configurator = "opentsp_configurator.cli:main"
+
+[tool.setuptools]
+packages = ["opentsp_configurator"]

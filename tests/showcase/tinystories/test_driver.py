@@ -81,7 +81,7 @@ def test_a_wrong_dumped_word_fails_the_reference_check(prog):
         return step
 
     out = driver.generate(w, PROMPT_IDS[:1], 1, prog, {"exact"}, say=lambda *_: None)
-    assert out["rows"][0]["cycles"] == 84736
+    assert out["rows"][0]["cycles"] == 15176
     try:
         for name in ("hidden", "k3", "v7", "x5", "logits2"):
             prog.step = flipping(name)
@@ -111,7 +111,7 @@ def test_stream_prints_the_generated_text_as_it_is_produced():
 def test_program_text_is_the_same_at_every_step_and_is_ts3s():
     r = run_driver("--weights", "synthetic", "--ids", "7454,2402", "--tokens", "2", "--check")
     assert r.returncode == 0, r.stdout[-1500:] + r.stderr[-1500:]
-    assert f"text sha256 {es.PINNED_TEXT} (TS-3's pin: True)" in r.stdout
+    assert f"text sha256 {es.PINNED_TEXT} (matches expected text: True)" in r.stdout
     assert "identical at all 3 steps" in r.stdout and "GATE bit-exact reference PASS: 3 steps" in r.stdout
 
 

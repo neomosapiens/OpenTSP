@@ -441,7 +441,7 @@ def main(argv=None):
 
             on_token = stream_token
             print("--- generation ---")
-            print(tok.decode(ids) if tok is not None else f"prompt ids {ids}", end="", flush=True)
+            print(tok.decode(ids) if tok is not None else f"prompt ids {ids} ", end="", flush=True)
         res = generate(w, ids, a.tokens, prog, golden, eos, say=say, sim_step=a.sim_step, on_token=on_token)
         if a.stream:
             print("\n--- end ---")

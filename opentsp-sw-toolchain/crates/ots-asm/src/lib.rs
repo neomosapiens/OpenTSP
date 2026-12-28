@@ -19,6 +19,6 @@ mod pynum;
 pub use checks::Warning;
 pub use dis::disassemble;
 pub use insn::{decode_by_reparse, parse_insn};
-pub use program::{assemble, Program, Record};
+pub use program::{assemble, assemble_with, Program, Record};
 
 pub use ots_format::load_profile;

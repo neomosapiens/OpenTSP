@@ -1,0 +1,34 @@
+{
+  "constraints.mlir": {
+    "runs": [
+      "tspc-opt %s --verify-roundtrip --emit-bytecode | tspc-opt --tsp-structure | FileCheck %s",
+      "tspc-opt %s --tsp-structure --emit-bytecode | tspc-opt --verify-roundtrip | FileCheck %s"
+    ]
+  },
+  "distributed.mlir": {"runs": ["tspc-opt %s --verify-roundtrip --emit-bytecode | tspc-opt | FileCheck %s"]},
+  "graph-invalid.mlir": {
+    "runs": ["tspc-opt %s --split-input-file --verify-diagnostics"],
+    "errors": ["stale graph revision", "inconsistent graph uses", "inconsistent graph captures"]
+  },
+  "graph.mlir": {
+    "runs": [
+      "tspc-opt %s --verify-roundtrip | FileCheck %s",
+      "tspc-opt %s --tsp-index --emit-bytecode | tspc-opt | FileCheck %s"
+    ]
+  },
+  "index-nested.mlir": {"runs": ["tspc-opt %s --tsp-index --emit-bytecode | tspc-opt --verify-roundtrip | FileCheck %s"]},
+  "mix.mlir": {"runs": ["tspc-opt %s --tsp-structure --tsp-distribute --tsp-tile --emit-bytecode | tspc-opt --verify-roundtrip | FileCheck %s"]},
+  "ports-invalid.mlir": {
+    "runs": ["tspc-opt %s --split-input-file --verify-diagnostics"],
+    "errors": ["output port count", "output port ordinal", "input port type", "duplicate input port name", "input port role", "invalid output port record", "requires inputs and outputs"]
+  },
+  "ports.mlir": {"runs": ["tspc-opt %s --emit-bytecode | tspc-opt --verify-roundtrip | FileCheck %s"]},
+  "scheduled.mlir": {"runs": ["tspc-opt %s --tsp-structure --tsp-distribute --tsp-tile --tsp-schedule --emit-bytecode | tspc-opt --verify-roundtrip | FileCheck %s"]},
+  "semantic-invalid.mlir": {
+    "runs": ["tspc-opt %s --split-input-file --verify-diagnostics"],
+    "errors": ["undefined program entry", "requires tsp.signature", "unsupported program version", "invalid program level", "invalid program revision", "invalid source digest", "illegal in IR-0", "illegal in IR-1", "IR-2 requires a distributed plan"]
+  },
+  "semantic.mlir": {"runs": ["tspc-opt %s --emit-bytecode | tspc-opt --verify-roundtrip | FileCheck %s"]},
+  "state-branch.mlir": {"runs": ["tspc-opt %s --tsp-structure --emit-bytecode | tspc-opt --verify-roundtrip | FileCheck %s"]},
+  "structured.mlir": {"runs": ["tspc-opt %s --verify-roundtrip --emit-bytecode | tspc-opt | FileCheck %s"]}
+}

@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Sail to a working FPGA · OpenTSP</title>
+<meta name="description" content="See how AI agents used Sail, the ISS and RTL simulation to run a TSPC program for TinyStories-8M on the Tang Mega 138K Pro.">
+<meta property="og:title" content="From Sail to a working FPGA · OpenTSP">
+<meta property="og:description" content="See how AI agents used Sail, the ISS and RTL simulation to run a TSPC program for TinyStories-8M on the Tang Mega 138K Pro.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../images/opentsp-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="story.css">
+<script type="module" src="story.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header>
+  <div class="wide top">
+    <a class="logo" href="../"><img src="../images/opentsp-logo.svg" alt="OpenTSP" width="143" height="32"></a>
+    <nav aria-label="Main">
+      <a href="../#system">System</a>
+      <a href="../#status">Status</a>
+      <a href="../#research">Research</a>
+      <a href="../#news">News</a>
+      <a href="../playground/">Playground</a>
+      <a href="https://github.com/neomosapiens/OpenTSP#documentation">Docs</a>
+      <a href="https://github.com/neomosapiens/OpenTSP">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="opening">
+  <div class="wide hero">
+    <div>
+      <p class="eyebrow">AI-native development &nbsp; / &nbsp; Case study 01</p>
+      <h1>From Sail to a <span>working FPGA</span></h1>
+      <p class="lead">An executable specification gave AI agents a way to test their RTL. Follow one TinyStories-8M request through the compiler and the two-superlane processor they built.</p>
+      <p class="actions"><a class="button main" href="#design">Follow the design</a> <a class="button" href="#results">Replay the run</a></p>
+      <p class="small">OpenTSP 0.1 subset · 50 MHz · 7.394 decode tokens/s</p>
+    </div>
+    <figure id="product">
+      <div class="product-stage">
+        <img alt="Sipeed Tang Mega 138K Pro Dock, with FPGA centered, memory at right and PCIe edge below" src="../images/tang-mega-138k-pro.jpg" width="667" height="407" fetchpriority="high">
+        <div class="spots" hidden role="group" aria-label="Locate a part of the board">
+          <button type="button" data-spot="fpga" aria-label="1. Locate FPGA">1</button>
+          <button type="button" data-spot="ddr" aria-label="2. Locate DDR3">2</button>
+          <button type="button" data-spot="jtag" aria-label="3. Locate debugger">3</button>
+          <button type="button" data-spot="power" aria-label="4. Locate power input">4</button>
+          <button type="button" data-spot="pcie" aria-label="5. Locate PCIe">5</button>
+        </div>
+      </div>
+      <figcaption>
+        <div class="part" id="part-readout" aria-live="polite">
+          <p data-part="fpga"><b>01 &nbsp; GW5AST-138</b> &nbsp; The 22 nm Gowin FPGA in the center runs the processor and board sequencer.</p>
+          <p data-part="ddr"><b>02 &nbsp; DDR3</b> &nbsp; Two 512 MB devices store the model, program and mutable keys and values.</p>
+          <p data-part="jtag"><b>03 &nbsp; USB debugger</b> &nbsp; The lower USB-C port carries JTAG commands, image data and generated IDs.</p>
+          <p data-part="power"><b>04 &nbsp; DC input</b> &nbsp; The Dock has a 12 V input. The separate user USB port cannot power the board.</p>
+          <p data-part="pcie"><b>05 &nbsp; PCIe edge</b> &nbsp; The connector is available on the Dock. This run used JTAG for all host traffic.</p>
+        </div>
+        <p class="small">Tang Mega 138K Pro Dock · <a href="https://en.wiki.sipeed.com/hardware/en/tang/tang-mega-138k/mega-138k-pro.html">Sipeed product photo</a> · <a href="../images/LICENSE.sipeed.txt">MIT license</a></p>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<nav class="guide-nav" aria-label="Case study">
+  <div class="wide">
+    <a href="#board"><span>01</span> Board</a>
+    <a href="#design"><span>02</span> Agents</a>
+    <a href="#silicon"><span>03</span> RTL</a>
+    <a href="#compile"><span>04</span> Compiler</a>
+    <a href="#test"><span>05</span> Testing</a>
+    <a href="#results"><span>06</span> Results</a>
+  </div>
+</nav>
+
+<section id="board">
+  <div class="wide">
+    <p class="eyebrow">01 &nbsp; / &nbsp; The board</p>
+    <div class="two intro">
+      <h2>What fits on a Tang Mega 138K Pro?</h2>
+      <p>The chip has 765 KiB of raw block memory. The program image is 41.29 MB. The useful first decision was where to keep the model, the processor’s working state and the next instruction.</p>
+    </div>
+    <div class="two board-overview">
+      <div>
+        <h3>Sipeed module and Pro Dock</h3>
+        <dl class="part-list">
+          <div><dt>Device</dt><dd>GW5AST-LV138FPG676AC1/I0<br>Arora V · B build target</dd></div>
+          <div><dt>Package</dt><dd>FPG676A · 27 × 27 mm · 312 I/Os</dd></div>
+          <div><dt>Logic</dt><dd>138,240 LUT4s · 138,240 fabric registers</dd></div>
+          <div><dt>On chip</dt><dd>340 × 18 Kibit BSRAM · 298 DSP units</dd></div>
+          <div><dt>External</dt><dd>1 GB DDR3 · 32 bits at 400 MHz CK</dd></div>
+          <div><dt>Dock</dt><dd>USB JTAG/UART · six user LEDs · 12 V DC</dd></div>
+        </dl>
+        <p class="small sources"><a href="https://en.wiki.sipeed.com/hardware/en/tang/tang-mega-138k/mega-138k-pro.html">Board specifications</a> · <a href="https://dl.sipeed.com/shareURL/TANG/Mega_138K_Pro/02_Schematic">Schematics</a> · <a href="https://www.gowinsemi.com/en/product/arora-v-fpga/">Arora V family</a> · <a href="https://cdn.gowinsemi.com.cn/DS1239E.pdf">Data sheet</a></p>
+      </div>
+      <div>
+        <h3>Follow a memory request</h3>
+        <ol class="rows">
+          <li><b>Keep architectural SRAM on chip</b><span>24 active slices × 256 words × 32 bytes give 192 KiB. The compiler reuses the space after the last consumer. The core reads streams from a separate committed file.</span></li>
+          <li><b>Stage the model in DDR3</b><span>A 100 MHz user port can carry one 32-byte vector per clock. That gives a 3.2 GB/s ceiling. Command acceptance, latency, masks and contention reduce the payload rate.</span></li>
+          <li><b>Cross the clock boundary</b><span>The 50 MHz core and 100 MHz memory interface exchange commands and replies through separate FIFOs. The controller tracks up to 60 reads in flight.</span></li>
+        </ol>
+      </div>
+    </div>
+    <p class="small note">The board photo identifies the product. The test unit’s markings were inaccessible. JTAG ID <code>0x1081b</code> cannot distinguish B and C. The build used a <a href="https://github.com/sipeed/TangMega-138KPro-example/tree/d3cebf1703f1bcd06dca8a53bf2b660c86a5ec16/ddr_test/Hynix_400MHz">15-row-bit DDR configuration</a>. Confirm the part and memory geometry on another unit.</p>
+  </div>
+</section>
+
+<section id="design">
+  <div class="wide">
+    <p class="eyebrow">02 &nbsp; / &nbsp; How the agents worked</p>
+    <div class="two intro">
+      <h2>A stalled read changed the RTL</h2>
+      <p>We set the hardware constraints and reviewed the evidence. AI agents designed datapaths, wrote SystemVerilog and used failing tests to trace errors back to individual cycles.</p>
+    </div>
+    <div class="two example">
+      <ol class="rows">
+        <li><b>Start from observable behavior</b><span>The <a href="https://github.com/neomosapiens/OpenTSP/blob/main/opentsp-arch-spec/README.md">Sail model</a> defines when a value becomes visible. The <a href="https://github.com/neomosapiens/OpenTSP/blob/main/opentsp-iss/README.md">Rust instruction-set simulator</a> (ISS) gives a fast reference for the same program.</span></li>
+        <li><b>Fit two superlanes on the FPGA</b><span>The streams alone need 737,280 bits. The FPGA has 138,240 logic flip-flops. Agents mapped streams to RAM slots and split each 32-product matrix row across two beats.</span></li>
+        <li><b>Turn the mismatch into a test</b><span>When a receive stalled, a second read overwrote a live byte. Agents built a calendar that holds new results until their commit cycle, then retested with stalls and address wraparound.</span></li>
+      </ol>
+      <div>
+        <div class="trace">
+          <h3>Two reads share a stream slot</h3>
+          <p class="small">Architectural cycle</p>
+          <div class="dates">
+            <span>0</span><span>8</span><span>10</span><span>12</span><span>18</span><span>20</span>
+          </div>
+          <div class="events-grid">
+            <div class="first-byte">Read<br>11</div><div>Read<br>22</div><div class="first-byte">Due<br>11</div><div class="first-byte">Use<br>11</div><div>Due<br>22</div><div>Use<br>22</div>
+          </div>
+          <div class="pair"><span>Early overwrite</span><s>0x2222</s></div>
+          <div class="pair"><span>ISS and corrected RTL</span><strong>0x2211</strong></div>
+        </div>
+        <p class="small">Bytes are hexadecimal. At cycle 12, the first byte must still be readable, however many FPGA clocks the stall takes. <a href="https://github.com/neomosapiens/OpenTSP/blob/main/opentsp-fpga/tests/test_stream.py">Read the regression test</a>.</p>
+      </div>
+    </div>
+    <details class="stall-check">
+      <summary>What happens when we delay the last input?</summary>
+      <p>We ran the same three-stage test at five release times. In Verilator, each stage withholds its last input until the indicated clock. The corrected core always returns <code>0x2211</code> in 76 architectural cycles. The number of physical clocks changes.</p>
+      <dl>
+        <div><dt>Gate 0</dt><dd>294 clocks<span>76 cycles</span></dd></div>
+        <div><dt>Gate 20</dt><dd>295 clocks<span>76 cycles</span></dd></div>
+        <div><dt>Gate 80</dt><dd>338 clocks<span>76 cycles</span></dd></div>
+        <div><dt>Gate 160</dt><dd>498 clocks<span>76 cycles</span></dd></div>
+        <div><dt>Gate 4,096</dt><dd>8,370 clocks<span>76 cycles</span></dd></div>
+      </dl>
+      <a href="https://github.com/neomosapiens/OpenTSP/blob/main/docs/fpga-prototype.md#reproduce-the-stalled-receive">Reproduce the stalled receive →</a>
+    </details>
+    <div class="review-strip">
+      <div><p class="small">Human decision</p><h3>Set the contract</h3><p>Keep the two-superlane profile and run the entire model step on the device. Use the host for tokenization, loading and presentation.</p></div>
+      <div><p class="small">Agent experiment</p><h3>Try to break it</h3><p>Drive the same short program through the ISS and the stalled RTL. Compare the first differing byte and its due date. Then force a diagonal wrap.</p></div>
+      <div><p class="small">Review evidence</p><h3>Keep the counterexample</h3><p>The <a href="https://github.com/neomosapiens/OpenTSP/blob/main/opentsp-fpga/sim/reuse_check.svh">reuse monitor</a> tracks full dates in a separate shadow file. A board reply alone would miss many of these errors.</p></div>
+    </div>
+    <p class="small note">Sail defines the architectural semantics. Agents wrote the hardware in SystemVerilog. The ISS supplied the execution reference for these programs. The evidence covers the tested subset. <a href="https://github.com/neomosapiens/OpenTSP/blob/main/docs/assurance.md">What the checks establish</a></p>
+  </div>
+</section>
+
+<section id="silicon">
+  <div class="wide">
+    <p class="eyebrow">03 &nbsp; / &nbsp; RTL and physical implementation</p>
+    <div class="two intro">
+      <h2>Inside the 50 MHz processor</h2>
+      <p>The <a href="https://github.com/neomosapiens/OpenTSP/blob/main/opentsp-fpga/config/tang138k.json">tang138k profile</a> defines the visible machine. Select a view to see how the RTL shares arithmetic, keeps results in order and connects to the chip.</p>
+    </div>
+    <div data-views class="maps">
+      <div class="choices" aria-label="FPGA diagrams" hidden>
+        <button type="button" id="show-core">Core</button>
+        <button type="button" id="show-board">Board path</button>
+        <button type="button" id="show-die">Die structure</button>
+        <button type="button" id="show-placement">Placement</button>
+        <button type="button" id="show-package">Package</button>
+        <button type="button" id="show-critical">Critical path</button>
+      </div>
+      <div id="map-core" data-view>
+        <div class="map-copy">
+          <h3>One architectural date, several FPGA clocks</h3>
+          <p>Seven event generators feed issue control. Four cover memory queues. The other three serve vector, matrix/switch and link work. The issue logic waits for operands, input data and free result slots.</p>
+          <p>MXM takes 8 products from each superlane per beat. Two beats cover a 32-element row. VXM has two physical lane pipelines. SXM moves eight bytes per clock. A dated calendar separates pending results from readable values.</p>
+          <p class="small"><a href="https://github.com/neomosapiens/OpenTSP/blob/main/docs/fpga-prototype.md#logical-machine-and-physical-resources">Scheduling and datapaths</a> · <a href="../images/tang138k-core.svg">Open full diagram ↗</a></p>
+        </div>
+        <figure class="drawing">
+          <a href="../images/tang138k-core.svg" aria-label="Enlarge diagram of core"><img src="../images/tang138k-core.svg" alt="One architectural date, several FPGA clocks. Seven event generators feed issue control. Four cover memory queues. The other three serve vector, matrix/switch and link work. The issue logic waits for operands, input data and free result slots." width="1120"></a>
+        </figure>
+      </div>
+      <div id="map-board" data-view>
+        <div class="map-copy">
+          <h3>The processor owns the next step</h3>
+          <p>JTAG loads a linked program. The sequencer prefetches text, loads queues and walks DMA descriptors. The processor keeps SRAM between launches. It carries the selected ID into the next invocation.</p>
+          <p>Crossing into DDR3 uses separate request and reply FIFOs. The clock bridge takes 17 block RAMs and the DDR controller takes 24. A single-byte mask updates transposed values without replacing a whole row.</p>
+          <p class="small"><a href="https://github.com/neomosapiens/OpenTSP/blob/main/docs/fpga-prototype.md#board-data-path">Board connections</a> · <a href="../images/tang138k-board.svg">Open full diagram ↗</a></p>
+        </div>
+        <figure class="drawing">
+          <a href="../images/tang138k-board.svg" aria-label="Enlarge diagram of board path"><img src="../images/tang138k-board.svg" alt="The processor owns the next step. JTAG loads a linked program. The sequencer prefetches text, loads queues and walks DMA descriptors. The processor keeps SRAM between launches. It carries the selected ID into the next invocation." width="1120"></a>
+        </figure>
+      </div>
+      <div id="map-die" data-view>
+        <div class="map-copy">
+          <h3>Which parts of the chip do the work?</h3>
+          <p>The CFUs supply logic and registers. Dedicated SRAM holds the queues, the 192 KiB working store and the stream files. DSP blocks implement arithmetic in the two execution pipelines.</p>
+          <p>Banks 6 and 7 connect DDR3. Bank 10 carries JTAG. This is a resource schematic keyed to Gowin figure 2-1. The placement and timing views use coordinates from the tools.</p>
+          <p class="small"><a href="https://github.com/neomosapiens/OpenTSP/blob/main/docs/fpga-prototype.md#from-the-die-to-the-rtl">Device to RTL</a> · <a href="../images/tang138k-die.svg">Open full diagram ↗</a></p>
+        </div>
+        <figure class="drawing">
+          <a href="../images/tang138k-die.svg" aria-label="Enlarge diagram of die structure"><img src="../images/tang138k-die.svg" alt="Which parts of the chip do the work? The CFUs supply logic and registers. Dedicated SRAM holds the queues, the 192 KiB working store and the stream files. DSP blocks implement arithmetic in the two execution pipelines." width="1120"></a>
+        </figure>
+      </div>
+      <div id="map-placement" data-view>
+        <div class="map-copy">
+          <h3>Where the hardware landed</h3>
+          <p>Gowin exported 340 block RAMs and 75 DSP primitives. Each row has its own site index. Split RAM marks show A above B. The labels give instance counts.</p>
+          <p>Only the creation-time comment differed between the measured and export bitstreams. The placement run added no board measurements.</p>
+          <div class="owner" hidden>
+            <label for="owner-select">Highlight an RTL block</label>
+            <select id="owner-select">
+              <option value="">All 415 instances</option>
+              <option value="sram" data-info="87 blocks across all six rows. Pair 0, part 0 occupies BSRAM_R100[11][A].">Architectural SRAM</option>
+              <option value="committed" data-info="The 46 blocks for the even and odd files occupy rows 10, 28, 46 and 64.">Committed streams</option>
+              <option value="pending" data-info="The calendar provides 5,072 usable reservations. Its backing store has two banks of 2,048 slots and one of 1,024.">Pending results</option>
+              <option value="queues" data-info="The seven queue groups consume 40 memories. Three additional DSP instances appear under queue logic.">Queues and heads</option>
+              <option value="mxm" data-info="The 16 dot multipliers occupy columns 140–176 on four rows. Two more DSP instances serve the accumulator.">Matrix engine</option>
+              <option value="vxm" data-info="The two vector lanes use four DSP instances on row 19. Shared functions account for the remaining 48.">Vector engine</option>
+              <option value="io" data-info="Eight ingress blocks and eight egress blocks supply the core interface.">Ingress and egress</option>
+              <option value="board" data-info="Two token memories, eight text FIFO blocks and two link blocks serve the request interface.">Board sequencer</option>
+              <option value="bridge" data-info="Seventeen command and reply memories connect the 50 MHz core to the 100 MHz user port.">Clock bridge</option>
+              <option value="ddr" data-info="The DDR3 controller uses 24 memories. Its pins reach the module through banks 6 and 7.">DDR3 controller</option>
+              <option value="dma" data-info="The input and output address products each occupy one DSP instance, at R91C17 and R73C17.">DMA addressing</option>
+            </select>
+            <p class="small" aria-live="polite" id="owner-info"></p>
+          </div>
+          <p class="small"><a href="placement.csv" download="tang138k-placement.csv">Download all 415 locations</a></p>
+          <p class="small"><a href="https://github.com/neomosapiens/OpenTSP/blob/main/docs/fpga-prototype.md#where-the-memories-land">Placement method</a> · <a href="../images/tang138k-placement.svg">Open full diagram ↗</a></p>
+        </div>
+        <figure class="drawing">
+          <a href="../images/tang138k-placement.svg" aria-label="Enlarge diagram of placement"><img src="../images/tang138k-placement.svg" alt="Where the hardware landed. Gowin exported 340 block RAMs and 75 DSP primitives. Each row has its own site index. Split RAM marks show A above B. The labels give instance counts." width="1120"></a>
+          <figcaption>
+            <details class="lookup" hidden>
+              <summary>Trace a physical block to the RTL</summary>
+              <p class="small">Choose a site in the list or tap a colored mark above. Select the background to zoom. Only some DSP entries include a grid column.</p>
+              <div class="site-controls">
+                <select aria-label="Placed instance" id="site-select"></select>
+                <button type="button" data-locate="DSP_R73[56]">Dot product</button>
+                <button type="button" data-locate="BSRAM_R100[11][A]">SRAM</button>
+                <button type="button" data-locate="BSRAM_R82[23][B]">Pending write</button>
+              </div>
+              <output id="site-owner" for="site-select"></output>
+            </details>
+          </figcaption>
+        </figure>
+      </div>
+      <div id="map-package" data-view>
+        <div class="map-copy">
+          <h3>From 85 signals to the board</h3>
+          <p>The colored points are all named ports in the routed package report. Bank 6 contains 44 DDR data, strobe and mask signals. Bank 7 carries 27 clock, address and control signals.</p>
+          <p>P16 supplies the system clock and K16 resets the board. H12, H11, H10 and J10 carry JTAG. Ball coordinates refer to the package grid. Board orientation comes from the Dock schematics.</p>
+          <p class="small"><a href="https://github.com/neomosapiens/OpenTSP/blob/main/docs/fpga-prototype.md#from-the-dock-to-the-package">Port-by-port map</a> · <a href="../images/tang138k-package.svg">Open full diagram ↗</a></p>
+        </div>
+        <figure class="drawing">
+          <a href="../images/tang138k-package.svg" aria-label="Enlarge diagram of package"><img src="../images/tang138k-package.svg" alt="From 85 signals to the board. The colored points are all named ports in the routed package report. Bank 6 contains 44 DDR data, strobe and mask signals. Bank 7 carries 27 clock, address and control signals." width="1120"></a>
+        </figure>
+      </div>
+      <div id="map-critical" data-view>
+        <div class="map-copy">
+          <h3>The last 0.192 ns</h3>
+          <p>MEM priority logic drives selection, a store request, calendar control and the outstanding tail counter. The path crosses 17 logic levels. One high-fanout select net alone costs 3.352 ns.</p>
+          <p>Routing takes 12.358 ns of 19.540 ns of data delay. Required time minus arrival is 25.671 − 25.479 ns. The segments show the order of timing sites. They do not trace individual wire tracks.</p>
+          <p class="small"><a href="https://github.com/neomosapiens/OpenTSP/blob/main/docs/fpga-prototype.md#a-setup-path-in-physical-coordinates">Timing report explained</a> · <a href="../images/tang138k-critical.svg">Open full diagram ↗</a></p>
+        </div>
+        <figure class="drawing">
+          <a href="../images/tang138k-critical.svg" aria-label="Enlarge diagram of critical path"><img src="../images/tang138k-critical.svg" alt="The last 0.192 ns. MEM priority logic drives selection, a store request, calendar control and the outstanding tail counter. The path crosses 17 logic levels. One high-fanout select net alone costs 3.352 ns." width="1120"></a>
+        </figure>
+      </div>
+    </div>
+    <div class="two implementation">
+      <div>
+        <h3>Routed resources</h3>
+        <ul class="meters">
+          <li><div><span>Logic</span><b>63,576 / 138,240</b></div><meter min="0" max="138240" value="63576" aria-label="Logic used"></meter><span>46.0%</span></li>
+          <li><div><span>Registers</span><b>68,930 / 139,140</b></div><meter min="0" max="139140" value="68930" aria-label="Registers used"></meter><span>49.5%</span></li>
+          <li><div><span>Logic sections</span><b>60,440 / 69,120</b></div><meter min="0" max="69120" value="60440" aria-label="Logic sections used"></meter><span>87.4%</span></li>
+          <li><div><span>Block RAM</span><b>340 / 340</b></div><meter min="0" max="340" value="340" aria-label="Block RAM used"></meter><span>100.0%</span></li>
+          <li><div><span>DSP equivalents</span><b>144.5 / 298</b></div><meter min="0" max="298" value="144.5" aria-label="DSP equivalents used"></meter><span>48.5%</span></li>
+          <li><div><span>I/O ports</span><b>85 / 312</b></div><meter min="0" max="312" value="85" aria-label="I/O ports used"></meter><span>27.2%</span></li>
+        </ul>
+        <p class="small">Register capacity in this report includes I/O registers. DSP use is expressed in equivalent units.</p>
+      </div>
+      <div>
+        <h3>What limited the fit?</h3>
+        <ol class="rows">
+          <li><b>Native synthesis on macOS</b><span>GowinSynthesis counted 54,265 LUTs and 9,208 ALUs under the complete top. After routing, 54,010 LUTs and 9,566 ALUs made up the reported logic total.</span></li>
+          <li><b>Placement and routing</b><span>All 340 block RAMs are occupied, along with 87.4% of logic sections. A larger queue must free or repack memory somewhere else. <a href="../images/tang138k-bsram.svg">See the memory budget</a>.</span></li>
+          <li><b>Timing at 50 MHz</b><span>Setup slack was +0.192 ns and hold slack +0.181 ns. The report estimates 50.484 MHz for the core. The board ran at 50 MHz. Review the generic clock routing warning <code>PR1014</code> before changing the clock.</span></li>
+        </ol>
+        <p class="small"><a href="https://github.com/neomosapiens/OpenTSP/blob/main/docs/fpga-prototype.md#synthesis-placement-and-routing">Full resource, timing and warning tables</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="compile">
+  <div class="wide">
+    <p class="eyebrow">04 &nbsp; / &nbsp; The TSPC pipeline</p>
+    <div class="two intro">
+      <h2>Track one result through five IR levels</h2>
+      <p>TinyStories-8M has eight transformer blocks, width 256 and 16 attention heads. Its exporter writes one ONNX step. The compiler sees a graph, the target and a numerical policy. It derives the queue program from those inputs.</p>
+    </div>
+    <div data-views class="lowering">
+      <div class="choices" aria-label="TSPC intermediate representations" hidden>
+        <button id="show-ir-0" type="button"><b>IR-0</b><span>Source</span></button>
+        <button id="show-ir-1" type="button"><b>IR-1</b><span>Structure</span></button>
+        <button id="show-ir-2" type="button"><b>IR-2</b><span>Distribution</span></button>
+        <button id="show-ir-3" type="button"><b>IR-3</b><span>Placement</span></button>
+        <button id="show-ir-4" type="button"><b>IR-4</b><span>Schedule</span></button>
+      </div>
+      <div data-view id="ir-0" class="two ir-view">
+        <div>
+          <p class="eyebrow">IR-0 &nbsp; / &nbsp; r0</p>
+          <h3>Keep the meaning of a tie</h3>
+          <p>Import a static ONNX step. Two i32 controls select a token and its position. Sixteen state inputs and outputs carry K and V. The last three operations score the vocabulary, select the first maximum and cast its ID.</p>
+          <p class="small"><a href="https://github.com/neomosapiens/OpenTSP/blob/main/opentsp-compiler/compiler/lib/IR/Semantics.cpp">Read Semantics.cpp</a></p>
+        </div>
+        <div class="level-output">
+          <p class="small">Source · abbreviated trace</p>
+          <pre class="code"><b>%731</b> Gemm  [1,256] × [50257,256]ᵀ
+<b>%732</b> ArgMax  axis 1 · first
+<b>%733</b> Cast  i64 → i32</pre>
+          <p class="small">614 source operations · 120 literals</p>
+        </div>
+      </div>
+      <div data-view id="ir-1" class="two ir-view">
+        <div>
+          <p class="eyebrow">IR-1 &nbsp; / &nbsp; r1 → r9</p>
+          <h3>Expose the reduction</h3>
+          <p>Structured computation turns the tail into a contraction, a fold and a map. Rewriting reduces 454 map definitions to 273. All 65 contractions remain. The public outputs and tie rule still constrain the new form.</p>
+          <p class="small"><a href="https://github.com/neomosapiens/OpenTSP/blob/main/opentsp-compiler/compiler/lib/IR/Structured.cpp">Read Structured.cpp</a></p>
+        </div>
+        <div class="level-output">
+          <p class="small">Structure · abbreviated trace</p>
+          <pre class="code"><b>%550</b> contract (%549, %0)
+<b>%551</b> fold  (%550)  first index
+<b>%552</b> map   (%551)  cast i32</pre>
+          <p class="small">734 → 553 definitions · 51 folds</p>
+        </div>
+      </div>
+      <div data-view id="ir-2" class="two ir-view">
+        <div>
+          <p class="eyebrow">IR-2 &nbsp; / &nbsp; r10</p>
+          <h3>Assign the work to a device</h3>
+          <p>TSPC records ownership, bindings and any required communication. The same distribution pass serves multi-rank programs. Here every operation belongs to rank 0, so no intermediate tensor travels to a second device.</p>
+          <p class="small"><a href="https://github.com/neomosapiens/OpenTSP/blob/main/opentsp-compiler/compiler/lib/IR/Distribution.cpp">Read Distribution.cpp</a></p>
+        </div>
+        <div class="level-output">
+          <p class="small">Distribution · abbreviated trace</p>
+          <pre class="code"><b>Device</b>      rank 0 → chip 0
+<b>State</b>       16 replacements
+<b>Boundary</b>    1 deployment stage</pre>
+          <p class="small">1 resident rank · 0 inter-chip transfers</p>
+        </div>
+      </div>
+      <div data-view id="ir-3" class="two ir-view">
+        <div>
+          <p class="eyebrow">IR-3 &nbsp; / &nbsp; r11</p>
+          <h3>Tile 50,257 rows</h3>
+          <p>The token lookup and final projection share a tiled table. The physical window uses 1,571 groups of 32 rows and eight column tiles. Repeating the last row fills 15 unused slots and keeps the earliest winner.</p>
+          <p class="small"><a href="https://github.com/neomosapiens/OpenTSP/blob/main/opentsp-compiler/compiler/lib/IR/Windows.cpp">Read Windows.cpp</a></p>
+        </div>
+        <div class="level-output">
+          <p class="small">Placement · abbreviated trace</p>
+          <pre class="code"><b>%575</b> dot.argmax (%574)
+<b>Base</b>    vector 393216
+<b>Shape</b>   1571 × 8 × 64 vectors</pre>
+          <p class="small">576 window definitions · 804,352 weight vectors</p>
+        </div>
+      </div>
+      <div data-view id="ir-4" class="two ir-view">
+        <div>
+          <p class="eyebrow">IR-4 &nbsp; / &nbsp; r12</p>
+          <h3>Set issue dates and transfers</h3>
+          <p>The scheduler reserves live scratch, assigns instruction queues, plans 98 fetch pages and emits DMA transfers. The prefill list ends after the last state update. Decode continues through the LM head and index selection.</p>
+          <p class="small"><a href="https://github.com/neomosapiens/OpenTSP/blob/main/opentsp-compiler/compiler/lib/IR/WindowSchedule.cpp">Read WindowSchedule.cpp</a></p>
+        </div>
+        <div class="level-output">
+          <p class="small">Schedule · abbreviated trace</p>
+          <pre class="code"><b>update117</b>    end prefill
+<b>rank130</b>      begin LM head
+<b>index157</b>     emit selected ID</pre>
+          <p class="small">118 prefill launches · 158 decode launches</p>
+        </div>
+      </div>
+    </div>
+    <p class="small"><a href="../images/tang138k-lowering.svg">See the full derivation</a> · <a href="https://github.com/neomosapiens/OpenTSP/blob/main/opentsp-compiler/tspc/docs/architecture/README.md#inspect-a-derivation">Replay the native passes</a> · <a href="https://github.com/neomosapiens/OpenTSP/blob/main/opentsp-compiler/tspc/docs/examples/indexed_vote.py">Try an unrelated two-table classifier</a></p>
+
+    <div class="two build-step">
+      <div>
+        <h3>Compile the exported step</h3>
+<pre class="code" tabindex="0" aria-label="Compile step.onnx for tang138k"><b>tspc-tang</b> step.onnx \
+  --profile tang138k \
+  --mxm32 --optimize \
+  --end-token 50256 -o board</pre>
+        <p class="small">The command opts into f16 operands and f32 block accumulation. Near ties can differ from full f32. The target ISS supplies the program comparison. <a href="https://github.com/neomosapiens/OpenTSP/blob/main/opentsp-compiler/tspc/docs/guide/README.md">Install and export</a>.</p>
+      </div>
+      <div>
+        <h3>Link a 41,286,816-byte image</h3>
+        <div class="memory-strip" role="img" aria-label="The vocabulary table is the largest region, followed by backbone matrices, KV state and the remaining data and instructions"><i></i><i></i><i></i><i></i></div>
+        <dl class="region-list">
+          <div><dt>Backbone weights</dt><dd>393,216 vectors</dd></div>
+          <div><dt>Token table and LM head</dt><dd>804,352 vectors</dd></div>
+          <div><dt>Mutable KV state</dt><dd>65,536 vectors</dd></div>
+          <div><dt>Other data, text and lists</dt><dd>27,109 vectors</dd></div>
+        </dl>
+        <p class="small">The linker appends text, transfers and lists to the payload. The last 32-byte vector holds the <a href="https://github.com/neomosapiens/OpenTSP/blob/main/opentsp-compiler/tspc/docs/architecture/README.md#reconstruct-the-linked-image">header at 1,290,212</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="program">
+  <div class="wide">
+    <div class="two intro">
+      <h2>Where do 1,342,860 cycles go?</h2>
+      <p>One decode step has 158 launches. The first 118 also run for a prefill token. The tall peaks at the right are projections onto the vocabulary. This is an ISS trace in architectural cycles.</p>
+    </div>
+    <div id="stage-explorer" hidden>
+      <div class="chart-controls">
+        <div class="metric" role="group" aria-label="Plot a metric">
+          <button type="button" aria-pressed="true">ISS cycles</button>
+          <button type="button" aria-pressed="false">Reads</button>
+          <button type="button" aria-pressed="false">Writes</button>
+        </div>
+        <span class="small" id="stage-max"></span>
+      </div>
+      <div class="plot-scale">
+        <div class="plot-bands" aria-hidden="true"><span>Prefill prefix</span><span>Decode only</span></div>
+        <div class="plot" role="img" aria-label="Stage totals in execution order"></div>
+        <div class="plot-ends small"><span>0</span><span>117</span><span>157</span></div>
+      </div>
+      <div class="stage-picker">
+        <div>
+          <label for="stage-select">Launch</label>
+          <div class="stepper">
+            <button type="button" aria-label="Previous launch">←</button>
+            <select id="stage-select"></select>
+            <button type="button" aria-label="Next launch">→</button>
+          </div>
+        </div>
+        <dl class="stage-values" aria-live="polite">
+          <div><dt>ISS cycles</dt><dd></dd></div>
+          <div><dt>Vectors read</dt><dd></dd></div>
+          <div><dt>Vectors written</dt><dd></dd></div>
+        </dl>
+      </div>
+      <p id="launch-description"></p>
+      <div class="jumps" role="group" aria-label="Jump to a launch">
+        <button type="button" data-launch="2">QKV projection</button>
+        <button type="button" data-launch="6">Attention scores</button>
+        <button type="button" data-launch="117">Final update</button>
+        <button type="button" data-launch="131">LM head</button>
+        <button type="button" data-launch="157">Selection</button>
+      </div>
+    </div>
+    <div class="two projection">
+      <div>
+        <h3>The LM head in 27 launches</h3>
+        <p>Each 32 × 32 tile occupies 64 vectors of 32 bytes. Eight tiles make one group of logits. Twelve chunks of 127 groups and a final 47 groups fit the queue and counter limits.</p>
+        <p>Thirteen <code>contract</code> launches cost 807,472 cycles. Fourteen interleaved <code>rank</code> launches cost 2,973 more. Together they account for 810,445 cycles. The final <code>index157</code> adds 543 cycles outside the measured head.</p>
+        <p class="small"><a href="https://github.com/neomosapiens/OpenTSP/blob/main/opentsp-compiler/tspc/docs/architecture/README.md#why-the-chunk-holds-127-groups">Derive the chunk size</a> · <a href="run.json" download="tang138k-run.json">Get the stage data</a></p>
+      </div>
+      <figure class="drawing">
+        <a href="../images/tang138k-head.svg"><img width="1120" height="717" src="../images/tang138k-head.svg" alt="One weight tile through the 13 projection chunks and 14 reductions"></a>
+        <figcaption class="small">The last 15 slots repeat the last valid row. Earliest-index ties prevent a padded result. <a href="../images/tang138k-head.svg">Enlarge diagram ↗</a></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="test">
+  <div class="wide">
+    <p class="eyebrow">05 &nbsp; / &nbsp; Testing and bring-up</p>
+    <div class="two intro">
+      <h2>Check the program before trusting the text</h2>
+      <p>A fluent sentence can hide a stale byte. Compare the instruction schedule, SRAM and KV state as well as the selected IDs. Use the same graph, target and program image across the checks.</p>
+    </div>
+    <div class="two example">
+      <ol class="rows">
+        <li><b>1 &nbsp; Establish a reference</b><span>The ISS runs the stage program and its data. A cold boot takes 234 architectural cycles. Three prefill steps and eight full steps add 12,180,093 cycles for this request.</span></li>
+        <li><b>2 &nbsp; Stress the RTL in Verilator</b><span>Insert memory stalls with seed 1109. All 1,618 non-boot SRAM snapshots matched the ISS. This simulation took 61,377,626 clocks. The memory model and real controller have different stall patterns.</span></li>
+        <li><b>3 &nbsp; Configure the processor</b><span>Build <code>tang138k_top</code> with native macOS Gowin tools. Check the ID, package and DDR geometry. Program volatile FPGA SRAM with the routed <code>.fs</code>. The flash stays unchanged.</span></li>
+        <li><b>4 &nbsp; Load and run</b><span>After DDR training, the loader checks the file pair and sends the binary over JTAG. Verify the resident checksums, issue one request, read IDs and counters, then check the 2 MiB mutable KV region separately.</span></li>
+      </ol>
+      <div>
+        <h3>Run the linked image over JTAG</h3>
+<pre class="code" tabindex="0" aria-label="JTAG commands for an already configured FPGA">HOST=opentsp-fpga/host/tang.py
+PORT="jtag:$SERIAL"
+<b>python3</b> "$HOST" "$PORT" status
+<b>python3</b> "$HOST" "$PORT" load board
+<b>python3</b> "$HOST" "$PORT" generate board \
+  --tokenizer "$TOKENIZER" --limit 8 \
+  "Once upon a time"</pre>
+        <p class="small">Set the debugger serial and tokenizer first. Loading replaces the resident DDR image. <a href="https://github.com/neomosapiens/OpenTSP/blob/main/docs/fpga-prototype-board.md">Hardware setup and checks</a></p>
+        <h3 class="indicators">Read the six LEDs</h3>
+        <ol class="led-list">
+          <li><b>0</b> DDR ready</li><li><b>1</b> Boot done</li>
+          <li><b>2</b> Running</li><li><b>3</b> Error</li>
+          <li><b>4</b> Heartbeat</li><li><b>5</b> Overflow</li>
+        </ol>
+        <p class="small">These are the active-low outputs in <a href="https://github.com/neomosapiens/OpenTSP/blob/main/opentsp-fpga/board/top.sv">top.sv</a>. A heartbeat proves clock activity. Check memory status before loading.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="wide">
+    <p class="eyebrow">06 &nbsp; / &nbsp; Recorded board run</p>
+    <div class="two intro">
+      <h2>What the board returned</h2>
+      <p>The example took 1.251 seconds including boot, with the image already loaded. Across eight requests, all 61 generated IDs matched the ISS and an independent numerical reference.</p>
+    </div>
+    <div class="two replay-data">
+    <div>
+      <div class="chip" id="replay">
+        <header><b>TinyStories-8M</b><span class="cycle">Board replay</span></header>
+        <svg class="board" viewBox="0 0 600 240" role="img" aria-labelledby="board-title board-description">
+          <title id="board-title">Tang Mega 138K Pro data path</title>
+          <desc id="board-description">The host sends a prompt over JTAG. Both superlanes execute on the FPGA, with weights and the key and value cache in DDR3. The board returns the selected IDs.</desc>
+          <defs>
+            <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse">
+              <circle cx="1" cy="1" r=".8" fill="#34496b"/>
+            </pattern>
+            <linearGradient id="package" x2=".75" y2="1">
+              <stop stop-color="#253d6e"/><stop offset="1" stop-color="#142440"/>
+            </linearGradient>
+            <linearGradient id="cell">
+              <stop stop-color="#396deb"/><stop offset="1" stop-color="#98baff"/>
+            </linearGradient>
+            <pattern id="pins" width="8" height="8" patternUnits="userSpaceOnUse">
+              <path d="M2 0v8" stroke="#6984ae" stroke-width="3"/>
+            </pattern>
+            <pattern id="gates" width="9" height="24" patternUnits="userSpaceOnUse">
+              <path d="M0 0v24" stroke="#101e3a" stroke-width="2"/>
+            </pattern>
+            <g id="lane">
+              <rect width="144" height="21" rx="2" fill="url(#cell)"/>
+              <rect width="144" height="21" fill="url(#gates)"/>
+            </g>
+            <g id="pad" fill="#101c33" stroke="#426397" stroke-width="1.6">
+              <circle r="3"/><circle cx="11" r="3"/><circle cx="22" r="3"/><circle cx="33" r="3"/>
+            </g>
+            <g id="bus" fill="none" stroke="#365483" stroke-width="1.3">
+              <path d="M0 0h46l23 23h36M0 6h43l23 23h39M0 12h40l23 23h42M0 18h37l23 23h45"/>
+              <path d="M0 24h34l23 23h48M0 30h31l23 23h51" stroke="#668dd5"/>
+            </g>
+          </defs>
+          <rect x="1" y="1" width="598" height="238" fill="url(#grid)"/>
+          <g fill="none" stroke="#2d486f" stroke-width="1.25" stroke-linejoin="round">
+            <path d="M4 42h78l19 19h41l16-16h57M4 50h74l19 19h48l16-16h51M43 26h60l19 19h13l16-16h76l18 18M79 193h62l24-24h72M8 220h122l22-22h73M55 212h72l20-20h76"/>
+            <path d="M263 82V28l-14-14h-57M272 82V24L255 7h-37M351 80V21l13-13h77l20 20h85M361 85V23l8-8h69l20 20h54M293 169v55h-88M301 174v57H184M370 175v40l13 13h77l18-18h97M378 174v38l9 9h70l19-19h72"/>
+            <path d="M529 62V32l14-14h46M540 60V37l12-12h44M511 177v13l8 8h70M34 117H1M34 123H1M34 129H1"/>
+          </g>
+          <use href="#pad" x="17" y="26"/><use href="#pad" x="132" y="14"/>
+          <use href="#pad" x="493" y="222"/><use href="#pad" x="103" y="228"/>
+          <use href="#pad" x="565" y="56" transform="rotate(90 565 56)"/>
+          <use href="#bus" transform="translate(101 77)"/>
+          <use href="#bus" transform="translate(101 169) scale(1 -1)"/>
+          <use href="#bus" transform="translate(497 61) scale(-1 1)"/>
+          <use href="#bus" transform="translate(497 180) scale(-1 -1)"/>
+          <g fill="none" stroke="#5684d8" stroke-width="1.6">
+            <path d="M75 114h57l22 22h60M75 122h54l22 22h63M75 130h50l22 22h67"/>
+            <path d="M386 115h57l25-25h57M386 125h57l25 25h57"/>
+          </g>
+          <g fill="none" stroke="#80f1d0" stroke-width="2" class="signal">
+            <path d="M75 122h54l22 22h63M386 115h57l25-25h57M525 150h-57l-25-25h-57M214 152h-67l-22-22H75"/>
+          </g>
+          <g fill="#142441" stroke="#5c79a4">
+            <rect x="23" y="83" width="86" height="80" rx="6"/>
+            <rect x="485" y="56" width="92" height="129" rx="6"/>
+          </g>
+          <use href="#pad" x="49" y="98"/><use href="#pad" x="49" y="148"/>
+          <path d="M500 70h62M500 76h62M500 165h62M500 171h62" stroke="#526f99" stroke-width="3" stroke-dasharray="4 4"/>
+          <g fill="url(#pins)">
+            <path d="M217 25h166v190H217z"/>
+            <path d="M221 16h158v208H221z" transform="rotate(90 300 120)"/>
+          </g>
+          <rect x="205" y="33" width="190" height="174" rx="10" fill="url(#package)" stroke="#7296d3" stroke-width="1.5"/>
+          <rect x="211" y="39" width="178" height="162" rx="6" fill="none" stroke="#405b8b"/>
+          <circle cx="221" cy="49" r="2.5" fill="#93b6f6"/>
+          <use href="#lane" x="228" y="83"/><use href="#lane" x="228" y="113"/>
+          <g fill="#e6efff" text-anchor="middle" font-size="16" font-weight="550">
+            <text x="66" y="129">JTAG</text>
+            <text x="531" y="114">DDR3</text>
+            <text x="300" y="68" font-size="19">OpenTSP</text>
+            <text x="300" y="161">2 superlanes</text>
+          </g>
+          <g fill="#a8c3ef" text-anchor="middle" font-size="14">
+            <text x="300" y="184">50 MHz</text>
+            <text x="531" y="134" font-size="13">100 MHz</text>
+            <text x="531" y="151" font-size="13">user port</text>
+          </g>
+        </svg>
+        <p class="output"><span><span id="prompt">Once upon a time</span><span id="continuation">, there was a little girl named Lily</span></span></p>
+        <p class="token-ids"><span>Output IDs <span id="ids">11 612 373 257 1310 2576 3706 20037</span></span></p>
+        <div class="transport" hidden>
+          <button id="play" type="button">
+            <svg aria-hidden="true" width="15" height="16" viewBox="0 0 16 16"><path d="M3 1l11 7-11 7Z" fill="currentColor"/></svg>
+            <span>Replay</span>
+          </button>
+          <input type="range" min="0" max="8" value="8" id="position" aria-label="Generated tokens">
+          <output for="position" id="counter">8 / 8</output>
+        </div>
+      </div>
+      <p class="small">Blue text marks the eight tokens returned by the board. Replay shows the recorded output at a slower pace.</p>
+    </div>
+      <div>
+        <h3>One request on a loaded board</h3>
+        <ol class="rows">
+          <li><b>Four prompt IDs</b><span><code>7454 2402 257 640</code> represent “Once upon a time”. The first three advance state. The fourth produces the first result.</span></li>
+          <li><b>Eight generated IDs</b><span>One call runs the embeddings, eight blocks, attention, KV updates, final normalization, vocabulary projection and greedy choice. Each ID feeds the next step on the FPGA.</span></li>
+          <li><b>62,537,573 processor clocks</b><span>At 50 MHz that is 1.25075146 s including boot. The same request has 12,180,327 architectural cycles. Image transfer and host tokenization are outside these counters.</span></li>
+        </ol>
+      </div>
+    </div>
+    <dl class="numbers">
+      <div><dt class="small">prefill tokens per second</dt><dd id="pre-rate">17.772</dd></div>
+      <div><dt class="small">decode tokens per second</dt><dd id="dec-rate">7.394</dd></div>
+      <div><dt class="small">milliseconds in the LM head per step</dt><dd id="lm-ms">72.536</dd></div>
+    </dl>
+    <div class="two timing">
+      <div>
+        <h3>One more decode step</h3>
+        <div class="cost" aria-hidden="true"><span></span></div>
+        <div class="legend"><span>LM head · 53.6%</span><span>Other work · 46.4%</span></div>
+      </div>
+      <p>Projecting onto 50,257 vocabulary entries and tracking the largest scores took more than half of the 135.241 ms step. The rates use differences between board counters. They exclude image transfer and host work.</p>
+    </div>
+    <p class="small">One sequence, greedy decoding, up to 256 positions. The prototype implements a subset of the architecture. <a href="https://github.com/neomosapiens/OpenTSP/blob/main/docs/fpga-prototype.md#measured-performance">Measurement method</a> · <a href="run.json" download="tang138k-run.json">Download run data</a></p>
+    <details class="comparison">
+      <summary>Compare the three programs on the same FPGA</summary>
+      <p>Paired runs alternated the programs on Xlb3. The manually scheduled image is slightly faster in decode. The generalized compiler produces faster prefill on this request set. The small differences in the head are specific to this comparison.</p>
+      <dl>
+        <div><dt>Earlier specialized compiler · A5</dt><dd>17.481 prefill · 7.263 decode · 73.975 ms head</dd></div>
+        <div><dt>Hand schedule · G2319</dt><dd>16.233 prefill · 7.463 decode · 72.332 ms head</dd></div>
+        <div><dt>TSPC · native IR-0 to IR-4</dt><dd>17.772 prefill · 7.394 decode · 72.536 ms head</dd></div>
+      </dl>
+      <p class="small">Throughput is measured in tokens/s. A head measurement covers projection and score tracking. See <a href="https://github.com/neomosapiens/OpenTSP/blob/main/docs/fpga-prototype.md#where-decode-time-goes">measurement boundaries</a> for the paired counter method.</p>
+    </details>
+  </div>
+</section>
+
+<section class="news" id="resources">
+  <div class="wide two">
+    <div>
+      <h2>Reproduce the run</h2>
+      <p class="muted">Start with the compiler and the ISS. Add Verilator to inspect the stage boundaries, then follow the board guide for the physical build.</p>
+    </div>
+    <ul class="rows go">
+      <li><a href="https://github.com/neomosapiens/OpenTSP/blob/main/opentsp-compiler/tspc/docs/guide/README.md"><b>Compiler user guide</b><span>Install TSPC, compile TinyStories and check the result</span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.8 13.2 8 9 12.2"/></svg></a></li>
+      <li><a href="https://github.com/neomosapiens/OpenTSP/blob/main/opentsp-compiler/tspc/docs/architecture/README.md"><b>Compiler architecture</b><span>Inspect the passes, profiles and deployment formats</span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.8 13.2 8 9 12.2"/></svg></a></li>
+      <li><a href="https://github.com/neomosapiens/OpenTSP/blob/main/docs/fpga-prototype.md"><b>FPGA design</b><span>Follow the datapath, memory allocation and timing reports</span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.8 13.2 8 9 12.2"/></svg></a></li>
+      <li><a href="https://github.com/neomosapiens/OpenTSP/blob/main/docs/fpga-prototype-board.md"><b>Board guide</b><span>Build, configure and run the Tang Mega 138K Pro</span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.8 13.2 8 9 12.2"/></svg></a></li>
+    </ul>
+  </div>
+</section>
+
+<dialog id="figure-viewer" aria-label="Enlarged FPGA diagram">
+  <div class="viewer-tools">
+    <button type="button" data-size>Zoom in</button>
+    <a download>Save SVG</a>
+    <button type="button" data-close>Close</button>
+  </div>
+  <div class="pan" tabindex="0" aria-label="Diagram. Scroll when enlarged."><img alt=""></div>
+</dialog>
+
+</main>
+<footer>
+  <div class="wide">
+    <div class="about logo"><img src="../images/opentsp-logo.svg" alt="OpenTSP" width="143" height="32"><p>Open source under Apache 2.0</p></div>
+    <nav aria-label="Project"><h2>Project</h2><ul>
+      <li><a href="../#system">System</a></li>
+      <li><a href="../#status">Status</a></li>
+      <li><a href="../#news">News</a></li>
+    </ul></nav>
+    <nav aria-label="Documentation"><h2>Documentation</h2><ul>
+      <li><a href="https://github.com/neomosapiens/OpenTSP/blob/main/docs/installation.md">Install</a></li>
+      <li><a href="https://github.com/neomosapiens/OpenTSP/blob/main/opentsp-arch-spec/README.md">Architecture</a></li>
+      <li><a href="https://github.com/neomosapiens/OpenTSP/blob/main/opentsp-sw-toolchain/README.md">Toolchain</a></li>
+      <li><a href="https://github.com/neomosapiens/OpenTSP/blob/main/opentsp-iss/README.md">Simulator</a></li>
+    </ul></nav>
+    <nav aria-label="Community"><h2>Community</h2><ul>
+      <li><a href="https://github.com/neomosapiens/OpenTSP">GitHub</a></li>
+      <li><a href="https://github.com/neomosapiens/OpenTSP/issues">Issues</a></li>
+      <li><a href="https://github.com/neomosapiens/OpenTSP/blob/main/AGENTS.md">Contributing</a></li>
+    </ul></nav>
+  </div>
+</footer>
+</body>
+</html>

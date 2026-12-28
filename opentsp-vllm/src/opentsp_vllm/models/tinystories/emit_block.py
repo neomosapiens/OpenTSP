@@ -3,7 +3,7 @@ hand-scheduled program on the toolchain kernels.
 
 The program is the layer of `reference_model.layer_step` in the order of the design's kernel table: LayerNorm, the Q, K, V
 projections, the K and V rows into the fixed slot 63 of the caches, the scores of 16 heads against the installed K
-cache, one softmax per head, the expansion of the probabilities, the context, the output projection, the residual,
+cache, one softmax per five heads, the expansion of the probabilities, the context, the output projection, the residual,
 LayerNorm, the two FFN halves (up projection, GELU, down projection on the two hemispheres' planes) and the residual.
 Stages run one after another (a stage starts after the one before has written its results; the kernels' own
 overlap is inside a stage), so the schedule is the sum of the kernels' latencies. The instruction pager brings
@@ -30,6 +30,7 @@ from opentsp_tools.programs import ref
 from opentsp_tools.programs.kernels import context as k_context, expand as k_expand, gelu as k_gelu, install as k_install
 from opentsp_tools.programs.kernels import layernorm as k_layernorm
 from opentsp_tools.programs.kernels import matvec_f16 as k_matvec, reduce_bcast as k_rb, scores as k_scores, softmax as k_softmax
+from opentsp_tools.programs.kernels import segment_total as k_total
 from opentsp_tools.programs.kernels import softmax_packed as k_spk, write_row as k_write_row
 from opentsp_tools.programs.kernels.flow import Flow, Vec
 from opentsp_tools.stations import ScheduleError
@@ -166,7 +167,8 @@ class Block:
         """`kit` and `plan` are given when several layers share one program (emit_step.py: `layer` is then the layer
         of `inp`, `full` False dumps only what the host reads: the layer's output and its K and V rows). `paged` (a
         `emit_step_batch.PagedAttention`) switches the attention to the paged pool: the program carries no step data,
-        only patch sites ."""
+        only patch sites . In a program that is not paged several heads share a softmax call and stay in their packs until the
+        expansion, and a total takes one trip to the SXM (`segment_total`)."""
         self.p, self.inp, self.L, self.full = p, inp, layer, full and paged is None
         self.cfg = inp.cfg
         self.paged = paged
@@ -293,6 +295,32 @@ class Block:
                 return out
         raise ScheduleError(f"expand: no start cycle from {t_best}")
 
+    def packed_softmax(self, sc, parts):
+        """One softmax call per pack of heads, each from the first cycle that fits. Returns the Vecs of the packs."""
+        f, out, n = self.f, [], k_spk.per_vector(self.C, self.p.vlanes)
+        for j, s in enumerate(k_spk.packs(f, k_spk.place_clean(f, sc, self.C, (4, 6)), self.C, (9, 10))):
+            want = None
+            if self.full:                 # a segment without a head has the scores 0: they softmax to 1/64
+                want = ref.softmax(self.pad(parts["scores"][n * j:n * (j + 1)].reshape(-1)))
+                heads = parts["probs"][n * j:n * (j + 1)].reshape(-1)
+                assert np.array_equal(want[:len(heads)], heads)
+            out.append(self.earliest(lambda at: f.store(k_total.softmax(f, s, self.ready, 9 + j % 2, at=at), 6 + j % 2, want, hemi="E"),
+                                     f.bound(s, "reduce.max.f32", 88)))
+        return out
+
+    def packed_expand(self, packs, one_hots):
+        """`expand` of the heads in their packs, an ABC per cycle."""
+        f, p, heads = self.f, self.p, range(self.cfg.heads)
+        n = k_spk.per_vector(self.C, p.vlanes)
+        # heads h and h + 1 are read in one cycle, so neighbours have their segments on different quads
+        segments = self.shared("seg", lambda: [f.const(f"seg{k}", self.pad(np.repeat(np.eye(n, dtype=np.float32)[k], self.C)), "W",
+                                                       3 if k == n - 1 else 1 + k % 2) for k in range(n)])
+        st, probs = self.plane_state(k_expand.PLANE), [packs[h // n] for h in heads]
+        install = len(heads) * self.cfg.dk // 8 - 1 + p.timing("lw")[0]
+        t = max(k_expand.earliest(f, probs, self.cfg.dk) + k_expand.mask_lead(p), st["iw"] + 1, st["abc"] + 2 - install)
+        return self.earliest(lambda at: k_expand.expand(f, probs, one_hots, self.cfg.dk, at, (4, 5), hemi="E", spacing=1,
+                                                        segments=[segments[h % n] for h in heads]), t)
+
     def context_start(self, ps):
         """The first t0 at which `context` can multiply slot s at t0 + `slot_cycle(s)` (t0 + s on `ref`): each expanded vector is readable by then, and its
         Read meets no Write of the expansion still running (a slot, or a bank, of its slices in that cycle)."""
@@ -350,12 +378,25 @@ class Block:
 
     # -- the layer
     def layernorm(self, x, g, b_, parts, to="W", quad=1, keep=False):
+        if not self.paged:
+            y = self.earliest(lambda at: k_total.layernorm(self.f, x, g, b_, self.inv_n, self.eps, self.ready, to=to, at=at),
+                              self.f.bound(x, "reduce.add.f32", 88))
+            return self.dump(y, quad, parts, hemi=to, keep=keep)
         a0, out = self.scratch()
         a1, out1 = self.scratch()
         assert a1 == a0 + 8 and out1 == out + 1
         at = self.after(x)
         y = k_layernorm.layernorm(self.f, x, g, b_, self.inv_n, self.eps, self.maps, a0, out, to=to, at=at)
         return self.dump(y, quad, parts, hemi=to, keep=keep)
+
+    def earliest(self, emit, t):
+        """`emit(at)` at the first cycle `at` from t on at which the program accepts it."""
+        for at in range(t, t + TRIALS):
+            with Trial(self.f, [self]) as tri:
+                out = emit(at)
+            if tri.ok:
+                return out
+        raise ScheduleError(f"no start cycle in {TRIALS} from {t}")
 
     def begin(self, inp, layer):
         """Switch to the layer of `inp` (a step runs the layers one after another in one program)."""
@@ -374,6 +415,8 @@ class Block:
             self.inv_n = self.f.splat("invn", 1 / self.cfg.hidden, "W", 3)
             self.eps = self.f.splat("eps", self.cfg.ln_eps, "W", 3)
             self.t = self.maps[1] + GAP
+            if not self.paged:
+                self.ready = max(*self.maps, k_total.load_third_map(self.k, 62))
             self.sm_maps = self.maps
             if self.C == 128:           # the softmax of 8 superlanes: a three-round tree beside the LayerNorm's two
                 self.sm_maps = (k_rb.load_maps(self.k, 62, 3, base=SM_BASE), self.maps[1], 3, SM_BASE, k_rb.DIST_MAP)
@@ -453,7 +496,10 @@ class Block:
         if stop == "scores":
             return
         probs = []
-        if self.paged and PACKED:
+        if not self.paged:
+            probs = self.packed_softmax(sc, parts)
+            self.after(*probs)
+        elif PACKED:
             placed = k_spk.place(f, sc, self.C, 0 if EARLY_PLACE else self.after())
             pk = k_spk.packs(f, placed, self.C, (9, 10))
             pp = []
@@ -474,20 +520,18 @@ class Block:
                 pp.append(pd)
             probs = k_spk.unpack(f, pp, self.C, self.cfg.heads, (6, 7))
             self.after(*probs)
-        for h in range(self.cfg.heads if not (self.paged and PACKED) else 0):
+        for h in range(self.cfg.heads if self.paged and not PACKED else 0):
             a0, out = self.scratch()
             self.scratch()
             pv = k_softmax.softmax(f, sc[h], self.sm_maps, a0, out, e_quad=9 + h % 2, to="E", at=self.after(sc[h]))
-            # the dummy segments (lanes 64..319, scores 0) softmax to 1/64; only lanes 0..63 are live
-            want = None if self.paged else ref.softmax(self.pad(parts["scores"][h]))
-            assert self.paged or np.array_equal(want[:self.cfg.slots], parts["probs"][h])
-            probs.append(self.dump(pv, 6 + h % 2, want, hemi="E"))
+            probs.append(self.dump(pv, 6 + h % 2, None, hemi="E"))
         self.mark("softmax")
         if stop == "softmax":
             return
-        one_hots = self.shared("oh", lambda: f.table("oh", k_expand.one_hot(self.C, p.vlanes), "W", 3))
+        one_hot = k_expand.one_hot if self.paged else k_expand.packed_one_hot
+        one_hots = self.shared("oh", lambda: f.table("oh", one_hot(self.C, p.vlanes), "W", 3))
         with self.paged.scope("ps") if self.paged else contextlib.nullcontext():
-            ps = self.expand(probs, one_hots)
+            ps = (self.expand if self.paged else self.packed_expand)(probs, one_hots)
         k.last = max(k.last, ps[-1].ready)
         if self.full:
             pexp = ref.expand(parts["probs"], self.cfg.dk)
@@ -561,10 +605,37 @@ def expected_out(inp):
     return exact_ref.layer_step(inp.cfg, inp.layer, inp.x0, inp.k_slots, inp.v_slots, inp.mask)[0]
 
 
+# the stages of a layer in plain words, by the last mark of the emitter each one ends with
+STAGES = {
+    "xn": "Normalize for attention",
+    "kv": "Query, key, value",
+    "scores": "Attention scores",
+    "softmax": "Softmax",
+    "context": "Weighted sum",
+    "h1": "Attention output",
+    "ln2": "Normalize for feed-forward",
+    "out": "Feed-forward",
+    "final_ln": "Final normalization",
+}
+
+
+def stage_comments(marks, name=lambda layer, stage: stage, rest=None):
+    """The comment lines `; stage @cycle=N: name` that the browser playground makes a map of the run from. A mark is the last
+    cycle of its stage; `rest` names what follows the last one."""
+    lines, begin = [], 0
+    for layer, mark, end in marks:
+        if mark in STAGES:
+            lines.append(f"; stage @cycle={begin}: {name(layer, STAGES[mark])}\n")
+            begin = end + 1
+    return "".join(lines) + (f"; stage @cycle={begin}: {rest}\n" if rest else "")
+
+
 def build(p, pos, seed=SEED, stop=None, w=None):
     """(program text, case) of the block at position `pos` on profile `p`; `w`: weights other than the synthetic ones
     (opentsp-vllm/src/opentsp_vllm/models/tinystories/torch_reference.py binds the real checkpoint's layer 0)."""
     needs.SHOWCASE.check(p)
     blk = Block(p, block_inputs(pos, seed, w))
     blk.run(stop)
-    return blk.k.done("block")
+    text, case = blk.k.done("block")
+    head = text.index(".arch ")
+    return text[:head] + stage_comments(blk.marks) + text[head:], case

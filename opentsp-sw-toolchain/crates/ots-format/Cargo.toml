@@ -10,3 +10,10 @@ ots-profile = { path = "../ots-profile" }
 sha2 = "0.10"
 serde = "1"
 serde_json = "1"
+
+# WebAssembly has no libzstd to link; the unit tests compare the two.
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+ruzstd = "0.9"
+
+[dev-dependencies]
+ruzstd = "0.9"

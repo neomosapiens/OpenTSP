@@ -1,0 +1,10 @@
+{
+  "identity": "preserved-float16-3x321-seed-947",
+  "files": {
+    "case.onnx": "68359a0aadc64b9907e60db34ca958c66f03879dc7dccac5fe757e47bc28d4c8",
+    "expected.npz": "7aaa6c9aad9652141a5f11ba45af0383ad67a53c06cd08eb040ac791795f279d",
+    "feeds.npz": "c58bac072d55e9050b79998314b19b8381ce3d1a71fc5c896a8669a014f35ecb"
+  },
+  "provenance": "Exact generated ONNX DAG and offline feeds/reference outputs retained from the acff175 mini three-chip placement failure.",
+  "source_semantics": "Original half reduction retained; later generated corpus uses an explicit f32 reduction cast."
+}
